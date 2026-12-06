@@ -1,110 +1,47 @@
-/*
- * API boundary for the Hair Fix Salon front end.
- *
- * Pages should call this client instead of using fetch() directly. In mock
- * mode the methods return fictional data without persistence. In server mode
- * they call the REST endpoints documented in docs/API_CONTRACT.md.
- */
-(function initializeApi(global) {
-  const config = global.HAIR_FIX_CONFIG;
-  const mockData = global.HAIR_FIX_MOCK_DATA;
-
-  if (!config) {
-    throw new Error('HAIR_FIX_CONFIG must load before api-client.js');
-  }
-
+/* All business data comes from the server. No mock fallback. */
+(function (global) {
+  let csrfToken = null;
   class ApiError extends Error {
-    constructor(message, status = 0, details = null) {
-      super(message);
-      this.name = 'ApiError';
-      this.status = status;
-      this.details = details;
-    }
+    constructor(message, status) { super(message); this.status = status; }
   }
-
   async function request(path, options = {}) {
+    const method = options.method || 'GET';
+    if (method !== 'GET' && path !== '/auth/login' && !csrfToken) await session();
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), config.requestTimeoutMs);
-    const { headers = {}, ...requestOptions } = options;
-
+    const timer = setTimeout(() => controller.abort(), global.HAIR_FIX_CONFIG.requestTimeoutMs);
     try {
-      const response = await fetch(`${config.apiBaseUrl}${path}`, {
-        credentials: 'include',
-        ...requestOptions,
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          ...headers
-        },
-        signal: controller.signal
+      const response = await fetch(global.HAIR_FIX_CONFIG.apiBaseUrl + path, {
+        ...options, credentials: 'same-origin', signal: controller.signal,
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json',
+          ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}) }
       });
-
-      const payload = response.status === 204 ? null : await response.json();
+      const result = response.status === 204 ? null : await response.json();
       if (!response.ok) {
-        throw new ApiError(payload?.message || 'The request failed.', response.status, payload);
+        if (response.status === 401) csrfToken = null;
+        throw new ApiError(result.message || 'The request failed.', response.status);
       }
-      return payload;
+      if (result?.csrfToken) csrfToken = result.csrfToken;
+      return result;
     } catch (error) {
-      if (error.name === 'AbortError') {
-        throw new ApiError('The request timed out. Please try again.');
-      }
+      if (error.name === 'AbortError') throw new ApiError('The request timed out. Please try again.', 0);
       throw error;
-    } finally {
-      clearTimeout(timeout);
-    }
+    } finally { clearTimeout(timer); }
   }
-
-  function mockResult(value) {
-    return Promise.resolve(structuredClone(value));
-  }
-
-  const serverApi = {
+  const session = () => request('/auth/session');
+  const query = values => new URLSearchParams(Object.entries(values).filter(([, v]) => v !== '' && v != null)).toString();
+  global.HairFixApi = {
+    getSession: session,
+    authenticate: credentials => request('/auth/login', { method: 'POST', body: JSON.stringify(credentials) }),
+    logout: async () => { await request('/auth/logout', { method: 'POST', body: '{}' }); csrfToken = null; },
     listServices: () => request('/services'),
-    listStaff: (serviceId) => request(`/staff${serviceId ? `?serviceId=${encodeURIComponent(serviceId)}` : ''}`),
-    getAvailability: ({ serviceId, staffId, date }) => {
-      const query = new URLSearchParams({ serviceId, date });
-      if (staffId) query.set('staffId', staffId);
-      return request(`/availability?${query.toString()}`);
-    },
-    createAppointment: (appointment) => request('/appointments', { method: 'POST', body: JSON.stringify(appointment) }),
-    authenticate: (credentials) => request('/auth/login', { method: 'POST', body: JSON.stringify(credentials) }),
-    updateAppointmentStatus: (appointmentId, change) => request(`/appointments/${appointmentId}/status`, { method: 'PATCH', body: JSON.stringify(change) }),
-    getCustomerDashboard: () => request('/customer/dashboard'),
-    getStaffSchedule: (date) => request(`/staff/schedule?date=${encodeURIComponent(date)}`),
-    getAdminOverview: (date) => request(`/admin/overview?date=${encodeURIComponent(date)}`),
-    getReports: (parameters) => request(`/reports?${new URLSearchParams(parameters).toString()}`)
+    listStaff: (serviceId, locationId = 1) => request('/staff?' + query({ serviceId, locationId })),
+    listLocations: () => request('/locations'),
+    getAvailability: parameters => request('/availability?' + query(parameters)),
+    createAppointment: body => request('/appointments', { method: 'POST', body: JSON.stringify(body) }),
+    updateAppointmentStatus: (id, body) => request('/appointments/' + encodeURIComponent(id) + '/status', { method: 'PATCH', body: JSON.stringify(body) }),
+    getTransitions: id => request('/appointments/' + encodeURIComponent(id) + '/transitions'),
+    getDailyDashboard: parameters => request('/dashboard/daily?' + query(parameters)),
+    getAppointments: parameters => request('/appointments?' + query(parameters))
   };
-
-  const mockApi = {
-    listServices: () => mockResult(mockData.services.filter((service) => service.isActive)),
-    listStaff: (serviceId) => {
-      const normalizedId = Number(serviceId);
-      const staff = mockData.staff.filter((member) => member.isActive && (!normalizedId || member.serviceIds.includes(normalizedId)));
-      return mockResult(staff);
-    },
-    getAvailability: () => mockResult(mockData.availability),
-    createAppointment: (appointment) => mockResult({
-      appointmentId: null,
-      status: 'prototype-only',
-      persisted: false,
-      appointment
-    }),
-    authenticate: ({ role }) => mockResult({
-      authenticated: false,
-      prototype: true,
-      user: { userId: null, role }
-    }),
-    updateAppointmentStatus: (appointmentId, change) => mockResult({
-      appointmentId: Number(appointmentId),
-      status: change.status,
-      persisted: false
-    }),
-    getCustomerDashboard: () => mockResult({ prototype: true }),
-    getStaffSchedule: () => mockResult({ prototype: true }),
-    getAdminOverview: () => mockResult({ prototype: true }),
-    getReports: () => mockResult({ prototype: true })
-  };
-
-  global.HairFixApi = config.mode === 'server' ? serverApi : mockApi;
   global.HairFixApiError = ApiError;
 })(window);

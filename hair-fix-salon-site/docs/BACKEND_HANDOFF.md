@@ -1,42 +1,37 @@
-# Backend integration handoff
+# Backend handoff: tasks 1–3
 
-The site currently runs in mock mode and does not persist information. The separation between presentation code and data access is already in place.
+The backend is implemented in `server/`. Start with [setup and scope](../../TASKS_1_2_3_README.md).
 
-## Current structure
+## Files to know
 
-- `assets/config.js` selects mock or server mode and stores the API base URL.
-- `assets/mock-data.js` contains fictional development records shaped like API responses.
-- `assets/api-client.js` is the only layer that communicates with data sources.
-- `assets/app.js` handles page behavior and calls `window.HairFixApi` methods.
-- HTML forms use stable `name` attributes that match request payload fields.
-- Appointment actions include `data-appointment-id` identifiers for future API calls.
+| File | Purpose |
+| --- | --- |
+| server/app.js | HTTP endpoints, authorization, CSRF/origin protection, error responses, static-page guards, request logs |
+| server/auth.js | Login, persistent sessions, current role/account checks |
+| server/security.js | Salted scrypt passwords, random session tokens, token hashing/comparison |
+| server/database.js | Connection pool and per-request procedure context cleanup |
+| server/dashboard.js | Role-scoped daily totals, capacity, and bounded appointment queries |
+| server/validation.js | Input bounds, identity-field rejection, dates and DST validation |
+| schema/migrations/001_web_sessions.sql | Session table and session-aware actor resolver |
+| scripts/setup-web.js | Migration, restricted runtime account, fictional seed hash initialization |
+| hair-fix-salon-site/assets/dashboard.js | Live metrics, date/location filters, paging, and status dialog |
 
-## Transition steps
+Paths in the table are relative to the repository root.
 
-1. Implement the `/api/v1` endpoints in `API_CONTRACT.md`.
-2. Add server-side authentication with a secure HTTP-only session cookie.
-3. Apply authorization on the server for customer, staff, and administrator operations.
-4. Validate every request on the server; browser validation is only a convenience.
-5. Recheck availability and create bookings in a single transaction.
-6. Return `409 Conflict` for overlapping or stale booking requests.
-7. Add CSRF protection to state-changing operations if cookie authentication is used.
-8. Replace the fictional dashboard markup incrementally with API-driven rendering.
-9. Change `mode: "mock"` to `mode: "server"` in `assets/config.js`.
-10. Execute the TDD test plan and record actual results.
+## Coordinate before changing SQL
 
-## What should not change
+The original business procedure source remains in `schema/procedures.sql`. The web migration overrides only `sp_ResolveActor` after the base build. If procedures.sql is reapplied, rerun web setup afterwards.
 
-- Page URLs and navigation
-- Form field names
-- Service, staff, appointment, and user identifiers
-- Calls made through `window.HairFixApi`
-- Display components and responsive styling
+The runtime account is `hfs_web`. Its trusted request context is `@hfs_web_session_hash`, validated against `WebSession`. Do not replace this with a browser-supplied user ID or role. The wrapper clears context on the same pooled connection after each call.
 
-## Security boundary
+Any future history trigger should use the authenticated actor verified by this boundary. WebSession is authentication storage; it does not replace the required business temporal history tables.
 
-The browser must never receive password hashes, full payment credentials, database credentials, or unrestricted administrative data. UI visibility is not authorization; every protected operation must be checked by the server.
+## Next integrations
 
-## Payment boundary
+- Add metric-specific drill-down filters to the paged read path.
+- Add INDICATOR/VALUE metadata and a shared form renderer/validator.
+- Add temporal history tables, a denormalized audit view, and a server-authorized audit endpoint.
+- Keep warehouse/reporting reads separate from the operational daily metrics.
+- Add tests for the original overlap concurrency and payment integrity issues before claiming they are fixed.
 
-The current project records operational transaction history only. Do not collect raw card numbers, security codes, or bank details in these forms. If real payment processing is added later, use a dedicated payment provider and store only permitted references and transaction status information.
-
+The new milestone test report is separate from the old 20-case SQL report. Record both honestly in final traceability.

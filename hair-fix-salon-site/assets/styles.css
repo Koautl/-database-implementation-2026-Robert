@@ -965,3 +965,21 @@ a:focus-visible {
     padding-left: 70px;
   }
 }
+[hidden] { display: none !important; }
+.button:disabled, button:disabled { opacity: 0.5; cursor: not-allowed; }
+.dashboard-filters { display: flex; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.dashboard-filters .field { flex: 1; min-width: 180px; }
+.pagination { margin-top: 1rem; justify-content: flex-end; }
+dialog { border: 1px solid #222; border-radius: 0; padding: 1.5rem; max-width: 520px; width: calc(100% - 2rem); }
+dialog::backdrop { background: rgb(0 0 0 / 45%); }
+dialog .field { margin: 1rem 0; }
+.sidebar { min-width: 0; }
+@media (max-width: 900px) {
+  .dashboard-shell { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .dashboard-main .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-main .stat-card { padding: 1rem; }
+  .dashboard-main .stat-value { font-size: 1.6rem; overflow-wrap: anywhere; }
+  .dashboard-header .header-inner { align-items: center; padding: 0.75rem 0; }
+}

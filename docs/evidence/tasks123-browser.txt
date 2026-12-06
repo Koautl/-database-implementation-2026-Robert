@@ -1,0 +1,11 @@
+
+> hair-fix-salon@0.2.0 test:browser
+> node --env-file-if-exists=.env test/browser-smoke.js
+
+PASS: service catalog loads from MySQL
+PASS: administrator date filter and live revenue; desktop/mobile layout
+PASS: browser logout revokes the session
+PASS: staff login and scoped dashboard
+PASS: customer login and server rejection of administrator request
+PASS: browser booking persisted after navigation; cancellation saved and dashboard refreshed
+PASS: no uncaught browser JavaScript errors
