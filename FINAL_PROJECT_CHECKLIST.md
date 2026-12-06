@@ -41,8 +41,8 @@ Statuses: **Open**, **In progress**, **Blocked**, or **Verified**. Update these 
 
 | Sections | Workstream | Owner | Status | Commit / PR / test evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Application service and real ODS connection | Unassigned | Open | Pending |
-| 2 | Server authentication and role enforcement | Unassigned | Open | Pending |
+| 1 | Application service and real ODS connection | Robert | Open | Pending |
+| 2 | Server authentication and role enforcement | Robert | Open | Pending |
 | 3–5 | Live dashboard, drill-downs, and paging | Unassigned | Open | Pending |
 | 6 | Workflow and INDICATOR/VALUE metadata screens | Unassigned | Open | Pending |
 | 7 | Temporal history and audit query screen | Unassigned | Open | Pending |
