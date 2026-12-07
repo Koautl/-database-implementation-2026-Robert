@@ -1,0 +1,65 @@
+import mysql from 'mysql2/promise';
+import { readFile } from 'node:fs/promises';
+import { hashPassword } from '../server/security.js';
+import { getConfig } from '../server/config.js';
+
+const config = getConfig();
+const demoPassword = process.env.DEMO_PASSWORD;
+if (demoPassword && (demoPassword.startsWith('choose-') || demoPassword.length < 12 || demoPassword.length > 256)) {
+  throw new Error('Choose a DEMO_PASSWORD with 12–256 characters, or leave it unset');
+}
+if (config.db.database !== 'hair_fix_salon') throw new Error('The supplied ODS migration targets hair_fix_salon');
+const host = process.env.DB_ACCOUNT_HOST || 'localhost';
+if (!/^[a-zA-Z0-9.%:_-]+$/.test(host)) throw new Error('Invalid DB_ACCOUNT_HOST');
+const account = `'hfs_web'@${mysql.escape(host)}`;
+const connection = await mysql.createConnection({ ...config.db,
+  user: process.env.SETUP_DB_USER || 'root', password: process.env.SETUP_DB_PASSWORD || '', multipleStatements: false });
+try {
+  const [[version]] = await connection.query('SELECT VERSION() AS version');
+  if (!/^8\./.test(version.version) || /MariaDB/i.test(version.version)) throw new Error('Use MySQL 8.x, not MariaDB');
+  const [[tz]] = await connection.query("SELECT CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') AS salon_now");
+  if (!tz.salon_now) throw new Error('Load the MySQL named time-zone tables before setup; see TASKS_1_2_3_README.md');
+  const source = await readFile(new URL('../schema/migrations/001_web_sessions.sql', import.meta.url), 'utf8');
+  let delimiter = ';', buffer = '';
+  for (const line of source.split('\n')) {
+    if (line.startsWith('DELIMITER ')) { delimiter = line.slice(10).trim(); continue; }
+    if (!buffer && (line.trim().startsWith('--') || !line.trim())) continue;
+    buffer += `${line}\n`;
+    if (buffer.trimEnd().endsWith(delimiter)) {
+      await connection.query(buffer.trimEnd().slice(0, -delimiter.length));
+      buffer = '';
+    }
+  }
+  if (buffer.trim()) throw new Error('Incomplete migration statement');
+  await connection.query(`CREATE USER IF NOT EXISTS ${account} IDENTIFIED BY ?`, [config.db.password]);
+  await connection.query(`ALTER USER ${account} IDENTIFIED BY ?`, [config.db.password]);
+  await connection.query(`REVOKE ALL PRIVILEGES, GRANT OPTION FROM ${account}`);
+  for (const table of ['Role', 'Location', 'AppointmentStatus', 'AppointmentStatusTransition', 'UserAccount',
+    'Customer', 'Staff', 'Service', 'StaffService', 'StaffSchedule', 'Appointment', 'PaymentTransaction']) {
+    await connection.query(`GRANT SELECT ON hair_fix_salon.\`${table}\` TO ${account}`);
+  }
+  await connection.query(`GRANT SELECT, INSERT, DELETE ON hair_fix_salon.WebSession TO ${account}`);
+  for (const procedure of ['sp_GetAvailableSlots', 'sp_BookAppointment', 'sp_RescheduleAppointment',
+    'sp_CancelAppointment', 'sp_ChangeAppointmentStatus']) {
+    await connection.query(`GRANT EXECUTE ON PROCEDURE hair_fix_salon.${procedure} TO ${account}`);
+  }
+  await connection.query(`GRANT EXECUTE ON FUNCTION hair_fix_salon.fn_IsStaffAvailable TO ${account}`);
+  let initialized = 0;
+  if (demoPassword) {
+    const [users] = await connection.query(`SELECT UserID, PasswordHash FROM UserAccount
+      WHERE (Email LIKE '%@hairfix.example.test' OR Email LIKE '%@example.test')
+      AND PasswordHash LIKE 'TEST_HASH_NOT_FOR_AUTHENTICATION_%'`);
+    for (const user of users) {
+      const hash = await hashPassword(demoPassword);
+      await connection.execute('UPDATE UserAccount SET PasswordHash = ? WHERE UserID = ? AND PasswordHash = ?',
+        [hash, user.UserID, user.PasswordHash]);
+      initialized++;
+    }
+  }
+  console.log(`Web setup complete on MySQL ${version.version}; initialized ${initialized} demo password(s).`);
+  console.log('Existing business data and real password hashes were preserved.');
+} catch (error) {
+  // Database errors may include SQL containing credentials. Do not print that SQL.
+  console.error(error.code ? `Web setup failed (${error.code}). Check the setup account privileges and ODS build.` : error.message);
+  process.exitCode = 1;
+} finally { await connection.end(); }

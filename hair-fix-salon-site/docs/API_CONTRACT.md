@@ -1,167 +1,104 @@
-# Hair Fix Salon front-end API contract
+# Connected website API
 
-This contract defines the interface expected by the static front end. It does **not** implement a server or database. The field names align with the entities in the Technical Design Document so the future API can translate cleanly to the normalized schema.
-
-Base path: `/api/v1`
-
-All requests and responses use JSON. Dates use `YYYY-MM-DD`; local times use `HH:mm`; server timestamps should use ISO 8601 with an offset. The salon time zone is `America/New_York`.
-
-## Error response
-
-```json
-{
-  "message": "Human-readable explanation",
-  "code": "STABLE_ERROR_CODE",
-  "fieldErrors": {
-    "fieldName": "Validation message"
-  }
-}
-```
+Base path: `/api/v1`. Requests use JSON. The site and API share one origin.
 
 ## Authentication
 
-### `POST /auth/login`
-
-Request:
+`POST /auth/login` accepts only credentials:
 
 ```json
-{
-  "email": "person@example.com",
-  "password": "user-supplied password",
-  "role": "customer"
-}
+{"email":"alex.morgan@example.test","password":"your configured demo password"}
 ```
 
-Successful response:
+The server loads the role from MySQL, sets the HttpOnly session cookie, and returns:
 
 ```json
 {
   "authenticated": true,
   "user": {
-    "userId": 15,
-    "firstName": "Taylor",
+    "userId": "1",
+    "email": "alex.morgan@example.test",
+    "firstName": "Alex",
     "lastName": "Morgan",
-    "role": "customer"
-  }
-}
-```
-
-The production implementation should use a secure HTTP-only session cookie. The browser client is already configured with `credentials: "include"`.
-
-## Public catalog and availability
-
-### `GET /services`
-
-Returns active services:
-
-```json
-[
-  {
-    "serviceId": 1,
-    "serviceName": "Signature Cut",
-    "category": "cut",
-    "description": "Consultation, shampoo, tailored cut, and finish.",
-    "price": 45,
-    "durationMinutes": 45,
-    "isActive": true
-  }
-]
-```
-
-### `GET /staff?serviceId=1`
-
-Returns active staff qualified for the selected service:
-
-```json
-[
-  {
-    "staffId": 1,
-    "userId": 101,
-    "displayName": "Maya Brooks",
-    "specialty": "Cuts and grooming",
-    "isActive": true
-  }
-]
-```
-
-### `GET /availability?serviceId=1&staffId=1&date=2026-10-24`
-
-`staffId` is optional. The API must account for staff qualifications, recurring availability, date-specific blocked time, existing appointments, service duration, and inactive records.
-
-```json
-[
-  {
-    "startTime": "14:15",
-    "displayTime": "2:15 PM"
-  }
-]
-```
-
-## Appointments
-
-### `POST /appointments`
-
-Request from the booking form:
-
-```json
-{
-  "customer": {
-    "firstName": "Taylor",
-    "lastName": "Morgan",
-    "email": "taylor@example.com",
-    "phone": "5550124410"
+    "role": "Customer",
+    "customerId": "1",
+    "dashboardUrl": "/customer-dashboard.html"
   },
-  "locationId": 1,
-  "serviceId": 1,
-  "staffId": 1,
-  "appointmentDate": "2026-10-24",
-  "startTime": "14:15",
-  "notes": "Optional customer note"
+  "csrfToken": "session-specific token"
 }
 ```
 
-Successful response:
+The exact user object also includes safe profile fields such as phone and staff/location IDs where applicable. It never includes a password/hash. Roles are `Customer`, `Staff`, or `Administrator`.
+
+`GET /auth/session` returns the validated current session and CSRF token. `POST /auth/logout` deletes that session and returns 204.
+
+All authenticated writes require the `X-CSRF-Token` header and the session cookie. Role/actor fields supplied in a write body are rejected. Query parameters do not override session identity.
+
+## Endpoints
+
+| Method and path | Authorization and behavior |
+| --- | --- |
+| GET /services | Public active service list |
+| GET /staff?serviceId=1&locationId=1 | Public active, qualified staff; returns names and service-related profile information only |
+| GET /locations | Authenticated; staff receive only their assigned location |
+| GET /availability?serviceId=1&date=2026-12-15&locationId=1 | Customer/admin; optional staffId; calls existing availability procedure |
+| POST /appointments | Customer/admin; calls booking procedure and returns 201 with appointmentId/persisted |
+| GET /dashboard/daily?date=2026-12-15&locationId=1 | All authenticated roles, scoped to their permitted records |
+| GET /admin/overview | Administrator-only alias for daily metrics |
+| GET /customer/dashboard | Customer-only alias for daily metrics |
+| GET /appointments?date=2026-12-15&locationId=1&limit=25&offset=0 | Authenticated, role-scoped, stable date/ID ordering |
+| GET /staff/schedule | Staff/admin alias for the paged selected-day appointment list |
+| GET /appointments/:id/transitions | Only an authorized appointment owner/assigned staff/admin; returns permitted workflow transitions |
+| PATCH /appointments/:id/status | Authorized user; calls existing status-change procedure |
+| PATCH /appointments/:id/reschedule | Authorized user; calls existing reschedule procedure |
+
+Health is at `GET /api/health` (outside the v1 prefix). It checks ODS/session-table connectivity and named time-zone conversion. Unknown API routes return 404; metadata/audit/reporting endpoints have not been implemented in this milestone.
+
+## Booking body
 
 ```json
 {
-  "appointmentId": 1052,
-  "status": "Scheduled",
-  "persisted": true
+  "serviceId": "1",
+  "staffId": "1",
+  "locationId": "1",
+  "appointmentDate": "2026-12-15",
+  "startTime": "15:00",
+  "notes": "Optional notes"
 }
 ```
 
-The server must recheck availability inside the same transaction used to create the appointment. A time shown earlier is not a guarantee that the slot remains available.
+The customer ID is derived from a customer's session. Administrators must supply `customerId` for an existing customer. Selecting a time from the availability response supplies the actual stylist even when the user chose “No preference.” The server checks the stylist/location match, and the procedure enforces booking policy.
 
-### `PATCH /appointments/{appointmentId}/status`
+## Status and reschedule bodies
+
+Status:
 
 ```json
-{
-  "status": "Completed",
-  "reason": null
-}
+{"status":"Cancelled","reason":"Plans changed"}
 ```
 
-The server must authorize the actor, validate the transition, update the appointment, and append history atomically. Only the assigned staff member or an administrator may mark an appointment `No Show`.
+Reschedule:
 
-## Role dashboards
+```json
+{"appointmentDate":"2026-12-16","startTime":"15:00","staffId":"1","reason":"New time requested"}
+```
 
-- `GET /customer/dashboard`
-- `GET /staff/schedule?date=2026-10-22`
-- `GET /admin/overview?date=2026-10-22`
-- `GET /reports?type=monthly-revenue&from=2026-10-01&to=2026-10-31`
+Dates/times are salon-local wall times, matching the existing ODS. Ambiguous/nonexistent daylight-saving booking times are rejected. Status names must match the database, including `No-Show`.
 
-These endpoints are represented in `assets/api-client.js`, but the current dashboard markup remains fictional. Their final response shapes can be expanded when the server layer is designed.
+## Daily summary and paged rows
 
-## Status codes
+Daily summaries contain `date`, `location`, `scope`, `refreshedAt`, and `metrics`. Metric definitions are in [the setup guide](../../TASKS_1_2_3_README.md#dashboard-definitions).
 
-- `200` successful read or update
-- `201` appointment or other record created
-- `204` successful operation with no response body
-- `400` malformed request
-- `401` authentication required
-- `403` authenticated but not authorized
-- `404` record not found
-- `409` booking conflict or invalid state transition
-- `422` field validation failure
-- `500` unexpected server failure
+Appointment pages contain `items`, `limit`, `offset`, `hasMore`, and `date`. The default page size is 25; the maximum is 100. Queries read at most limit + 1 rows to establish hasMore, then return at most limit rows. There is no full-table fetch into the browser.
 
+IDs may be strings to preserve BIGINT precision. DECIMAL prices in appointment/catalog rows are serialized as strings; daily numeric display totals are formatted by the UI.
+
+## Errors
+
+```json
+{"code":"BUSINESS_RULE","message":"The requested operation is not allowed","requestId":"server-generated ID"}
+```
+
+Common statuses: 400 invalid input/identity fields, 401 no valid session, 403 forbidden/CSRF failure, 404 missing or inaccessible record, 409 procedure/business conflict, 415 wrong content type, 429 login throttling, and 503 database unavailable. A 500 response does not reveal SQL or credentials.
+
+Response details such as `fieldErrors` from the old proposed contract are not currently implemented. Rescheduling is an API feature; a GUI form remains future work.

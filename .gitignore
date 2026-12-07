@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+schema/logs/
+test-artifacts/
+.DS_Store

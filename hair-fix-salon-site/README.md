@@ -1,39 +1,13 @@
-# Hair Fix Salon front-end prototype
+# Hair Fix Salon website
 
-This folder contains a static, front-end-only prototype for the Hair Fix Salon online appointment platform. It is organized around an API client so a server and relational database can be added later without rewriting the page layer.
+The existing HTML/CSS/JavaScript frontend now runs through the Node.js service in `server/` and reads/writes the MySQL ODS.
 
-## Included pages
+Follow [setup instructions](../TASKS_1_2_3_README.md) from the repository root. Run `npm start` and open `http://localhost:3000`. Opening these HTML files directly is not supported.
 
-- `index.html` — public landing page
-- `services.html` — service catalog with client-side filtering
-- `book.html` — mock appointment booking flow
-- `login.html` — prototype role selector
-- `customer-dashboard.html` — customer portal preview
-- `staff-dashboard.html` — staff schedule and status-action preview
-- `admin-dashboard.html` — administrator overview
-- `reports.html` — sample reporting dashboard
+Connected features: login/logout, server-side authorization, service catalog, availability, booking, daily role-scoped dashboards, paged appointments, and workflow-permitted status changes.
 
-## Running locally
+The server chooses the user's role from MySQL. Hiding buttons in JavaScript is not an authorization check. No mock fallback is used; connection failures are displayed.
 
-Open `index.html` directly in a browser, or start a simple static server from this directory:
+The reports page remains a labeled preview. Warehouse reporting, temporal audit queries, INDICATOR/VALUE forms, registration, profile editing, and a rescheduling form are later work.
 
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
-
-## Important limitation
-
-This prototype has no database, server-side authentication, persistent storage, or payment processing. All displayed records are fictional, and form actions remain in the browser only.
-
-## Database-ready front-end boundary
-
-- `assets/config.js` controls mock versus server mode.
-- `assets/mock-data.js` supplies fictional records during front-end development.
-- `assets/api-client.js` defines all future server calls.
-- `assets/app.js` calls the client rather than accessing a database or using `fetch()` directly.
-- `docs/API_CONTRACT.md` defines endpoint paths and JSON payloads.
-- `docs/BACKEND_HANDOFF.md` lists the eventual integration sequence and security requirements.
-
-Keep `mode: 'mock'` until the API has been implemented and tested. The future backend should be the only component that communicates with the database.
+See the [API contract](docs/API_CONTRACT.md), [backend handoff](docs/BACKEND_HANDOFF.md), and [milestone test evidence](../docs/TASKS_1_2_3_TEST_REPORT.md).

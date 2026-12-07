@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reports | Hair Fix Salon</title>
-  <link rel="stylesheet" href="assets/styles.css"><script src="assets/config.js" defer></script><script src="assets/mock-data.js" defer></script><script src="assets/api-client.js" defer></script><script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/styles.css"><script src="assets/config.js" defer></script><script src="assets/api-client.js" defer></script><script src="assets/app.js" defer></script>
 </head>
 <body class="dashboard-body">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="dashboard-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">HF</span><span>Hair Fix Salon</span></a><div class="button-row"><span class="meta">Administrator demo</span><a class="button secondary small" href="login.html">Sign out</a></div></div></header>
+  <header class="dashboard-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">HF</span><span>Hair Fix Salon</span></a><div class="button-row"><span class="meta">Administrator report preview</span><button class="button secondary small" type="button" data-logout>Sign out</button></div></div></header>
   <div class="dashboard-shell">
     <aside class="sidebar"><nav aria-label="Administrator portal"><a href="admin-dashboard.html">Overview</a><a href="admin-dashboard.html#appointments">Appointments</a><a href="admin-dashboard.html#staff">Staff</a><a href="admin-dashboard.html#services">Services</a><a class="active" href="reports.html">Reports</a></nav></aside>
-    <main class="dashboard-main" id="main">
+    <div class="container notice" role="note" data-page-message>Report layout preview only. These sample figures are not live database results. Live operational metrics are available in <a href="admin-dashboard.html">the dashboard</a>; warehouse reports and the temporal audit screen are a later milestone.</div><main class="dashboard-main" id="main">
       <div class="dashboard-title"><div><p class="eyebrow">Administrator reports</p><h1>Performance at a glance.</h1><p class="muted">All figures are fictional front-end sample data.</p></div><button class="button secondary" type="button">Export preview</button></div>
       <section class="panel" style="margin-bottom:1.25rem"><div class="form-grid"><div class="field"><label for="report-type">Report</label><select id="report-type"><option>Monthly revenue summary</option><option>Daily schedule</option><option>Service popularity</option><option>Staff workload</option><option>Cancellations and no-shows</option></select></div><div class="field"><label for="report-range">Date range</label><select id="report-range"><option>October 2026</option><option>Last 30 days</option><option>Quarter to date</option><option>Year to date</option></select></div></div></section>
       <div class="stats-grid">
