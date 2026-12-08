@@ -2,6 +2,8 @@
 
 Robert Martinez-Olivera and Yaswanth Gosukonda
 
+**Update:** Tasks 4–6 extend this milestone. Use [the current drill-down/metadata guide](TASKS_4_5_6_README.md) as well; `setup:web` now applies both numbered migrations and adds the grid indexes.
+
 This update connects the existing website to MySQL through a Node.js service. It implements the operational backend, server-enforced login/roles, and live daily metrics. It was developed against the submitted `-database-implementation-2026-Robert-main (1).zip`.
 
 ## What works
@@ -192,6 +194,6 @@ See [test results and requirement mapping](docs/TASKS_1_2_3_TEST_REPORT.md). The
 
 ## Work still outside this milestone
 
-Clickable drill-downs for every metric, INDICATOR/VALUE-generated forms, the required temporal audit screen, the columnar warehouse, incremental ETL, reporting database, all 20 original SQL reruns, and final FRD/TDD/ERD updates remain open. `reports.html` is clearly labeled as a static layout preview and restricted to administrators.
+At the original tasks 1–3 checkpoint, clickable drill-downs and INDICATOR/VALUE forms were still open. They are now implemented in [tasks 4–6](TASKS_4_5_6_README.md). The required temporal audit screen, columnar warehouse, incremental ETL, reporting database, all 20 original SQL reruns, and final FRD/TDD/ERD updates remain open. `reports.html` is a static layout preview restricted to administrators.
 
-The selected-day grid already uses bounded server pages, and the status dialog reads workflow metadata. These are foundations for tasks 4–6, not proof that those entire tasks are finished. The legacy concurrency/payment-constraint issues identified in the checklist still need their own fixes and tests.
+The legacy concurrency/payment-constraint issues identified in the checklist still need their own fixes and tests. The older tasks 1–3 test report is historical evidence; the new report records the tasks 4–6 verification.

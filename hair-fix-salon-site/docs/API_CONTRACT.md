@@ -44,6 +44,9 @@ All authenticated writes require the `X-CSRF-Token` header and the session cooki
 | GET /availability?serviceId=1&date=2026-12-15&locationId=1 | Customer/admin; optional staffId; calls existing availability procedure |
 | POST /appointments | Customer/admin; calls booking procedure and returns 201 with appointmentId/persisted |
 | GET /dashboard/daily?date=2026-12-15&locationId=1 | All authenticated roles, scoped to their permitted records |
+| GET /dashboard/drilldown?metric=noShows&date=2026-12-15&locationId=1&limit=25&offset=0&sort=asc | Matching metric records; same role scope, maximum 100 rows per page |
+| GET /metadata/screens/booking?locationId=1&serviceId=1&staffId=1&appointmentDate=2026-12-15 | Customer/admin screen definition with dependent choices |
+| GET /metadata/screens/appointment-status?appointmentId=1 | Owned/assigned/admin appointment; generated status/reason fields and allowed workflow choices |
 | GET /admin/overview | Administrator-only alias for daily metrics |
 | GET /customer/dashboard | Customer-only alias for daily metrics |
 | GET /appointments?date=2026-12-15&locationId=1&limit=25&offset=0 | Authenticated, role-scoped, stable date/ID ordering |
@@ -52,7 +55,7 @@ All authenticated writes require the `X-CSRF-Token` header and the session cooki
 | PATCH /appointments/:id/status | Authorized user; calls existing status-change procedure |
 | PATCH /appointments/:id/reschedule | Authorized user; calls existing reschedule procedure |
 
-Health is at `GET /api/health` (outside the v1 prefix). It checks ODS/session-table connectivity and named time-zone conversion. Unknown API routes return 404; metadata/audit/reporting endpoints have not been implemented in this milestone.
+Health is at `GET /api/health` (outside the v1 prefix). It checks ODS/session-table connectivity and named time-zone conversion. Unknown API routes return 404. Metadata endpoints are implemented; temporal audit and warehouse reporting endpoints are not.
 
 ## Booking body
 
@@ -67,7 +70,7 @@ Health is at `GET /api/health` (outside the v1 prefix). It checks ODS/session-ta
 }
 ```
 
-The customer ID is derived from a customer's session. Administrators must supply `customerId` for an existing customer. Selecting a time from the availability response supplies the actual stylist even when the user chose “No preference.” The server checks the stylist/location match, and the procedure enforces booking policy.
+The customer ID is derived from a customer's session. Administrators must supply `customerId` for an existing customer. The generated form selects a specific stylist before loading available times. The server reloads metadata and rejects unknown, hidden, read-only, and invalid fields before calling the procedure. The server checks the stylist/location match, and the procedure enforces booking policy.
 
 ## Status and reschedule bodies
 
@@ -92,6 +95,10 @@ Daily summaries contain `date`, `location`, `scope`, `refreshedAt`, and `metrics
 Appointment pages contain `items`, `limit`, `offset`, `hasMore`, and `date`. The default page size is 25; the maximum is 100. Queries read at most limit + 1 rows to establish hasMore, then return at most limit rows. There is no full-table fetch into the browser.
 
 IDs may be strings to preserve BIGINT precision. DECIMAL prices in appointment/catalog rows are serialized as strings; daily numeric display totals are formatted by the UI.
+
+The new `/dashboard/drilldown` route reads at most `limit` result rows, plus a separate SQL aggregate in the same read-only snapshot. It returns `metric`, `title`, `columns`, `items`, `totalCount`, `value`, `unit`, `limit`, `offset`, `hasMore`, `sort`, `date`, `location`, `scope`, and `refreshedAt`. Money `value` is a sum, not `totalCount`. Unknown metrics/sorts and invalid page bounds return 400. Customers cannot query staff-capacity metrics (403).
+
+Metadata responses contain `screenKey`, `title`, `fields`, and `fetchedAt`. Field definitions include labels, type, constraints, visibility-filtered editable state, and resolved options. Dependent booking query keys are `locationId`, `serviceId`, `staffId`, and `appointmentDate`; status metadata requires `appointmentId`. Data comes from active/effective indicators/values and fixed server adapters. Validation is repeated on the server for every booking/status write. Validation errors use `METADATA_VALIDATION`; stale slots/transitions return 409. The old transitions endpoint is now filtered through the same metadata.
 
 ## Errors
 

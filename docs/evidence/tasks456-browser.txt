@@ -1,0 +1,12 @@
+> hair-fix-salon@0.2.0 test:tasks456:browser
+> node --env-file-if-exists=.env test/tasks456-browser.js
+
+Browser tasks 4–6: MySQL 8.4.11; fixture date 2084-09-17; Node v22.14.0
+PASS B01: separate requests offset=0,25,50; 25/25/16 rows; last-page navigation disabled
+PASS B02: no-show and payment drill-downs, exact contributions, filters preserved, sort resets page
+PASS B03: stale response ignored when filters change; empty-state grid
+PASS B04: failed request shows retry; retry reloads from server
+PASS B05: narrow-screen layout has no whole-page overflow
+PASS B06: changing INDICATOR label/required/length and VALUE active flag regenerates form without HTML edits
+PASS B07: generated customer booking saved to MySQL; generated workflow requires reason and persists cancellation
+PASS B08: no uncaught browser errors

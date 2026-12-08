@@ -9,3 +9,9 @@ Tasks 1–3 add a Node.js application service, authenticated sessions with serve
 Start with [setup and handoff instructions](TASKS_1_2_3_README.md). The website must be opened through the running server; opening an HTML file directly no longer runs the application.
 
 See [the milestone test report](docs/TASKS_1_2_3_TEST_REPORT.md) for current evidence. The older SQL report and midterm documents remain historical records and do not describe the whole final project.
+
+## Tasks 4–6 update
+
+Dashboard cards now open matching records, grids load 25 rows per page, and booking/status forms are generated from workflow and INDICATOR/VALUE metadata. The server validates those metadata rules too.
+
+Existing users: run `npm ci`, `npm run setup:web`, then `npm start`. Keep your local `.env`; do not rebuild/reset the ODS. See [setup and demo notes](TASKS_4_5_6_README.md), [test evidence](docs/TASKS_4_5_6_TEST_REPORT.md), and the updated [task checklist](FINAL_PROJECT_CHECKLIST.md).

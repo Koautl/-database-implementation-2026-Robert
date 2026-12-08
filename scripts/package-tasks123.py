@@ -1,15 +1,17 @@
-"""Package the reviewed tasks 1–3 update without local credentials or dependencies."""
+"""Legacy script name: package the current tasks 1–6 web update without secrets."""
 from pathlib import Path
 import hashlib
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-destination = root.parent / "Hair_Fix_Salon_Tasks_1_2_3_Update.zip"
+destination = root.parent / "Hair_Fix_Salon_Tasks_1_to_6_Web_Update.zip"
 files = [root / name for name in (
     "package.json", "package-lock.json", ".gitignore", ".env.example",
     "README.md", "TASKS_1_2_3_README.md", "scripts/setup-web.js",
     "scripts/package-tasks123.py", "schema/migrations/001_web_sessions.sql",
     "docs/TASKS_1_2_3_TEST_REPORT.md",
+    "schema/migrations/002_screen_metadata.sql", "TASKS_4_5_6_README.md",
+    "docs/TASKS_4_5_6_TEST_REPORT.md", "FINAL_PROJECT_CHECKLIST.md",
 )]
 for folder in ("server", "test", "hair-fix-salon-site", "docs/evidence"):
     files.extend(path for path in (root / folder).rglob("*") if path.is_file())
@@ -27,7 +29,7 @@ checksums = "\n".join(
 with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
     for path in files:
         archive.write(path, path.relative_to(root).as_posix())
-    archive.writestr("TASKS_1_2_3_FILES.sha256", checksums)
+    archive.writestr("WEB_UPDATE_FILES.sha256", checksums)
 with zipfile.ZipFile(destination) as archive:
     bad = archive.testzip()
     if bad:

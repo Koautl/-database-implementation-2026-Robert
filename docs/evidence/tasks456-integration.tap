@@ -1,0 +1,67 @@
+> hair-fix-salon@0.2.0 test:tasks456
+> node --env-file-if-exists=.env --test --test-concurrency=1 test/tasks456.test.js
+
+TAP version 13
+# Tasks 4–6: MySQL 8.4.11; fixture date 2100-04-28; 66 same-day appointments; Node v22.14.0
+# Subtest: D01 every visible metric reconciles with its complete paged drill-down
+ok 1 - D01 every visible metric reconciles with its complete paged drill-down
+  ---
+  duration_ms: 1713.501219
+  ...
+# Subtest: D02 no-show rows and payment dates are exact, failed payments excluded
+ok 2 - D02 no-show rows and payment dates are exact, failed payments excluded
+  ---
+  duration_ms: 25.315719
+  ...
+# Subtest: D03 customer and staff scopes cannot be overridden; capacity is restricted
+ok 3 - D03 customer and staff scopes cannot be overridden; capacity is restricted
+  ---
+  duration_ms: 55.399076
+  ...
+# Page offset 0: 25 rows; hasMore=true
+# Page offset 25: 25 rows; hasMore=true
+# Page offset 50: 16 rows; hasMore=false
+# Subtest: P01 offsets 0, 25, 50 return stable, nonduplicated database pages
+ok 4 - P01 offsets 0, 25, 50 return stable, nonduplicated database pages
+  ---
+  duration_ms: 67.01856
+  ...
+# Subtest: P02 empty final pages, limits, offsets, sorting and metric allowlist
+ok 5 - P02 empty final pages, limits, offsets, sorting and metric allowlist
+  ---
+  duration_ms: 76.576655
+  ...
+# Subtest: M01 generated metadata and VALUE choices are role-filtered
+ok 6 - M01 generated metadata and VALUE choices are role-filtered
+  ---
+  duration_ms: 35.828539
+  ...
+# Subtest: M02 database label, required, length and pattern changes take effect immediately
+ok 7 - M02 database label, required, length and pattern changes take effect immediately
+  ---
+  duration_ms: 247.208744
+  ...
+# Subtest: M03 inactive VALUE, hidden/read-only fields, unknown fields and effective dates reject forged data
+ok 8 - M03 inactive VALUE, hidden/read-only fields, unknown fields and effective dates reject forged data
+  ---
+  duration_ms: 231.869877
+  ...
+# Subtest: M04 workflow and VALUE jointly govern actions; required reason enforced on server
+ok 9 - M04 workflow and VALUE jointly govern actions; required reason enforced on server
+  ---
+  duration_ms: 53.056619
+  ...
+# Subtest: M05 runtime database user cannot change metadata; paging indexes exist
+ok 10 - M05 runtime database user cannot change metadata; paging indexes exist
+  ---
+  duration_ms: 5.04661
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2821.532972
