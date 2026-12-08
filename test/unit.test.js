@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { hashPassword, verifyPassword, cookieToken, sameToken } from '../server/security.js';
 import { date, id, page, rejectIdentityFields, startDateTime } from '../server/validation.js';
 import { getConfig } from '../server/config.js';
+import { validateScreen } from '../server/metadata.js';
 
 test('password hashes use unique salts and verify only the correct password', async () => {
   const password = 'Unit-Test-Password-2026';
@@ -44,4 +45,24 @@ test('configuration refuses a root runtime login and production HTTP', () => {
   assert.throws(() => getConfig({ ...env, DB_USER: 'root' }));
   assert.throws(() => getConfig({ ...env, NODE_ENV: 'production' }));
   assert.throws(() => getConfig({ ...env, DB_HOST: 'remote.example.test' }));
+});
+test('metadata validates integer bounds, allowed values, dates and read-only fields', () => {
+  const field = { fieldKey: 'quantity', label: 'Quantity', dataType: 'integer', required: true,
+    editable: true, minimum: 1, maximum: 3, maxLength: null };
+  const screen = { fields: [field] };
+  assert.doesNotThrow(() => validateScreen(screen, { quantity: 2 }));
+  for (const value of ['', '0', '4', '1.5', {}, ['2']]) assert.throws(() => validateScreen(screen, { quantity: value }));
+  assert.throws(() => validateScreen({ fields: [{ ...field, editable: false }] }, { quantity: 2 }));
+  assert.throws(() => validateScreen(screen, { quantity: 2, extra: 'forged' }));
+  assert.throws(() => validateScreen({ fields: [{ ...field, dataType: 'date', minDate: '2030-01-01' }] }, { quantity: '2029-12-31' }));
+  assert.throws(() => validateScreen({ fields: [{ ...field, dataType: 'select', options: [{ value: '2' }] }] }, { quantity: '3' }));
+});
+test('metadata conditional requirements and malformed patterns fail closed', () => {
+  const field = { fieldKey: 'reason', label: 'Reason', dataType: 'text', editable: true, maxLength: 10,
+    requiredWhen: { field: 'status', optionFlag: 'requiresReason' } };
+  const screen = { fields: [field, { fieldKey: 'status', label: 'Status', editable: true,
+    dataType: 'select', maxLength: null, options: [{ value: 'Cancelled', requiresReason: true }] }] };
+  assert.throws(() => validateScreen(screen, { status: 'Cancelled', reason: '' }));
+  assert.doesNotThrow(() => validateScreen(screen, { status: 'Cancelled', reason: 'Requested' }));
+  assert.throws(() => validateScreen({ fields: [{ ...field, pattern: '[' }] }, { reason: 'abc' }), { status: 503 });
 });
