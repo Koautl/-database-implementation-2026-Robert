@@ -43,6 +43,7 @@
     getDailyDashboard: parameters => request('/dashboard/daily?' + query(parameters)),
     getDrilldown: parameters => request('/dashboard/drilldown?' + query(parameters)),
     getScreen: (key, parameters = {}) => request('/metadata/screens/' + encodeURIComponent(key) + '?' + query(parameters)),
+    getAudit: parameters => request('/audit?' + query(parameters)),
     getAppointments: parameters => request('/appointments?' + query(parameters))
   };
   global.HairFixApiError = ApiError;

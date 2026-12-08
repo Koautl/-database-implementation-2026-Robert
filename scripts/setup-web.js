@@ -19,7 +19,7 @@ try {
   if (!/^8\./.test(version.version) || /MariaDB/i.test(version.version)) throw new Error('Use MySQL 8.x, not MariaDB');
   const [[tz]] = await connection.query("SELECT CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') AS salon_now");
   if (!tz.salon_now) throw new Error('Load the MySQL named time-zone tables before setup; see TASKS_1_2_3_README.md');
-  for (const migration of ['001_web_sessions.sql', '002_screen_metadata.sql']) {
+  for (const migration of ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql']) {
   const source = await readFile(new URL('../schema/migrations/' + migration, import.meta.url), 'utf8');
   let delimiter = ';', buffer = '';
   for (const line of source.split('\n')) {
@@ -49,9 +49,12 @@ try {
   await connection.query(`REVOKE ALL PRIVILEGES, GRANT OPTION FROM ${account}`);
   for (const table of ['Role', 'Location', 'AppointmentStatus', 'AppointmentStatusTransition', 'UserAccount',
     'Customer', 'Staff', 'Service', 'StaffService', 'StaffSchedule', 'Appointment', 'PaymentTransaction',
-    'ScreenDefinition', 'INDICATOR', 'VALUE']) {
+    'ScreenDefinition', 'INDICATOR', 'VALUE',
+    'LocationVersion', 'CustomerVersion', 'StaffVersion', 'ServiceVersion', 'StaffServiceVersion',
+    'StaffScheduleVersion', 'AppointmentStatusTransitionVersion', 'AppointmentVersion', 'PaymentTransactionVersion']) {
     await connection.query(`GRANT SELECT ON hair_fix_salon.\`${table}\` TO ${account}`);
   }
+  await connection.query(`GRANT SELECT ON hair_fix_salon.vw_TemporalAudit TO ${account}`);
   await connection.query(`GRANT SELECT, INSERT, DELETE ON hair_fix_salon.WebSession TO ${account}`);
   for (const procedure of ['sp_GetAvailableSlots', 'sp_BookAppointment', 'sp_RescheduleAppointment',
     'sp_CancelAppointment', 'sp_ChangeAppointmentStatus']) {

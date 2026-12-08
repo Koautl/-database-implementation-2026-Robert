@@ -8,6 +8,6 @@ Connected features: login/logout, server-side authorization, service catalog, av
 
 The server chooses the user's role from MySQL. Hiding buttons in JavaScript is not an authorization check. No mock fallback is used; connection failures are displayed.
 
-The reports page remains a labeled preview. Warehouse reporting, temporal audit queries, registration, profile editing, and a rescheduling form are later work.
+The reports page remains a labeled preview. Staff and administrators can open the temporal audit screen. Warehouse reporting, registration, profile editing, and a rescheduling form are later work.
 
 See the [API contract](docs/API_CONTRACT.md), [backend handoff](docs/BACKEND_HANDOFF.md), and [milestone test evidence](../docs/TASKS_1_2_3_TEST_REPORT.md).

@@ -49,7 +49,7 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | 3 | Live daily dashboard | Robert | In progress | Live metrics tested; final FRD update pending. [Report](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 4–5 | Metric drill-downs and server paging | Robert | Implemented/tested | [Tasks 4–6 guide](TASKS_4_5_6_README.md), [D01–D03 / P01–P02 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 6 | Workflow and INDICATOR/VALUE metadata screens | Robert | Implemented/tested | [M01–M05 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md); exact class naming confirmation still open |
-| 7 | Temporal history and audit query screen | Unassigned | Open | Pending |
+| 7 | Temporal history and audit query screen | Robert | In progress | Branch `Adding-Task-7`. Version tables, triggers, audit view, and screen are implemented. Unit tests pass. Database evidence is pending `npm run setup:web` and `npm run test:tasks7`. [Notes](TASKS_7_README.md) |
 | 8–9 | Columnar warehouse and reporting data model | Unassigned | Open | Pending |
 | 10 | Intraday incremental ETL | Unassigned | Open | Pending |
 | 11 | Reporting database and BI simulation queries | Unassigned | Open | Pending |
@@ -233,6 +233,8 @@ At the submitted-ZIP baseline, workflow transition metadata existed but forms/st
 ### 7. Implement the required temporal audit design and query screen
 
 The current `AppointmentHistory` is an event table containing selected previous/new fields. It does not mirror the complete `Appointment` row, does not keep a validity period, and does not satisfy the Nov. 9 temporal-history direction by itself.
+
+**Current evidence:** `Adding-Task-7` adds one version table per mutable core table, capture triggers, `vw_TemporalAudit`, and `/audit.html`. `Role`, `AppointmentStatus`, `PaymentMethod`, and `WebSession` are excluded. Password hashes stay in `UserAccountVersion` and the screen receives `(hidden)`. Unit tests cover the audit filters. The database tests in `test/tasks7.test.js` still need to be run with `npm run setup:web` and `ALLOW_INTEGRATION_WRITES=1 npm run test:tasks7`. [Notes](TASKS_7_README.md).
 
 - [ ] Define which tables are “core” in the FRD. The safest mutable-core list includes `UserAccount`, `Customer`, `Staff`, `Service`, `StaffService`, `StaffSchedule`, `Appointment`, `PaymentTransaction`, `Location`, and workflow metadata. If static lookup tables are excluded, document why.
 - [ ] Create one history table per core table.
