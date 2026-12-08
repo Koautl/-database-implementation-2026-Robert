@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Administrator Portal | Hair Fix Salon</title>
-  <link rel="stylesheet" href="assets/styles.css"><script src="assets/config.js" defer></script><script src="assets/api-client.js" defer></script><script src="assets/app.js" defer></script><script src="assets/dashboard.js" defer></script>
+  <link rel="stylesheet" href="assets/styles.css"><script src="assets/config.js" defer></script><script src="assets/api-client.js" defer></script><script src="assets/app.js" defer></script><script src="assets/metadata-form.js" defer></script><script src="assets/dashboard.js" defer></script>
 </head>
 <body class="dashboard-body">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,8 +21,10 @@
       <p class="meta" data-refreshed aria-live="polite"></p>
       <div class="stats-grid" data-metrics aria-live="polite">Loading daily metrics…</div>
       <p class="meta">Appointment counts use the appointment's start date. Charges and refunds use the payment date. Net revenue is succeeded charges minus succeeded refunds. Open intervals count unbooked 15-minute periods across the selected day's staff schedules.</p>
-      <section class="panel" id="appointments"><div class="panel-head"><div><p class="eyebrow">Selected date</p><h2>Appointments</h2></div></div>
-        <div class="data-table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Time</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Status</th><th>Actions</th></tr></thead><tbody data-appointment-rows><tr><td colspan="7">Loading appointments…</td></tr></tbody></table></div>
+      <section class="panel" id="appointments"><div class="panel-head"><div><p class="eyebrow">Selected date</p><h2 data-grid-title>Appointments</h2></div></div>
+        <p class="meta" data-grid-summary aria-live="polite"></p>
+        <div class="button-row"><button class="button secondary small" data-all-appointments type="button">All appointments</button><button class="button secondary small" data-grid-retry type="button" hidden>Retry</button><label>Order <select data-grid-sort><option value="asc">Earliest / ID ascending</option><option value="desc">Latest / ID descending</option></select></label></div>
+        <div class="data-table-wrap"><table class="data-table"><thead data-grid-head></thead><tbody data-appointment-rows><tr><td colspan="7">Loading appointments…</td></tr></tbody></table></div>
         <div class="button-row pagination"><button type="button" class="button secondary small" data-previous disabled>Previous</button><span class="meta" data-page-number>Page 1</span><button type="button" class="button secondary small" data-next disabled>Next</button></div>
       </section>
     </main>
@@ -30,7 +32,7 @@
   <dialog data-status-dialog aria-labelledby="status-title">
     <h2 id="status-title">Change appointment status</h2>
     <p data-dialog-message role="status"></p>
-    <form><div class="field"><label for="new-status">New status</label><select id="new-status" name="status"></select></div><div class="field"><label for="status-reason">Reason (required when the workflow requests it)</label><textarea id="status-reason" name="reason" maxlength="500"></textarea></div><div class="button-row"><button class="button" type="submit">Save change</button><button type="button" class="button secondary" data-close-dialog>Close</button></div></form>
+    <form><div data-metadata-fields class="form-grid"></div><div class="button-row"><button class="button" type="submit">Save change</button><button type="button" class="button secondary" data-close-dialog>Close</button></div></form>
   </dialog>
 </body>
 </html>

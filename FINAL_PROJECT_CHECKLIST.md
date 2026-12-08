@@ -2,9 +2,10 @@
 
 **Team:** Robert Martinez-Olivera and Yaswanth Gosukonda  
 **Course:** Database Systems Implementation, 01:198:437:01  
-**Review date:** December 5, 2026  
+**Baseline review date:** December 5, 2026<br>
 **Presentation:** Tuesday, December 15, 2026 at 2:00 PM ET  
 **Final deliverables due:** Friday, December 18, 2026 at 11:59 PM ET  
+**Progress updated:** December 7, 2026 (tasks 1–6 implementation status)<br>
 **Submitted ZIP:** `-database-implementation-2026-Robert-main (1).zip`
 
 ## How to use this checklist
@@ -37,14 +38,17 @@ The submitted ZIP and the previously reviewed `(1)(1).zip` copy have identical S
 
 ## Progress tracker
 
-Statuses: **Open**, **In progress**, **Blocked**, or **Verified**. Update these as work is completed.
+Statuses: **Open**, **In progress**, **Implemented/tested**, **Blocked**, or **Verified**. Implemented/tested means the code has local test evidence; it does not replace the final-document and teammate-reproduction requirements for Verified.
+
+Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database-implementation-2026-Robert/commit/c7350bc19f2108b75077e7c93f1b59cba8272bbe). The accompanying documentation commit updates this checklist and adds the recorded evidence.
 
 | Sections | Workstream | Owner | Status | Commit / PR / test evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Application service and real ODS connection | Robert | Open | Pending |
-| 2 | Server authentication and role enforcement | Robert | Open | Pending |
-| 3–5 | Live dashboard, drill-downs, and paging | Unassigned | Open | Pending |
-| 6 | Workflow and INDICATOR/VALUE metadata screens | Unassigned | Open | Pending |
+| 1 | Application service and real ODS connection | Robert | In progress | [Merged PR #1](https://github.com/Koautl/-database-implementation-2026-Robert/pull/1); operational routes tested; audit endpoint remains task 7 |
+| 2 | Server authentication and role enforcement | Robert | Implemented/tested | [PR #1](https://github.com/Koautl/-database-implementation-2026-Robert/pull/1), [regression evidence](docs/evidence/tasks456-regression.tap) |
+| 3 | Live daily dashboard | Robert | In progress | Live metrics tested; final FRD update pending. [Report](docs/TASKS_4_5_6_TEST_REPORT.md) |
+| 4–5 | Metric drill-downs and server paging | Robert | Implemented/tested | [Tasks 4–6 guide](TASKS_4_5_6_README.md), [D01–D03 / P01–P02 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md) |
+| 6 | Workflow and INDICATOR/VALUE metadata screens | Robert | Implemented/tested | [M01–M05 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md); exact class naming confirmation still open |
 | 7 | Temporal history and audit query screen | Unassigned | Open | Pending |
 | 8–9 | Columnar warehouse and reporting data model | Unassigned | Open | Pending |
 | 10 | Intraday incremental ETL | Unassigned | Open | Pending |
@@ -56,6 +60,8 @@ Statuses: **Open**, **In progress**, **Blocked**, or **Verified**. Update these 
 | 24–26 | Repository setup, live demo, and submission | Unassigned | Open | Pending |
 
 ## Reviewed snapshot
+
+**Historical baseline, not the current implementation:** The following paragraph describes the submitted ZIP. Tasks 1–3 are merged in PR #1; tasks 4–6 add drill-downs and generated forms as documented in [the current guide](TASKS_4_5_6_README.md). The warehouse, temporal audit screen, final documents, scale tests, and original 20-test rerun are still separate work.
 
 The reviewed ZIP contains our midterm ODS and a static front-end prototype. It has a useful MySQL ODS foundation, including 14 operational tables, workflow metadata, procedures, views, triggers, roles, a build script, and static front-end pages. The front end is explicitly configured for mock mode, has no application server, does not persist GUI actions, and allows a user to choose a role in the browser. The ZIP has no warehouse, columnar database, incremental ETL, reporting database, metadata-generated screens, server-paged grids, or compliant temporal audit screen.
 
@@ -76,30 +82,32 @@ The old FRD, TDD, ERD, test report, and traceability only describe the midterm O
 
 ### 1. Build a real application service between the ODS and GUI
 
-- [ ] Choose and document the server technology. The simplest fit with the existing JavaScript front end is Node.js with Express and a MySQL driver, but another server framework is acceptable.
-- [ ] Add a server project with a dependency file, start command, environment configuration, and `.env.example` containing no real passwords.
-- [ ] Add a pooled MySQL connection used only by the application service.
+- [x] Choose and document the server technology. The simplest fit with the existing JavaScript front end is Node.js with Express and a MySQL driver, but another server framework is acceptable.
+- [x] Add a server project with a dependency file, start command, environment configuration, and `.env.example` containing no real passwords.
+- [x] Add a pooled MySQL connection used only by the application service.
 - [ ] Implement the existing API contract instead of leaving it as documentation only.
 - [ ] Implement routes covering the following capabilities; route names below are suggestions to align with the existing API contract:
-  - [ ] `POST /api/v1/auth/login`
-  - [ ] `POST /api/v1/auth/logout`
-  - [ ] `GET /api/v1/auth/session`
-  - [ ] `GET /api/v1/services`
-  - [ ] `GET /api/v1/staff`
-  - [ ] `GET /api/v1/availability`
-  - [ ] `POST /api/v1/appointments`
-  - [ ] `PATCH /api/v1/appointments/:id/status`
-  - [ ] `GET /api/v1/dashboard/daily`
-  - [ ] paged drill-down endpoints
-  - [ ] metadata endpoints
+  - [x] `POST /api/v1/auth/login`
+  - [x] `POST /api/v1/auth/logout`
+  - [x] `GET /api/v1/auth/session`
+  - [x] `GET /api/v1/services`
+  - [x] `GET /api/v1/staff`
+  - [x] `GET /api/v1/availability`
+  - [x] `POST /api/v1/appointments`
+  - [x] `PATCH /api/v1/appointments/:id/status`
+  - [x] `GET /api/v1/dashboard/daily`
+  - [x] paged drill-down endpoints
+  - [x] metadata endpoints
   - [ ] audit-trail endpoint
-- [ ] Call the existing stored procedures from the server rather than rebuilding booking rules only in JavaScript.
-- [ ] Return stable HTTP status codes and error bodies for validation, authorization, conflict, not-found, and server errors.
-- [ ] Add server-side logging with request ID, authenticated user ID, route, result, error, and duration. Do not log passwords or password hashes.
-- [ ] Add a health endpoint that verifies both the application service and ODS connection.
-- [ ] Change `assets/config.js` from `mode: 'mock'` to server mode for the final demo.
-- [ ] Remove the mock-data scripts from production pages or guarantee they cannot silently replace server failures during the demo.
-- [ ] Update the front-end README because it currently says there is no server, authentication, persistence, or database connection.
+- [x] Call the existing stored procedures from the server rather than rebuilding booking rules only in JavaScript.
+- [x] Return stable HTTP status codes and error bodies for validation, authorization, conflict, not-found, and server errors.
+- [x] Add server-side logging with request ID, authenticated user ID, route, result, error, and duration. Do not log passwords or password hashes.
+- [x] Add a health endpoint that verifies both the application service and ODS connection.
+- [x] Change `assets/config.js` from `mode: 'mock'` to server mode for the final demo.
+- [x] Remove the mock-data scripts from production pages or guarantee they cannot silently replace server failures during the demo.
+- [x] Update the front-end README because it currently says there is no server, authentication, persistence, or database connection.
+
+**Current evidence:** Operational API and real GUI writes are implemented and regression-tested. The complete original contract is not claimed: audit/reporting capabilities remain separate. [Setup](TASKS_1_2_3_README.md), [current tests](docs/TASKS_4_5_6_TEST_REPORT.md).
 
 **Acceptance evidence:** Create an appointment in the GUI, refresh the browser, and show that the same appointment still exists in MySQL and in the GUI.
 
@@ -107,60 +115,66 @@ The old FRD, TDD, ERD, test report, and traceability only describe the midterm O
 
 This is the specific open issue identified by Prof. Lau.
 
-- [ ] Remove the role selector from `login.html`.
-- [ ] Remove `role` from the login request body in `app.js` and `API_CONTRACT.md`.
-- [ ] Authenticate only with credentials, then load the user's role from `UserAccount -> Role` on the server.
-- [ ] Store only trusted identity information in the authenticated server session, such as `UserID` and a server-loaded role.
-- [ ] Use a secure, HTTP-only, SameSite session cookie. Use the Secure flag when running over HTTPS.
-- [ ] Add server middleware that rejects unauthenticated requests.
-- [ ] Add server authorization middleware for customer, staff, and administrator routes.
-- [ ] Never accept a role or actor ID from the browser as proof of authorization.
-- [ ] For customer operations, derive the customer profile from the authenticated user rather than accepting another `CustomerID` without checking ownership.
-- [ ] For staff operations, derive the staff profile from the authenticated user and verify assignment to the appointment.
-- [ ] For administrator operations, verify the administrator role from the session before the handler runs.
-- [ ] Make the server choose the dashboard route from the authenticated role. Do not let the browser choose its own admin route after login.
-- [ ] Protect the HTML/API routes so manually opening `admin-dashboard.html` does not provide administrator data or actions.
-- [ ] Decide how the pooled application database account works with `sp_ResolveActor`. The current routine expects the MySQL session login to match `UserAccount.Email`, which will not work cleanly with one pooled service account.
-- [ ] Update `sp_ResolveActor` or the service design so the trusted application service supplies the authenticated user ID and the database independently loads the role from `UserAccount`; never let the browser supply the role.
-- [ ] Keep the database grants as a second layer, but do not treat browser navigation as security.
-- [ ] Add a negative test that supplies `role: admin` from a customer session and proves it cannot elevate privileges. The protected admin request must be rejected, normally with HTTP 403.
-- [ ] Add a negative test that a customer cannot call an admin endpoint directly.
-- [ ] Add a negative test that a customer cannot book, cancel, or view another customer's appointment.
+- [x] Remove the role selector from `login.html`.
+- [x] Remove `role` from the login request body in `app.js` and `API_CONTRACT.md`.
+- [x] Authenticate only with credentials, then load the user's role from `UserAccount -> Role` on the server.
+- [x] Store only trusted identity information in the authenticated server session, such as `UserID` and a server-loaded role.
+- [x] Use a secure, HTTP-only, SameSite session cookie. Use the Secure flag when running over HTTPS.
+- [x] Add server middleware that rejects unauthenticated requests.
+- [x] Add server authorization middleware for customer, staff, and administrator routes.
+- [x] Never accept a role or actor ID from the browser as proof of authorization.
+- [x] For customer operations, derive the customer profile from the authenticated user rather than accepting another `CustomerID` without checking ownership.
+- [x] For staff operations, derive the staff profile from the authenticated user and verify assignment to the appointment.
+- [x] For administrator operations, verify the administrator role from the session before the handler runs.
+- [x] Make the server choose the dashboard route from the authenticated role. Do not let the browser choose its own admin route after login.
+- [x] Protect the HTML/API routes so manually opening `admin-dashboard.html` does not provide administrator data or actions.
+- [x] Decide how the pooled application database account works with `sp_ResolveActor`. The current routine expects the MySQL session login to match `UserAccount.Email`, which will not work cleanly with one pooled service account.
+- [x] Update `sp_ResolveActor` or the service design so the trusted application service supplies the authenticated user ID and the database independently loads the role from `UserAccount`; never let the browser supply the role.
+- [x] Keep the database grants as a second layer, but do not treat browser navigation as security.
+- [x] Add a negative test that supplies `role: admin` from a customer session and proves it cannot elevate privileges. The protected admin request must be rejected, normally with HTTP 403.
+- [x] Add a negative test that a customer cannot call an admin endpoint directly.
+- [x] Add a negative test that a customer cannot book, cancel, or view another customer's appointment.
+
+**Current evidence:** Server-loaded roles, ownership checks, session revocation and role-tampering rejection are covered by the current regression run. HTTPS cookie behavior is configured; a production HTTPS deployment has not been exercised. [Test report](docs/TASKS_4_5_6_TEST_REPORT.md).
 
 **Acceptance evidence:** Log in as a customer, alter the request in browser developer tools to claim `admin`, call an admin endpoint, and show a server-side 403 response with no protected data returned.
 
 ### 3. Replace static dashboards with live daily ODS metrics
 
 - [ ] Define the exact daily metrics in the FRD. Recommended minimum:
-  - [ ] total appointments today
-  - [ ] scheduled or confirmed appointments
-  - [ ] in-progress appointments
-  - [ ] completed appointments
-  - [ ] cancellations
-  - [ ] no-shows
-  - [ ] collected revenue today
-  - [ ] refunds today
-  - [ ] staff working today
-  - [ ] open capacity or available slots
-- [ ] Create an ODS query, view, or stored procedure that calculates the metrics for a requested salon date and location.
-- [ ] Make the server call that database object and return live metric values.
-- [ ] Replace the hard-coded numbers in the admin and staff dashboards.
-- [ ] Display the selected date, location, last refresh time, and loading/error states.
-- [ ] Add refresh behavior that refetches the server rather than rereading local mock data.
-- [ ] Ensure salon-local date calculations use the location time zone.
+  - [x] total appointments today
+  - [x] scheduled or confirmed appointments
+  - [x] in-progress appointments
+  - [x] completed appointments
+  - [x] cancellations
+  - [x] no-shows
+  - [x] collected revenue today
+  - [x] refunds today
+  - [x] staff working today
+  - [x] open capacity or available slots
+- [x] Create an ODS query, view, or stored procedure that calculates the metrics for a requested salon date and location.
+- [x] Make the server call that database object and return live metric values.
+- [x] Replace the hard-coded numbers in the admin and staff dashboards.
+- [x] Display the selected date, location, last refresh time, and loading/error states.
+- [x] Add refresh behavior that refetches the server rather than rereading local mock data.
+- [x] Ensure salon-local date calculations use the location time zone.
+
+**Current evidence:** The live metrics and refresh behavior are tested. Exact definitions are in the setup guides; moving them into the final FRD remains open. [Test report](docs/TASKS_4_5_6_TEST_REPORT.md).
 
 **Acceptance evidence:** Change an appointment status in the GUI and show the relevant dashboard metric change after refresh.
 
 ### 4. Add drill-down grids for every dashboard metric
 
-- [ ] Make each metric card clickable or provide a clear “View records” action.
-- [ ] Pass the metric, date, location, and any other dashboard filters to the drill-down endpoint.
-- [ ] Return only the records that make up the selected metric.
-- [ ] Show a grid title and filter summary so the user knows why those rows are shown.
-- [ ] Include useful columns such as appointment ID, time, customer, staff, service, status, amount, and location.
-- [ ] Add loading, empty, error, and retry states.
-- [ ] Preserve the user's dashboard filters when opening and closing a drill-down.
-- [ ] Verify that the metric count matches the total count represented by its drill-down query.
+- [x] Make each metric card clickable or provide a clear “View records” action.
+- [x] Pass the metric, date, location, and any other dashboard filters to the drill-down endpoint.
+- [x] Return only the records that make up the selected metric.
+- [x] Show a grid title and filter summary so the user knows why those rows are shown.
+- [x] Include useful columns such as appointment ID, time, customer, staff, service, status, amount, and location.
+- [x] Add loading, empty, error, and retry states.
+- [x] Preserve the user's dashboard filters when opening and closing a drill-down.
+- [x] Verify that the metric count matches the total count represented by its drill-down query.
+
+**Current evidence:** All 13 administrator metrics reconcile with their paged rows (D01–D03). Money cards reconcile to signed contribution sums, not row counts; cards and grids are separate requests and can change during concurrent activity. [Test report](docs/TASKS_4_5_6_TEST_REPORT.md).
 
 **Acceptance evidence:** Click the “No-shows today” metric and show the exact no-show appointment rows returned from the ODS.
 
@@ -168,47 +182,51 @@ This is the specific open issue identified by Prof. Lau.
 
 The submitted grids are small hard-coded HTML tables and do not paginate.
 
-- [ ] Add `limit` and `offset` or cursor parameters to every large-grid API endpoint.
-- [ ] Choose and document a maximum page size, such as 25 or 50 rows.
-- [ ] Use a deterministic order with a tie-breaker key, such as `StartDateTime, AppointmentID`.
-- [ ] Execute a separate database query for each page. Do not load the full table and slice it in the browser.
-- [ ] Return page metadata such as `limit`, `offset`, `hasMore`, and optionally `totalCount`.
-- [ ] Add Next/Previous controls or incremental loading as the user scrolls.
-- [ ] Prevent duplicate requests while a page is loading.
-- [ ] Cancel or ignore stale requests when filters change.
-- [ ] Reset the offset when a filter or sort changes.
-- [ ] Add indexes supporting the grid's filters and stable order.
-- [ ] Demonstrate network requests for offset 0, then offset 25, then offset 50.
-- [ ] Test empty final pages, invalid offsets, maximum limits, sorting, and changed filters.
+- [x] Add `limit` and `offset` or cursor parameters to every large-grid API endpoint.
+- [x] Choose and document a maximum page size, such as 25 or 50 rows.
+- [x] Use a deterministic order with a tie-breaker key, such as `StartDateTime, AppointmentID`.
+- [x] Execute a separate database query for each page. Do not load the full table and slice it in the browser.
+- [x] Return page metadata such as `limit`, `offset`, `hasMore`, and optionally `totalCount`.
+- [x] Add Next/Previous controls or incremental loading as the user scrolls.
+- [x] Prevent duplicate requests while a page is loading.
+- [x] Cancel or ignore stale requests when filters change.
+- [x] Reset the offset when a filter or sort changes.
+- [x] Add indexes supporting the grid's filters and stable order.
+- [x] Demonstrate network requests for offset 0, then offset 25, then offset 50.
+- [x] Test empty final pages, invalid offsets, maximum limits, sorting, and changed filters.
+
+**Current evidence:** P01–P02 and B01–B05 cover bounded pages, offsets 0/25/50, deterministic asc/desc ordering, errors/retry, stale responses, and filter reset. Supporting indexes exist. Large-data plans and deep-page performance remain section 13. [Test report](docs/TASKS_4_5_6_TEST_REPORT.md).
 
 **Acceptance evidence:** Use browser network tools to show that the first screen loads only one page and that navigating causes a separate request for the next offset.
 
 ### 6. Generate screens and validation from workflow and INDICATOR/VALUE metadata
 
-The ODS already contains workflow transition metadata, but the GUI currently hard-codes forms and status buttons. There is no `INDICATOR` or `VALUE` metadata model.
+At the submitted-ZIP baseline, workflow transition metadata existed but forms/status controls were hard-coded and there was no INDICATOR/VALUE model. Migration 002 and the generic renderer now implement these two operational screens; the remaining class-example confirmation is noted below.
 
 - [ ] Confirm the exact metadata naming expected by the professor. Use literal `INDICATOR` and `VALUE` objects if that matches the class examples.
-- [ ] Add metadata tables that describe at least:
-  - [ ] screen or form key
-  - [ ] indicator or field key
-  - [ ] label
-  - [ ] data type
-  - [ ] required flag
-  - [ ] visible/editable roles
-  - [ ] minimum and maximum
-  - [ ] length limit
-  - [ ] pattern or validation rule
-  - [ ] display order
-  - [ ] active flag
-  - [ ] allowed values and labels
-  - [ ] effective dates if metadata can change over time
-- [ ] Seed INDICATOR/VALUE metadata for at least the booking form and one staff/admin form.
-- [ ] Add server endpoints that return screen metadata and value lists.
-- [ ] Build a reusable GUI renderer that creates labels, controls, required markers, select options, and validation messages from metadata.
-- [ ] Use `AppointmentStatusTransition` to generate allowed status-action buttons instead of hard-coding “Complete” and “No-show” in HTML.
-- [ ] Make the server validate against the same metadata. Client validation alone is not sufficient.
-- [ ] Test changing a metadata row, refreshing the page, and seeing the screen or validation change without editing HTML/JavaScript.
-- [ ] Add authorization so users receive only metadata for fields/actions they are allowed to use.
+- [x] Add metadata tables that describe at least:
+  - [x] screen or form key
+  - [x] indicator or field key
+  - [x] label
+  - [x] data type
+  - [x] required flag
+  - [x] visible/editable roles
+  - [x] minimum and maximum
+  - [x] length limit
+  - [x] pattern or validation rule
+  - [x] display order
+  - [x] active flag
+  - [x] allowed values and labels
+  - [x] effective dates if metadata can change over time
+- [x] Seed INDICATOR/VALUE metadata for at least the booking form and one staff/admin form.
+- [x] Add server endpoints that return screen metadata and value lists.
+- [x] Build a reusable GUI renderer that creates labels, controls, required markers, select options, and validation messages from metadata.
+- [x] Use `AppointmentStatusTransition` to generate allowed status-action buttons instead of hard-coding “Complete” and “No-show” in HTML.
+- [x] Make the server validate against the same metadata. Client validation alone is not sufficient.
+- [x] Test changing a metadata row, refreshing the page, and seeing the screen or validation change without editing HTML/JavaScript.
+- [x] Add authorization so users receive only metadata for fields/actions they are allowed to use.
+
+**Current evidence:** Both booking and the staff/admin status form use one renderer and server metadata validator (M01–M05, B06–B07). Literal INDICATOR/VALUE objects are implemented; class-example naming is not yet confirmed. Workflow actions are generated select options plus Save, not hard-coded status buttons. [Test report](docs/TASKS_4_5_6_TEST_REPORT.md).
 
 **Acceptance evidence:** Change one allowed value or validation rule in metadata and show the GUI update without a code change.
 
@@ -552,4 +570,3 @@ For the final handoff, record:
 | Operational demo rehearsal result | Pending |
 | Intraday load and reporting rehearsal result | Pending |
 | Final ZIP filename | Pending |
-

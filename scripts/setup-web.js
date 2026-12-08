@@ -19,7 +19,8 @@ try {
   if (!/^8\./.test(version.version) || /MariaDB/i.test(version.version)) throw new Error('Use MySQL 8.x, not MariaDB');
   const [[tz]] = await connection.query("SELECT CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') AS salon_now");
   if (!tz.salon_now) throw new Error('Load the MySQL named time-zone tables before setup; see TASKS_1_2_3_README.md');
-  const source = await readFile(new URL('../schema/migrations/001_web_sessions.sql', import.meta.url), 'utf8');
+  for (const migration of ['001_web_sessions.sql', '002_screen_metadata.sql']) {
+  const source = await readFile(new URL('../schema/migrations/' + migration, import.meta.url), 'utf8');
   let delimiter = ';', buffer = '';
   for (const line of source.split('\n')) {
     if (line.startsWith('DELIMITER ')) { delimiter = line.slice(10).trim(); continue; }
@@ -31,11 +32,24 @@ try {
     }
   }
   if (buffer.trim()) throw new Error('Incomplete migration statement');
+  }
+  // MySQL has no CREATE INDEX IF NOT EXISTS. Check exact names before creating.
+  const indexes = [
+    ['Appointment', 'idx_Web_LocationStartID', 'LocationID, StartDateTime, AppointmentID'],
+    ['Appointment', 'idx_Web_LocationStatusStartID', 'LocationID, StatusID, StartDateTime, AppointmentID'],
+    ['PaymentTransaction', 'idx_Web_PaymentStatusDateID', 'PaymentStatus, TransactionDate, TransactionID'],
+    ['Staff', 'idx_Web_StaffLocationActive', 'LocationID, ActiveFlag, StaffID']
+  ];
+  for (const [table, name, columns] of indexes) {
+    const [[row]] = await connection.execute('SELECT COUNT(*) AS n FROM information_schema.statistics WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND INDEX_NAME = ?', ['hair_fix_salon', table, name]);
+    if (!Number(row.n)) await connection.query(`CREATE INDEX ${name} ON ${table} (${columns})`);
+  }
   await connection.query(`CREATE USER IF NOT EXISTS ${account} IDENTIFIED BY ?`, [config.db.password]);
   await connection.query(`ALTER USER ${account} IDENTIFIED BY ?`, [config.db.password]);
   await connection.query(`REVOKE ALL PRIVILEGES, GRANT OPTION FROM ${account}`);
   for (const table of ['Role', 'Location', 'AppointmentStatus', 'AppointmentStatusTransition', 'UserAccount',
-    'Customer', 'Staff', 'Service', 'StaffService', 'StaffSchedule', 'Appointment', 'PaymentTransaction']) {
+    'Customer', 'Staff', 'Service', 'StaffService', 'StaffSchedule', 'Appointment', 'PaymentTransaction',
+    'ScreenDefinition', 'INDICATOR', 'VALUE']) {
     await connection.query(`GRANT SELECT ON hair_fix_salon.\`${table}\` TO ${account}`);
   }
   await connection.query(`GRANT SELECT, INSERT, DELETE ON hair_fix_salon.WebSession TO ${account}`);

@@ -54,14 +54,16 @@ try {
   if (bookingDay) {
     if (process.env.ALLOW_INTEGRATION_WRITES !== '1') throw new Error('Booking test requires explicit isolated-database opt-in');
     await page.goto(origin + '/book.html');
-    await page.locator('#service option[value="1"]').waitFor({ state: 'attached' });
-    await page.locator('#service').selectOption('1');
-    await page.locator('#stylist option[value="1"]').waitFor({ state: 'attached' });
-    await page.locator('#stylist').selectOption('1');
-    await page.locator('#date').fill(bookingDay);
-    await page.locator('[data-availability-list] button').first().waitFor();
-    await page.locator('[data-availability-list] button').first().click();
-    await page.locator('#notes').fill('Created through the browser smoke test');
+    await page.locator('[name=serviceId] option[value="1"]').waitFor({ state: 'attached' });
+    await page.locator('[name=serviceId]').selectOption('1');
+    await page.locator('[name=staffId] option[value="1"]').waitFor({ state: 'attached' });
+    await page.locator('[name=staffId]').selectOption('1');
+    await page.locator('[data-metadata-fields][aria-busy=false]').waitFor();
+    await page.locator('[name=appointmentDate]').fill(bookingDay);
+    await page.locator('[data-metadata-fields][aria-busy=false]').waitFor();
+    const slotValue = await page.locator('[name=startTime] option').nth(1).getAttribute('value');
+    await page.locator('[name=startTime]').selectOption(slotValue);
+    await page.locator('[name=notes]').fill('Created through the browser smoke test');
     await page.getByRole('button', { name: 'Book appointment', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('[data-booking-message]')?.textContent.includes('was saved'));
     const confirmation = await page.locator('[data-booking-message]').textContent();
@@ -74,8 +76,8 @@ try {
     const action = page.locator('[data-change-status="' + appointmentId + '"]');
     await action.waitFor(); await action.click();
     await page.locator('[data-status-dialog][open]').waitFor();
-    await page.locator('#new-status').selectOption('Cancelled');
-    await page.locator('#status-reason').fill('Browser smoke-test cancellation');
+    await page.locator('[name=status]').selectOption('Cancelled');
+    await page.locator('[name=reason]').fill('Browser smoke-test cancellation');
     await page.getByRole('button', { name: 'Save change', exact: true }).click();
     await page.locator('[data-status-dialog][open]').waitFor({ state: 'hidden' });
     await page.waitForFunction(id => document.querySelector('[data-change-status="' + id + '"]')?.closest('tr').textContent.includes('Cancelled'), appointmentId);

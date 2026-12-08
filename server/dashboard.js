@@ -1,4 +1,5 @@
 import { DateTime } from 'luxon';
+import { metricLabels, metricSpec, metricTotal } from './drilldown.js';
 import { HttpError, id, date, page } from './validation.js';
 
 export async function locationContext(pool, user, query) {
@@ -19,56 +20,17 @@ export function appointmentScope(user) {
 }
 
 export async function getMetrics(pool, user, context) {
-  const { start, end, date: day, location } = context;
-  const scope = appointmentScope(user);
   const connection = await pool.getConnection();
   try {
-    await connection.query('START TRANSACTION READ ONLY');
-    const [[counts]] = await connection.execute(`SELECT COUNT(*) AS appointments,
-      COALESCE(SUM(st.StatusName = 'Scheduled'), 0) AS scheduled,
-      COALESCE(SUM(st.StatusName = 'Confirmed'), 0) AS confirmed,
-      COALESCE(SUM(st.StatusName = 'In Progress'), 0) AS inProgress,
-      COALESCE(SUM(st.StatusName = 'Completed'), 0) AS completed,
-      COALESCE(SUM(st.StatusName = 'Cancelled'), 0) AS cancelled,
-      COALESCE(SUM(st.StatusName = 'No-Show'), 0) AS noShows,
-      COALESCE(SUM(CASE WHEN st.StatusName <> 'Cancelled' THEN a.BookedDurationMinutes ELSE 0 END), 0) AS bookedMinutes
-      FROM Appointment a JOIN AppointmentStatus st ON st.StatusID = a.StatusID
-      WHERE a.LocationID = ? AND a.StartDateTime >= ? AND a.StartDateTime < ? ${scope.sql}`,
-      [location.locationId, start, end, ...scope.values]);
-    const [[money]] = await connection.execute(`SELECT
-      COALESCE(SUM(CASE WHEN p.TransactionType = 'Charge' THEN p.Amount ELSE 0 END), 0) AS charges,
-      COALESCE(SUM(CASE WHEN p.TransactionType = 'Refund' THEN p.Amount ELSE 0 END), 0) AS refunds
-      FROM PaymentTransaction p JOIN Appointment a ON a.AppointmentID = p.AppointmentID
-      WHERE p.PaymentStatus = 'Succeeded' AND a.LocationID = ?
-      AND p.TransactionDate >= ? AND p.TransactionDate < ? ${scope.sql}`,
-      [location.locationId, start, end, ...scope.values]);
-    let capacity = {};
-    if (user.role !== 'Customer') {
-      const staffFilter = user.role === 'Staff' ? ' AND s.StaffID = ?' : '';
-      const staffParams = user.role === 'Staff' ? [user.staffId] : [];
-      const [[staff]] = await connection.execute(`SELECT COUNT(*) AS activeStaff FROM Staff s
-        JOIN UserAccount u ON u.UserID = s.UserID WHERE s.ActiveFlag = 1 AND u.AccountStatus = 'Active'
-        AND s.LocationID = ? ${staffFilter}`, [location.locationId, ...staffParams]);
-      const [[slots]] = await connection.execute(`WITH RECURSIVE ticks AS (
-        SELECT 0 AS n UNION ALL SELECT n + 15 FROM ticks WHERE n < 1425
-      ), available AS (
-        SELECT s.StaffID, TIMESTAMP(?) + INTERVAL ticks.n MINUTE AS slotStart
-        FROM Staff s JOIN UserAccount u ON u.UserID = s.UserID CROSS JOIN ticks
-        WHERE s.LocationID = ? AND s.ActiveFlag = 1 AND u.AccountStatus = 'Active' ${staffFilter}
-        AND fn_IsStaffAvailable(s.StaffID, TIMESTAMP(?) + INTERVAL ticks.n MINUTE,
-          TIMESTAMP(?) + INTERVAL (ticks.n + 15) MINUTE)
-      ) SELECT COUNT(DISTINCT StaffID) AS workingStaff,
-        COALESCE(SUM(NOT EXISTS (SELECT 1 FROM Appointment a JOIN AppointmentStatus st ON st.StatusID = a.StatusID
-          WHERE a.StaffID = available.StaffID AND st.StatusName <> 'Cancelled'
-          AND available.slotStart < a.EndDateTime AND available.slotStart + INTERVAL 15 MINUTE > a.StartDateTime)), 0) AS availableQuarterHours
-        FROM available`, [day, location.locationId, ...staffParams, day, day]);
-      capacity = { ...staff, ...slots };
+    await connection.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+    await connection.query('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
+    const metrics = {};
+    for (const metric of Object.keys(metricLabels)) {
+      if (user.role === 'Customer' && ['activeStaff', 'workingStaff', 'availableQuarterHours'].includes(metric)) continue;
+      metrics[metric] = (await metricTotal(connection, metricSpec(user, context, metric))).value;
     }
     await connection.commit();
-    const metrics = Object.fromEntries(Object.entries({ ...counts, ...money, ...capacity }).map(([key, value]) => [key, Number(value)]));
-    // Money subtraction happens in SQL DECIMAL in reports; round the two daily DECIMAL totals here.
-    metrics.netRevenue = Math.round((metrics.charges - metrics.refunds) * 100) / 100;
-    return { date: day, location, metrics, refreshedAt: new Date().toISOString(), scope: user.role };
+    return { date: context.date, location: context.location, metrics, refreshedAt: new Date().toISOString(), scope: user.role };
   } catch (error) { await connection.rollback(); throw error; }
   finally { connection.release(); }
 }

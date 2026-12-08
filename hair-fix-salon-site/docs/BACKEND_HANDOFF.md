@@ -1,6 +1,8 @@
-# Backend handoff: tasks 1–3
+# Backend handoff: tasks 1–6
 
 The backend is implemented in `server/`. Start with [setup and scope](../../TASKS_1_2_3_README.md).
+
+For the latest additive migration, use [tasks 4–6](../../TASKS_4_5_6_README.md). Daily cards and drill-downs share `server/drilldown.js`; `server/metadata.js` resolves and validates `ScreenDefinition`, `INDICATOR`, and `VALUE` for the reusable `assets/metadata-form.js` renderer. `setup:web` applies migration 002 and adds grid indexes after migration 001.
 
 ## Files to know
 
@@ -28,8 +30,7 @@ Any future history trigger should use the authenticated actor verified by this b
 
 ## Next integrations
 
-- Add metric-specific drill-down filters to the paged read path.
-- Add INDICATOR/VALUE metadata and a shared form renderer/validator.
+- Extend the implemented drill-downs and metadata only as new requirements need them; preserve server authorization and bounded pages.
 - Add temporal history tables, a denormalized audit view, and a server-authorized audit endpoint.
 - Keep warehouse/reporting reads separate from the operational daily metrics.
 - Add tests for the original overlap concurrency and payment integrity issues before claiming they are fixed.

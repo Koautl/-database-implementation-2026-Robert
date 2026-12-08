@@ -1,0 +1,58 @@
+> hair-fix-salon@0.2.0 test
+> node --test test/unit.test.js
+
+TAP version 13
+# Subtest: password hashes use unique salts and verify only the correct password
+ok 1 - password hashes use unique salts and verify only the correct password
+  ---
+  duration_ms: 371.713191
+  ...
+# Subtest: session cookie parser and CSRF comparison reject malformed tokens
+ok 2 - session cookie parser and CSRF comparison reject malformed tokens
+  ---
+  duration_ms: 0.551213
+  ...
+# Subtest: dates and IDs reject malformed and impossible input
+ok 3 - dates and IDs reject malformed and impossible input
+  ---
+  duration_ms: 23.207812
+  ...
+# Subtest: pagination is bounded and cannot inject SQL
+ok 4 - pagination is bounded and cannot inject SQL
+  ---
+  duration_ms: 0.995093
+  ...
+# Subtest: browser identity fields are rejected
+ok 5 - browser identity fields are rejected
+  ---
+  duration_ms: 0.39458
+  ...
+# Subtest: booking preserves salon wall time and rejects ambiguous DST times
+ok 6 - booking preserves salon wall time and rejects ambiguous DST times
+  ---
+  duration_ms: 4.288796
+  ...
+# Subtest: configuration refuses a root runtime login and production HTTP
+ok 7 - configuration refuses a root runtime login and production HTTP
+  ---
+  duration_ms: 0.513245
+  ...
+# Subtest: metadata validates integer bounds, allowed values, dates and read-only fields
+ok 8 - metadata validates integer bounds, allowed values, dates and read-only fields
+  ---
+  duration_ms: 0.823744
+  ...
+# Subtest: metadata conditional requirements and malformed patterns fail closed
+ok 9 - metadata conditional requirements and malformed patterns fail closed
+  ---
+  duration_ms: 0.798042
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 579.5185

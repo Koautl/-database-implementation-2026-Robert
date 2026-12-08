@@ -41,6 +41,8 @@
     updateAppointmentStatus: (id, body) => request('/appointments/' + encodeURIComponent(id) + '/status', { method: 'PATCH', body: JSON.stringify(body) }),
     getTransitions: id => request('/appointments/' + encodeURIComponent(id) + '/transitions'),
     getDailyDashboard: parameters => request('/dashboard/daily?' + query(parameters)),
+    getDrilldown: parameters => request('/dashboard/drilldown?' + query(parameters)),
+    getScreen: (key, parameters = {}) => request('/metadata/screens/' + encodeURIComponent(key) + '?' + query(parameters)),
     getAppointments: parameters => request('/appointments?' + query(parameters))
   };
   global.HairFixApiError = ApiError;

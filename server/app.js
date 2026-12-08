@@ -7,6 +7,8 @@ import { buildAuth, requireAuth, allow, csrf, publicUser, dashboardRoutes } from
 import { HttpError, id, date, text, rejectIdentityFields, startDateTime } from './validation.js';
 import { locationContext, getMetrics, getAppointments, appointmentScope } from './dashboard.js';
 import { withActor } from './database.js';
+import { getDrilldown } from './drilldown.js';
+import { getScreen, validateScreen } from './metadata.js';
 
 export async function createApp({ pool, config, log = line => console.log(JSON.stringify(line)) }) {
   const app = express();
@@ -84,6 +86,13 @@ export async function createApp({ pool, config, log = line => console.log(JSON.s
   app.get('/api/v1/dashboard/daily', requireAuth, metrics);
   app.get('/api/v1/admin/overview', allow('Administrator'), metrics);
   app.get('/api/v1/customer/dashboard', allow('Customer'), metrics);
+  app.get('/api/v1/dashboard/drilldown', requireAuth, async (req, res) => {
+    const context = await locationContext(pool, req.auth.user, req.query);
+    res.json(await getDrilldown(pool, req.auth.user, context, req.query));
+  });
+  app.get('/api/v1/metadata/screens/:screenKey', requireAuth, async (req, res) => {
+    res.json(await getScreen(pool, req.auth, req.params.screenKey, req.query, req.query.appointmentId));
+  });
   const appointments = async (req, res) => {
     const context = await locationContext(pool, req.auth.user, req.query);
     res.json(await getAppointments(pool, req.auth.user, context, req.query));
@@ -100,12 +109,8 @@ export async function createApp({ pool, config, log = line => console.log(JSON.s
     return row;
   }
   app.get('/api/v1/appointments/:id/transitions', requireAuth, async (req, res) => {
-    const row = await ownedAppointment(req);
-    const roleColumn = { Customer: 'CustomerAllowed', Staff: 'StaffAllowed', Administrator: 'AdministratorAllowed' }[req.auth.user.role];
-    const [rows] = await pool.execute(`SELECT s.StatusName AS status, t.RequiresReason AS requiresReason
-      FROM AppointmentStatusTransition t JOIN AppointmentStatus s ON s.StatusID = t.ToStatusID
-      WHERE t.FromStatusID = ? AND t.${roleColumn} = 1 ORDER BY s.SortOrder`, [row.StatusID]);
-    res.json(rows);
+    const screen = await getScreen(pool, req.auth, 'appointment-status', {}, req.params.id);
+    res.json((screen.fields.find(f => f.fieldKey === 'status')?.options || []).map(o => ({ status: o.value, requiresReason: o.requiresReason })));
   });
   app.get('/api/v1/availability', allow('Customer', 'Administrator'), async (req, res) => {
     const serviceId = id(req.query.serviceId, 'Service'), day = date(req.query.date);
@@ -129,6 +134,9 @@ export async function createApp({ pool, config, log = line => console.log(JSON.s
     if (user.role === 'Customer' && req.body.customerId != null && String(req.body.customerId) !== String(user.customerId)) {
       throw new HttpError(403, 'You can book only for your own account');
     }
+    const bookingFields = { ...req.body, locationId: req.body.locationId || '1' };
+    if (user.role === 'Customer') delete bookingFields.customerId;
+    validateScreen(await getScreen(pool, req.auth, 'booking', bookingFields), bookingFields);
     const staffId = id(req.body.staffId, 'Staff'), serviceId = id(req.body.serviceId, 'Service');
     const context = await locationContext(pool, user, { locationId: req.body.locationId });
     const [[member]] = await pool.execute('SELECT StaffID FROM Staff WHERE StaffID = ? AND LocationID = ?', [staffId, context.location.locationId]);
@@ -146,6 +154,7 @@ export async function createApp({ pool, config, log = line => console.log(JSON.s
   app.patch('/api/v1/appointments/:id/status', requireAuth, csrf, async (req, res) => {
     rejectIdentityFields(req.body);
     await ownedAppointment(req);
+    validateScreen(await getScreen(pool, req.auth, 'appointment-status', req.body, req.params.id), req.body);
     const status = text(req.body.status, 30, 'Status', true), reason = text(req.body.reason, 500, 'Reason');
     if (req.auth.user.role === 'Customer' && status !== 'Cancelled') throw new HttpError(403, 'Customers can only cancel appointments');
     await withActor(pool, req.auth.sessionHash, conn => conn.execute('CALL sp_ChangeAppointmentStatus(?, ?, ?, ?)',
