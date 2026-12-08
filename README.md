@@ -19,3 +19,7 @@ Existing users: run `npm ci`, `npm run setup:web`, then `npm start`. Keep your l
 ## Task 7 branch
 
 `Adding-Task-7` adds validity-period history for the mutable salon tables and a staff/administrator audit screen. It does not replace the Tasks 4–6 branch. See [the Task 7 notes](TASKS_7_README.md). Run `npm run setup:web` again so migration `003_temporal_history.sql` is applied.
+
+## Task 8 branch
+
+`Adding-Task-8` adds an empty DuckDB star schema beside MySQL. It does not load salon rows or replace the Task 7 branch. See [the Task 8 notes](TASKS_8_README.md). Run `npm run setup:warehouse` to create the warehouse file and print the DuckDB catalog.

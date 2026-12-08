@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "dev": "node --env-file-if-exists=.env --watch server/index.js",
     "setup:web": "node --env-file-if-exists=.env scripts/setup-web.js",
+    "setup:warehouse": "node scripts/setup-warehouse.js",
     "test": "node --test test/unit.test.js",
     "test:integration": "node --env-file-if-exists=.env --test --test-concurrency=1 test/integration.test.js",
     "test:browser": "node --env-file-if-exists=.env test/browser-smoke.js",
@@ -18,6 +19,7 @@
     "test:tasks456:browser": "node --env-file-if-exists=.env test/tasks456-browser.js"
   },
   "dependencies": {
+    "@duckdb/node-api": "^2.0.1-r.1",
     "express": "^5.1.0",
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",

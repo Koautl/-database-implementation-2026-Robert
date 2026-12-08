@@ -50,7 +50,8 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | 4–5 | Metric drill-downs and server paging | Robert | Implemented/tested | [Tasks 4–6 guide](TASKS_4_5_6_README.md), [D01–D03 / P01–P02 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 6 | Workflow and INDICATOR/VALUE metadata screens | Robert | Implemented/tested | [M01–M05 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md); exact class naming confirmation still open |
 | 7 | Temporal history and audit query screen | Robert | In progress | Branch `Adding-Task-7`. Version tables, triggers, audit view, and screen are implemented. Unit tests pass. Database evidence is pending `npm run setup:web` and `npm run test:tasks7`. [Notes](TASKS_7_README.md) |
-| 8–9 | Columnar warehouse and reporting data model | Unassigned | Open | Pending |
+| 8 | Columnar warehouse schema | Robert | In progress | Branch `Adding-Task-8`. Empty DuckDB star schema and catalog proof. No salon load yet. [Notes](TASKS_8_README.md) |
+| 9 | Region and profit reporting data | Unassigned | Open | Pending |
 | 10 | Intraday incremental ETL | Unassigned | Open | Pending |
 | 11 | Reporting database and BI simulation queries | Unassigned | Open | Pending |
 | 12–13 | Dummy data and performance evidence | Unassigned | Open | Pending |
