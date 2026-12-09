@@ -35,8 +35,8 @@ before(async () => {
   const [appointment] = await root.execute(`INSERT INTO Appointment (CustomerID, StaffID, ServiceID, LocationID, StartDateTime, EndDateTime, BookedPrice, BookedDurationMinutes, StatusID, Notes)
     VALUES (1, 1, 1, 1, ?, DATE_ADD(?, INTERVAL 45 MINUTE), 45.00, 45, ?, 'Task 7 original')`, [day + ' 09:00:00', day + ' 09:00:00', scheduledStatusId]);
   appointmentId = String(appointment.insertId);
-  const [location] = await root.execute(`INSERT INTO Location (SalonName, AddressLine1, City, StateCode, PostalCode, Phone, TimeZone)
-    VALUES ('Task 7 other salon', '9 Audit Street', 'Newark', 'NJ', '07102', '555-0199', 'America/New_York')`);
+  const [location] = await root.execute(`INSERT INTO Location (SalonName, AddressLine1, City, StateCode, Region, PostalCode, Phone, TimeZone)
+    VALUES ('Task 7 other salon', '9 Audit Street', 'Newark', 'NJ', 'Northeast', '07102', '555-0199', 'America/New_York')`);
   const [other] = await root.execute(`INSERT INTO Appointment (CustomerID, StaffID, ServiceID, LocationID, StartDateTime, EndDateTime, BookedPrice, BookedDurationMinutes, StatusID, Notes)
     VALUES (1, 1, 1, ?, ?, DATE_ADD(?, INTERVAL 45 MINUTE), 45.00, 45, ?, 'Other location')`, [location.insertId, day + ' 15:00:00', day + ' 15:00:00', scheduledStatusId]);
   otherAppointmentId = String(other.insertId);

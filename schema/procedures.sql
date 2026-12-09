@@ -12,6 +12,7 @@ GRANT SELECT ON hair_fix_salon.PaymentMethod               TO 'hfs_definer'@'loc
 GRANT SELECT (UserID, Email, FirstName, LastName, RoleID, AccountStatus)
              ON hair_fix_salon.UserAccount                 TO 'hfs_definer'@'localhost';
 GRANT SELECT ON hair_fix_salon.Service                     TO 'hfs_definer'@'localhost';
+GRANT SELECT ON hair_fix_salon.ServiceCost                 TO 'hfs_definer'@'localhost';
 GRANT SELECT ON hair_fix_salon.StaffService                TO 'hfs_definer'@'localhost';
 GRANT SELECT, UPDATE         ON hair_fix_salon.Customer           TO 'hfs_definer'@'localhost';
 GRANT SELECT, UPDATE         ON hair_fix_salon.Staff              TO 'hfs_definer'@'localhost';
@@ -39,6 +40,7 @@ DROP PROCEDURE IF EXISTS sp_ApplyStatusChange;
 DROP PROCEDURE IF EXISTS sp_RescheduleAppointment;
 DROP PROCEDURE IF EXISTS sp_BookAppointment;
 DROP PROCEDURE IF EXISTS sp_ResolveActor;
+DROP FUNCTION  IF EXISTS fn_ServiceCostAsOf;
 DROP FUNCTION  IF EXISTS fn_IsStaffAvailable;
 DROP FUNCTION  IF EXISTS fn_SalonNow;
 DROP FUNCTION  IF EXISTS fn_InCallerTransaction;
@@ -173,6 +175,27 @@ BEGIN
     END IF;
 END$$
 
+CREATE DEFINER = 'hfs_definer'@'localhost' FUNCTION fn_ServiceCostAsOf(
+    p_ServiceID INT UNSIGNED,
+    p_AsOf      DATETIME
+) RETURNS DECIMAL(10,2)
+NOT DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE v_Cost DECIMAL(10,2);
+    SELECT CostAmount
+      INTO v_Cost
+      FROM ServiceCost
+     WHERE ServiceID = p_ServiceID
+       AND EffectiveFrom <= p_AsOf
+       AND (EffectiveTo IS NULL OR EffectiveTo > p_AsOf)
+     ORDER BY EffectiveFrom DESC
+     LIMIT 1;
+    RETURN v_Cost;
+END$$
+
+GRANT EXECUTE ON FUNCTION hair_fix_salon.fn_ServiceCostAsOf TO 'hfs_definer'@'localhost'$$
+
 CREATE DEFINER = 'hfs_definer'@'localhost' PROCEDURE sp_BookAppointment(IN  p_ActorUserID   BIGINT UNSIGNED,
                                     IN  p_CustomerID    BIGINT UNSIGNED,
                                     IN  p_StaffID       BIGINT UNSIGNED,
@@ -192,6 +215,7 @@ BEGIN
     DECLARE v_LocationActive BOOLEAN;
     DECLARE v_ServiceActive  BOOLEAN;
     DECLARE v_Price          DECIMAL(10,2);
+    DECLARE v_Cost           DECIMAL(10,2);
     DECLARE v_Duration       SMALLINT UNSIGNED;
     DECLARE v_End            DATETIME;
     DECLARE v_Now            DATETIME;
@@ -270,6 +294,11 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Appointment must start in the future';
     END IF;
 
+    SET v_Cost = fn_ServiceCostAsOf(p_ServiceID, p_StartDateTime);
+    IF v_Cost IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No service cost is effective at the appointment start';
+    END IF;
+
     SET v_End = p_StartDateTime + INTERVAL v_Duration MINUTE;
 
     IF NOT fn_IsStaffAvailable(p_StaffID, p_StartDateTime, v_End) THEN
@@ -294,10 +323,10 @@ BEGIN
 
     INSERT INTO Appointment
         (CustomerID, StaffID, ServiceID, LocationID, StartDateTime, EndDateTime,
-         BookedPrice, BookedDurationMinutes, StatusID, Notes)
+         BookedPrice, BookedCost, BookedDurationMinutes, StatusID, Notes)
     VALUES
         (p_CustomerID, p_StaffID, p_ServiceID, v_LocationID, p_StartDateTime, v_End,
-         v_Price, v_Duration, v_ScheduledID, NULLIF(TRIM(p_Notes), ''));
+         v_Price, v_Cost, v_Duration, v_ScheduledID, NULLIF(TRIM(p_Notes), ''));
     SET p_AppointmentID = LAST_INSERT_ID();
 
     INSERT INTO AppointmentHistory

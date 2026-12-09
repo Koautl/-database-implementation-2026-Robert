@@ -14,6 +14,11 @@ ALTER TABLE PaymentMethod
 ALTER TABLE Service
     ADD CONSTRAINT uq_Service_ServiceName UNIQUE (ServiceName);
 
+ALTER TABLE ServiceCost
+    ADD CONSTRAINT fk_ServiceCost_ServiceID
+        FOREIGN KEY (ServiceID) REFERENCES Service (ServiceID)
+        ON DELETE RESTRICT ON UPDATE RESTRICT;
+
 -- BR-01: one account per email.
 ALTER TABLE UserAccount
     ADD CONSTRAINT ux_UserAccount_Email UNIQUE (Email);

@@ -23,3 +23,7 @@ Existing users: run `npm ci`, `npm run setup:web`, then `npm start`. Keep your l
 ## Task 8 branch
 
 `Adding-Task-8` adds an empty DuckDB star schema beside MySQL. It does not load salon rows or replace the Task 7 branch. See [the Task 8 notes](TASKS_8_README.md). Run `npm run setup:warehouse` to create the warehouse file and print the DuckDB catalog.
+
+## Task 9 region and profit data
+
+Locations now have an explicit region, services have an effective-dated cost, and each appointment stores the cost that applied at its start. Quarterly profit can differ by region. The DuckDB warehouse is still empty. See [the Task 9 notes](TASKS_9_README.md). Run `npm run setup:web` again so migration `004_region_and_cost.sql` is applied.

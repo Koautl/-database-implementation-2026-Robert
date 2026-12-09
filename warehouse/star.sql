@@ -1,9 +1,11 @@
 -- Empty columnar star schema for Hair Fix Salon reporting.
 -- This file is applied to a DuckDB file. It does not create objects in MySQL.
--- No salon rows are inserted. Region, cost, and the ETL watermark stay empty for later tasks.
+-- No salon rows are inserted. The ETL watermark stays empty until the intraday load.
 -- Customer, staff, and service use Type 2 columns (ValidFrom, ValidTo, IsCurrent).
 -- Appointment status is Type 1: one row per operational status id.
--- Location is Type 1 in this task and already has a Region column for the later profit report.
+-- Location is Type 1. Region is copied from Location.Region and is not derived from the state.
+-- FactAppointment.CostAmount is a write-once copy of Appointment.BookedCost.
+-- Do not recompute it from the latest ServiceCost. FactPayment.CostAmount is unused so profit is not counted twice.
 
 CREATE TABLE IF NOT EXISTS DimDate (
     DateKey INTEGER PRIMARY KEY,
@@ -96,7 +98,7 @@ CREATE TABLE IF NOT EXISTS FactAppointment (
     StatusKey BIGINT,
     BookedPrice DECIMAL(10,2),
     BookedDurationMinutes SMALLINT,
-    CostAmount DECIMAL(10,2),
+    CostAmount DECIMAL(10,2), -- write-once copy of Appointment.BookedCost; not the latest ServiceCost
     SourceSystem VARCHAR NOT NULL,
     LoadedAt TIMESTAMP NOT NULL,
     SourceUpdatedAt TIMESTAMP
@@ -113,7 +115,7 @@ CREATE TABLE IF NOT EXISTS FactPayment (
     Amount DECIMAL(10,2),
     TransactionType VARCHAR,
     PaymentStatus VARCHAR,
-    CostAmount DECIMAL(10,2),
+    CostAmount DECIMAL(10,2), -- unused; recognized cost is stored only on FactAppointment
     SourceSystem VARCHAR NOT NULL,
     LoadedAt TIMESTAMP NOT NULL,
     SourceUpdatedAt TIMESTAMP
