@@ -66,3 +66,10 @@ repository or directly in the script. A configured login path may also be used:
 The command returns a nonzero status if assembly, SQL execution, or verification
 fails. MySQL output is written to `schema/logs/build_YYYYMMDD_HHMMSS.log`.
 
+## Additive final-project migrations
+
+The web setup applies `schema/migrations/001_web_sessions.sql` through
+`005_integrity.sql` without dropping the ODS. Migration 005 adds payment
+constraints and idempotency handling, locking-aware booking procedures, and
+the administrator-only correction procedure. Run `npm run setup:web` after the
+destructive base build and before `npm run setup:etl`.

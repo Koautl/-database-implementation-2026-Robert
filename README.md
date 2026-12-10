@@ -27,3 +27,7 @@ Existing users: run `npm ci`, `npm run setup:web`, then `npm start`. Keep your l
 ## Task 9 region and profit data
 
 Locations now have an explicit region, services have an effective-dated cost, and each appointment stores the cost that applied at its start. Quarterly profit can differ by region. The DuckDB warehouse is still empty. See [the Task 9 notes](TASKS_9_README.md). Run `npm run setup:web` again so migration `004_region_and_cost.sql` is applied.
+
+## Tasks 10–16: final data flow and integrity
+
+The intraday warehouse/reporting flow, deterministic scale seed, performance evidence, payment constraints, concurrency policy, and audit correction path are documented in [TASKS_10_16_README.md](TASKS_10_16_README.md). The main commands are `npm run setup:etl`, `npm run intraday`, `npm run reporting:pull`, `npm run seed:demo`, `npm run seed:large`, `npm run test:etl`, `npm run test:integrity`, and `npm run test:performance`. Run the seed only against an isolated development ODS.

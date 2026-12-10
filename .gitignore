@@ -7,4 +7,6 @@ schema/logs/
 test-artifacts/
 warehouse/*.duckdb
 warehouse/*.duckdb.wal
+reporting/*.duckdb
+reporting/*.duckdb.wal
 .DS_Store

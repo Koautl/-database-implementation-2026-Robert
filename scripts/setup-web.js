@@ -19,7 +19,7 @@ try {
   if (!/^8\./.test(version.version) || /MariaDB/i.test(version.version)) throw new Error('Use MySQL 8.x, not MariaDB');
   const [[tz]] = await connection.query("SELECT CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') AS salon_now");
   if (!tz.salon_now) throw new Error('Load the MySQL named time-zone tables before setup; see TASKS_1_2_3_README.md');
-  for (const migration of ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql', '004_region_and_cost.sql']) {
+  for (const migration of ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql', '004_region_and_cost.sql', '005_integrity.sql']) {
   const source = await readFile(new URL('../schema/migrations/' + migration, import.meta.url), 'utf8');
   let delimiter = ';', buffer = '';
   for (const line of source.split('\n')) {
