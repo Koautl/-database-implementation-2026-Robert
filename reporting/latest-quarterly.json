@@ -1,0 +1,125 @@
+{
+  "warehouseRunId": "c7b9eb99-5ff0-4ac3-943a-38b924109296",
+  "warehouseLoadedAt": "2026-12-09T19:56:37.344Z",
+  "from": "2025-01-01",
+  "to": "2027-12-31",
+  "rows": [
+    {
+      "CalendarYear": 2025,
+      "CalendarQuarter": 1,
+      "Region": "Northeast",
+      "Revenue": 489622,
+      "RecognizedCost": 187968,
+      "Profit": 301654,
+      "Appointments": 9240
+    },
+    {
+      "CalendarYear": 2025,
+      "CalendarQuarter": 2,
+      "Region": "Northeast",
+      "Revenue": 496064,
+      "RecognizedCost": 190385,
+      "Profit": 305679,
+      "Appointments": 9360
+    },
+    {
+      "CalendarYear": 2025,
+      "CalendarQuarter": 3,
+      "Region": "Northeast",
+      "Revenue": 502679,
+      "RecognizedCost": 192894,
+      "Profit": 309785,
+      "Appointments": 9480
+    },
+    {
+      "CalendarYear": 2025,
+      "CalendarQuarter": 4,
+      "Region": "Northeast",
+      "Revenue": 502319,
+      "RecognizedCost": 192814,
+      "Profit": 309505,
+      "Appointments": 9480
+    },
+    {
+      "CalendarYear": 2026,
+      "CalendarQuarter": 1,
+      "Region": "Northeast",
+      "Revenue": 494777,
+      "RecognizedCost": 193248,
+      "Profit": 301529,
+      "Appointments": 9240
+    },
+    {
+      "CalendarYear": 2026,
+      "CalendarQuarter": 2,
+      "Region": "Northeast",
+      "Revenue": 501167,
+      "RecognizedCost": 195782,
+      "Profit": 305385,
+      "Appointments": 9360
+    },
+    {
+      "CalendarYear": 2026,
+      "CalendarQuarter": 3,
+      "Region": "Northeast",
+      "Revenue": 507360,
+      "RecognizedCost": 198235,
+      "Profit": 309125,
+      "Appointments": 9480
+    },
+    {
+      "CalendarYear": 2026,
+      "CalendarQuarter": 3,
+      "Region": "Southeast",
+      "Revenue": 95,
+      "RecognizedCost": 63,
+      "Profit": 32,
+      "Appointments": 2
+    },
+    {
+      "CalendarYear": 2026,
+      "CalendarQuarter": 4,
+      "Region": "Midwest",
+      "Revenue": 25,
+      "RecognizedCost": 0,
+      "Profit": 25,
+      "Appointments": 3
+    },
+    {
+      "CalendarYear": 2026,
+      "CalendarQuarter": 4,
+      "Region": "Northeast",
+      "Revenue": 535686,
+      "RecognizedCost": 149876,
+      "Profit": 385810,
+      "Appointments": 9486
+    },
+    {
+      "CalendarYear": 2027,
+      "CalendarQuarter": 1,
+      "Region": "Northeast",
+      "Revenue": 603090,
+      "RecognizedCost": 0,
+      "Profit": 603090,
+      "Appointments": 9240
+    },
+    {
+      "CalendarYear": 2027,
+      "CalendarQuarter": 2,
+      "Region": "Northeast",
+      "Revenue": 610844,
+      "RecognizedCost": 0,
+      "Profit": 610844,
+      "Appointments": 9360
+    },
+    {
+      "CalendarYear": 2027,
+      "CalendarQuarter": 3,
+      "Region": "Northeast",
+      "Revenue": 409675,
+      "RecognizedCost": 0,
+      "Profit": 409675,
+      "Appointments": 6280
+    }
+  ]
+}

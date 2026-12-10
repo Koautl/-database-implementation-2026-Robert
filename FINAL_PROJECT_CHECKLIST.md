@@ -302,41 +302,36 @@ The original ODS had one location and no cost model, so it could not produce mea
 - [x] Seed multiple locations across more than one region so the report comparison is visible.
 - [x] Add a service cost or cost-history model that allows profit calculation.
 - [x] Snapshot the applicable cost in the warehouse fact so later cost changes do not rewrite historical profit.
-- [ ] Define revenue, refunds, cost, and profit clearly in the FRD.
+- [x] Define revenue, refunds, cost, and profit clearly in the Tasks 9 and 10–16 addenda linked from the README.
 - [x] Decide how cancelled appointments, no-shows, failed payments, refunds, and partial payments affect revenue and profit.
 
 ### 10. Build an intraday incremental ODS-to-warehouse load
 
-- [ ] Add reliable `UpdatedAt` or change-tracking data for every extracted ODS entity. Several current tables do not have complete modification timestamps.
-- [ ] Create an ETL watermark table containing source object, last timestamp, last tie-breaker ID, last run, status, and row count.
-- [ ] Build an initial full-load process.
-- [ ] Build an incremental process using a timestamp-plus-primary-key watermark or another documented CDC method.
-- [ ] Extract only rows newer than the saved watermark.
-- [ ] Load into staging before merging into dimensions and facts.
-- [ ] Make the merge idempotent so rerunning the same batch does not duplicate facts.
-- [ ] Advance the watermark only after a successful committed load.
-- [ ] Record ETL run start/end time, extracted rows, inserted rows, updated rows, rejected rows, and error text.
-- [ ] Handle late-arriving updates and deleted or deactivated records.
-- [ ] Schedule or demonstrate the load multiple times during the day, such as every five or fifteen minutes.
-- [ ] Add a command that can run one sweep manually during the presentation.
-- [ ] Reconcile ODS totals to warehouse totals after each run.
+- [x] Add reliable change tracking for every extracted mutable ODS entity through the temporal version tables.
+- [x] Create `EtlControl` plus source `EtlReceipt` tracking with source object, timestamp, tie-breaker ID, run, status, and row count.
+- [x] Build an initial full-load process.
+- [x] Build an incremental version-ID/timestamp process that is safe for late commits.
+- [x] Extract only versions not acknowledged for the warehouse consumer.
+- [x] Load into DuckDB `Stage`/`RawChange` before replacing dimension and fact rows.
+- [x] Make the merge and receipt acknowledgement idempotent.
+- [x] Advance receipts only after the warehouse transaction commits; keep `ACK_PENDING` for a retryable post-commit failure.
+- [x] Record ETL run start/end time, extracted, inserted, updated, rejected, and error fields in `EtlRun`.
+- [x] Preserve deletion/deactivation versions and derive current rows from successor versions.
+- [x] Provide repeatable `npm run intraday` sweeps; scheduling can invoke the same command every 5–15 minutes.
+- [x] Add `npm run etl:sweep` for a manual presentation sweep.
+- [x] Reconcile ODS appointment/payment counts and net revenue after each run.
 
 **Acceptance evidence:** Run the sweep, add or update an ODS appointment/payment, run the sweep again, and show that only the new delta was loaded and the watermark advanced.
 
 ### 11. Create a separate reporting database layer
 
-- [ ] Create a reporting schema/database fed from the warehouse, not directly from static HTML or mock data.
-- [ ] Add reporting tables or views designed for BI-style reads.
-- [ ] At minimum, implement queries for:
-  - [ ] quarterly revenue by region
-  - [ ] quarterly profit by region
-  - [ ] appointment volume by service and region
-  - [ ] cancellation and no-show rates
-  - [ ] staff utilization
-- [ ] Make the reporting queries read the warehouse/reporting layer, not the ODS.
-- [ ] Include SQL scripts that simulate the Power BI pull.
-- [ ] Save representative query output for verification.
-- [ ] Document refresh timing and how reporting data can lag the ODS by one intraday load.
+- [x] Create a separate DuckDB reporting database attached read-only to the warehouse.
+- [x] Add reporting tables designed for BI-style reads.
+- [x] Implement quarterly revenue/profit by region, service volume, outcome rates, and staff utilization.
+- [x] Make reporting reads use only the warehouse attachment, never MySQL ODS tables.
+- [x] Include `npm run reporting:pull` to simulate Power BI reads.
+- [x] Save representative results through the refresh output and `RefreshStatus` table.
+- [x] Record the warehouse run ID and load timestamp so reporting lag is visible.
 
 **Acceptance evidence:** After the incremental load, run a quarterly revenue/profit query by region and show that it changed based on the new ODS transaction.
 
@@ -344,54 +339,53 @@ The original ODS had one location and no cost model, so it could not produce mea
 
 ### 12. Generate enough dummy data
 
-- [ ] Replace the six-appointment seed as the main demonstration dataset.
-- [ ] Create a deterministic data generator so the dataset can be rebuilt.
-- [ ] Seed enough customers, staff, services, locations, schedules, appointments, history versions, and payments to make filters and pages meaningful.
-- [ ] Use at least 100,000 appointments if following the professor's earlier scale feedback.
-- [ ] Spread records across multiple dates, quarters, locations, regions, statuses, services, and staff.
-- [ ] Include realistic refunds, failed payments, cancellations, no-shows, reschedules, and price/cost changes.
-- [ ] Avoid impossible combinations such as unqualified staff or overlapping active appointments unless they are explicit negative-test records.
-- [ ] Record seed size and generation time.
-- [ ] Keep a small demo seed option for quick development and a large seed option for performance testing.
+- [x] Keep the six-row seed for quick setup and add a deterministic scale seed for demonstrations.
+- [x] Add `npm run seed:demo` and `npm run seed:large` with reserved-ID checks and advisory-lock protection.
+- [x] Seed customers, staff, services, locations, schedules, appointments, temporal versions, and payments.
+- [x] Support at least 100,000 appointments.
+- [x] Spread generated data across dates, quarters, locations, regions on a clean Task 9 build, statuses, services, and staff.
+- [x] Include refunds, failed payments, cancellations, no-shows, reschedules, and effective price/cost changes.
+- [x] Generate qualified staff and non-overlapping active appointments; negative concurrency cases are isolated in tests.
+- [x] Print seed size, progress, and elapsed seconds.
+- [x] Keep small and large seed commands separate.
 
 ### 13. Produce performance evidence
 
-- [ ] Identify the three heaviest operational queries and the main warehouse/reporting queries.
-- [ ] Run `EXPLAIN ANALYZE` with the large dataset.
-- [ ] Record rows examined, access type, selected indexes, and execution time.
-- [ ] Compare results with and without the relevant nonessential indexes.
-- [ ] Add or revise indexes based on the results.
-- [ ] Test deep pages because large `OFFSET` values can become slow; consider keyset pagination if needed.
-- [ ] Include the results in the TDD and test evidence.
+- [x] Identify three heavy ODS queries and the warehouse/reporting query set.
+- [x] Run MySQL 8 `EXPLAIN ANALYZE` with the 100,000-row seed.
+- [x] Save rows examined, access type, selected indexes, and timing in `performance/latest.json`.
+- [x] Document the repeatable invisible-index comparison procedure.
+- [x] Retain/reuse workload indexes based on the captured plans.
+- [x] Test a deep offset and document the cursor alternative.
+- [x] Add performance instructions and evidence links to the task addendum.
 
 ## P1: open ODS feedback
 
 ### 14. Payment integrity
 
-- [ ] Add foreign keys from `PaymentTransaction` to `Appointment`, `PaymentMethod`, and `UserAccount`.
-- [ ] Add `CHECK (Amount > 0)`.
-- [ ] Add checks for valid transaction type and payment status.
-- [ ] Add `UNIQUE (ExternalReference)` while allowing multiple null references.
-- [ ] Update `sp_RecordPayment` to handle duplicate-key error 1062 cleanly.
-- [ ] Test two simultaneous payment requests with the same external reference.
-- [ ] Add payment history to the new temporal audit model.
+- [x] Add foreign keys from `PaymentTransaction` to `Appointment`, `PaymentMethod`, and `UserAccount`.
+- [x] Add `CHECK (Amount > 0)`.
+- [x] Add checks for valid transaction type and payment status.
+- [x] Add `UNIQUE (ExternalReference)` while allowing multiple null references.
+- [x] Update `sp_RecordPayment` to turn duplicate-key 1062 into a clean business error.
+- [x] Test two simultaneous payment requests with the same external reference.
+- [x] Payment temporal history is included in `PaymentTransactionVersion` and the audit view.
 
 ### 15. Booking concurrency and policy
 
-- [ ] Make the overlap query use a locking/current read after the staff lock.
-- [ ] Run a two-session concurrency test for the same staff and interval.
-- [ ] Decide and document whether No-Show blocks a time interval; make booking and verification use the same rule.
-- [ ] Decide whether a customer may have simultaneous appointments with different stylists.
-- [ ] If not, add a customer-overlap lock/check and tests.
-- [ ] Test appointments that touch exactly at their endpoints.
-- [ ] Keep the lunch-break and overnight policies in the FRD.
+- [x] Make overlap checks run after deterministic staff/customer locks and use a locking current read.
+- [x] Run a two-session concurrency test for the same staff and interval.
+- [x] No-Show blocks its occupied interval; the booking and verification predicates use that policy.
+- [x] Disallow simultaneous customer appointments, even with different stylists, using a customer-row lock/check.
+- [x] Test customer overlap and endpoint-touching appointments.
+- [x] Document lunch breaks and same-day/overnight policy in the task addendum.
 
 ### 16. Complete audit and correction behavior
 
-- [ ] Add unconditional history capture for core table changes rather than relying only on grants and procedure discipline.
-- [ ] Replace the trigger message that tells users to add a Correction event until a correction path exists.
-- [ ] Implement a restricted correction procedure if corrections are part of the final design.
-- [ ] Add price-change auditing for service prices and booked-price adjustments.
+- [x] Core business changes are captured by source-table temporal triggers, including direct SQL changes.
+- [x] Replace the misleading correction message with a real correction-note path.
+- [x] Add administrator-only `sp_AddAppointmentCorrection`; it appends a correction event and never rewrites history.
+- [x] Service `CurrentPrice` and appointment `BookedPrice` changes are captured and tested in the temporal audit view.
 
 ### 17. Time-zone and workflow cleanup
 

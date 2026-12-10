@@ -114,8 +114,8 @@ BEGIN
        AND a1.EndDateTime > a2.StartDateTime
       JOIN AppointmentStatus AS s1 ON s1.StatusID = a1.StatusID
       JOIN AppointmentStatus AS s2 ON s2.StatusID = a2.StatusID
-     WHERE s1.StatusName NOT IN ('Cancelled', 'No-Show')
-       AND s2.StatusName NOT IN ('Cancelled', 'No-Show');
+     WHERE s1.StatusName <> 'Cancelled'
+       AND s2.StatusName <> 'Cancelled';
 
     IF BaseTableCount <> 15 THEN
         SIGNAL SQLSTATE '45000'

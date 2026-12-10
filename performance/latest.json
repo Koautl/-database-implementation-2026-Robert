@@ -1,0 +1,54 @@
+{
+  "mysql": "8.4.11",
+  "ranAt": "2026-12-10T00:55:49.390Z",
+  "queries": [
+    {
+      "name": "daily appointments by location",
+      "sql": "SELECT LocationID,DATE(StartDateTime) WorkDate,COUNT(*) AppointmentCount FROM Appointment WHERE StartDateTime>=? AND StartDateTime<? GROUP BY LocationID,DATE(StartDateTime) ORDER BY WorkDate,LocationID",
+      "params": [
+        "2025-01-01",
+        "2025-04-01"
+      ],
+      "analyze": {
+        "EXPLAIN": "-> Sort: WorkDate, Appointment.LocationID  (actual time=60.7..60.7 rows=231 loops=1)\n    -> Table scan on <temporary>  (actual time=50.6..50.6 rows=231 loops=1)\n        -> Aggregate using temporary table  (actual time=50.6..50.6 rows=231 loops=1)\n            -> Filter: ((Appointment.StartDateTime >= TIMESTAMP'2025-01-01 00:00:00') and (Appointment.StartDateTime < TIMESTAMP'2025-04-01 00:00:00'))  (cost=10177 rows=11101) (actual time=1.61..46.9 rows=9240 loops=1)\n                -> Covering index scan on Appointment using idx_Web_LocationStartID  (cost=10177 rows=99932) (actual time=1.29..35.8 rows=100459 loops=1)\n"
+      },
+      "plan": [
+        {
+          "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"10177.45\"\n    },\n    \"ordering_operation\": {\n      \"using_filesort\": true,\n      \"grouping_operation\": {\n        \"using_temporary_table\": true,\n        \"using_filesort\": false,\n        \"table\": {\n          \"table_name\": \"Appointment\",\n          \"access_type\": \"index\",\n          \"possible_keys\": [\n            \"idx_Web_LocationStartID\",\n            \"idx_Web_LocationStatusStartID\"\n          ],\n          \"key\": \"idx_Web_LocationStartID\",\n          \"used_key_parts\": [\n            \"LocationID\",\n            \"StartDateTime\",\n            \"AppointmentID\"\n          ],\n          \"key_length\": \"15\",\n          \"rows_examined_per_scan\": 99932,\n          \"rows_produced_per_join\": 11101,\n          \"filtered\": \"11.11\",\n          \"using_index\": true,\n          \"cost_info\": {\n            \"read_cost\": \"9067.32\",\n            \"eval_cost\": \"1110.13\",\n            \"prefix_cost\": \"10177.45\",\n            \"data_read_per_join\": \"21M\"\n          },\n          \"used_columns\": [\n            \"AppointmentID\",\n            \"LocationID\",\n            \"StartDateTime\"\n          ],\n          \"attached_condition\": \"((`hair_fix_salon`.`Appointment`.`StartDateTime` >= TIMESTAMP'2025-01-01 00:00:00') and (`hair_fix_salon`.`Appointment`.`StartDateTime` < TIMESTAMP'2025-04-01 00:00:00'))\"\n        }\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "payment revenue by date",
+      "sql": "SELECT DATE(TransactionDate) WorkDate,SUM(CASE WHEN TransactionType='Refund' THEN -Amount ELSE Amount END) NetRevenue FROM PaymentTransaction WHERE PaymentStatus='Succeeded' AND TransactionDate>=? AND TransactionDate<? GROUP BY DATE(TransactionDate) ORDER BY WorkDate",
+      "params": [
+        "2025-01-01",
+        "2025-04-01"
+      ],
+      "analyze": {
+        "EXPLAIN": "-> Sort: WorkDate  (actual time=29.7..29.7 rows=90 loops=1)\n    -> Table scan on <temporary>  (actual time=29.6..29.7 rows=90 loops=1)\n        -> Aggregate using temporary table  (actual time=29.6..29.6 rows=90 loops=1)\n            -> Index range scan on PaymentTransaction using idx_Web_PaymentStatusDateID over (PaymentStatus = 'Succeeded' AND '2025-01-01 00:00:00' <= TransactionDate < '2025-04-01 00:00:00'), with index condition: ((PaymentTransaction.PaymentStatus = 'Succeeded') and (PaymentTransaction.TransactionDate >= TIMESTAMP'2025-01-01 00:00:00') and (PaymentTransaction.TransactionDate < TIMESTAMP'2025-04-01 00:00:00'))  (cost=8218 rows=18262) (actual time=2.21..24.3 rows=10022 loops=1)\n"
+      },
+      "plan": [
+        {
+          "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"26480.16\"\n    },\n    \"ordering_operation\": {\n      \"using_filesort\": false,\n      \"grouping_operation\": {\n        \"using_temporary_table\": true,\n        \"using_filesort\": true,\n        \"cost_info\": {\n          \"sort_cost\": \"18262.00\"\n        },\n        \"table\": {\n          \"table_name\": \"PaymentTransaction\",\n          \"access_type\": \"range\",\n          \"possible_keys\": [\n            \"idx_Payment_DateStatus\",\n            \"idx_Web_PaymentStatusDateID\"\n          ],\n          \"key\": \"idx_Web_PaymentStatusDateID\",\n          \"used_key_parts\": [\n            \"PaymentStatus\",\n            \"TransactionDate\"\n          ],\n          \"key_length\": \"55\",\n          \"rows_examined_per_scan\": 18262,\n          \"rows_produced_per_join\": 18262,\n          \"filtered\": \"100.00\",\n          \"index_condition\": \"((`hair_fix_salon`.`PaymentTransaction`.`PaymentStatus` = 'Succeeded') and (`hair_fix_salon`.`PaymentTransaction`.`TransactionDate` >= TIMESTAMP'2025-01-01 00:00:00') and (`hair_fix_salon`.`PaymentTransaction`.`TransactionDate` < TIMESTAMP'2025-04-01 00:00:00'))\",\n          \"cost_info\": {\n            \"read_cost\": \"6391.96\",\n            \"eval_cost\": \"1826.20\",\n            \"prefix_cost\": \"8218.16\",\n            \"data_read_per_join\": \"9M\"\n          },\n          \"used_columns\": [\n            \"TransactionID\",\n            \"Amount\",\n            \"TransactionType\",\n            \"PaymentStatus\",\n            \"TransactionDate\"\n          ]\n        }\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "deep appointment page",
+      "sql": "SELECT AppointmentID,StartDateTime,CustomerID,StaffID,ServiceID FROM Appointment WHERE LocationID=? ORDER BY StartDateTime,AppointmentID LIMIT 100 OFFSET 90000",
+      "params": [
+        1
+      ],
+      "analyze": {
+        "EXPLAIN": "-> Limit/Offset: 100/90000 row(s)  (cost=5549 rows=0) (actual time=58.2..58.2 rows=0 loops=1)\n    -> Index lookup on Appointment using idx_Web_LocationStartID (LocationID=1)  (cost=5549 rows=49966) (actual time=6.03..57.2 rows=33787 loops=1)\n"
+      },
+      "plan": [
+        {
+          "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"5549.35\"\n    },\n    \"ordering_operation\": {\n      \"using_filesort\": false,\n      \"table\": {\n        \"table_name\": \"Appointment\",\n        \"access_type\": \"ref\",\n        \"possible_keys\": [\n          \"idx_Web_LocationStartID\",\n          \"idx_Web_LocationStatusStartID\"\n        ],\n        \"key\": \"idx_Web_LocationStartID\",\n        \"used_key_parts\": [\n          \"LocationID\"\n        ],\n        \"key_length\": \"2\",\n        \"ref\": [\n          \"const\"\n        ],\n        \"rows_examined_per_scan\": 49966,\n        \"rows_produced_per_join\": 49966,\n        \"filtered\": \"100.00\",\n        \"cost_info\": {\n          \"read_cost\": \"552.75\",\n          \"eval_cost\": \"4996.60\",\n          \"prefix_cost\": \"5549.35\",\n          \"data_read_per_join\": \"98M\"\n        },\n        \"used_columns\": [\n          \"AppointmentID\",\n          \"CustomerID\",\n          \"StaffID\",\n          \"ServiceID\",\n          \"LocationID\",\n          \"StartDateTime\"\n        ]\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "relevantIndexCount": 8
+}\n
