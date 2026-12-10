@@ -76,7 +76,7 @@ export async function getAudit(pool, user, query) {
       ChangedBy AS changedBy, ChangeAction AS action, AttributeName AS attributeName, OldValue AS oldValue,
       NewValue AS newValue, ValidFrom AS validFrom, ValidTo AS validTo, VersionID AS versionId
       FROM vw_TemporalAudit WHERE ${parsed.sql}
-      ORDER BY ChangeTime DESC, VersionID DESC, AttributeName ASC LIMIT ? OFFSET ?`,
+      ORDER BY ChangeTime DESC, EntityType ASC, VersionID DESC, AttributeName ASC LIMIT ? OFFSET ?`,
       [...parsed.params, parsed.limit, parsed.offset]);
     await connection.commit();
     const totalCount = Number(count.totalCount);

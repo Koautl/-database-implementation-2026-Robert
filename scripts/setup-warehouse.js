@@ -6,17 +6,13 @@ const expected = ['DimAppointmentStatus', 'DimCustomer', 'DimDate', 'DimLocation
   'EtlControl', 'FactAppointment', 'FactPayment'];
 const databasePath = fileURLToPath(new URL('../warehouse/hair_fix_warehouse.duckdb', import.meta.url));
 
-function statements(sql) {
-  return sql.split('\n').filter(line => !line.trim().startsWith('--')).join('\n')
-    .split(';').map(statement => statement.trim()).filter(Boolean);
-}
-
 await mkdir(fileURLToPath(new URL('../warehouse/', import.meta.url)), { recursive: true });
 const instance = await DuckDBInstance.create(databasePath);
 const connection = await instance.connect();
 try {
   const source = await readFile(new URL('../warehouse/star.sql', import.meta.url), 'utf8');
-  for (const statement of statements(source)) await connection.run(statement);
+  // Let DuckDB parse SQL, including semicolons inside comments and literals.
+  await connection.run(source);
   const version = (await connection.runAndReadAll('SELECT version() AS engine_version')).getRowObjectsJS()[0].engine_version;
   const tables = (await connection.runAndReadAll(`SELECT table_name FROM duckdb_tables()
     WHERE schema_name = 'main' AND NOT internal ORDER BY table_name`)).getRowObjectsJS().map(row => row.table_name);

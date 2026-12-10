@@ -1,5 +1,21 @@
 USE hair_fix_salon;
 
+-- The locked definer needs all source fields to copy a full user version.
+-- This is not granted to staff, administrators, or the web account.
+GRANT SELECT ON hair_fix_salon.UserAccount TO 'hfs_definer'@'localhost';
+
+-- MySQL checks TRIGGER privileges at activation for the locked definer.
+GRANT TRIGGER ON hair_fix_salon.Location TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.UserAccount TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.Customer TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.Staff TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.Service TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.StaffService TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.StaffSchedule TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.AppointmentStatusTransition TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.Appointment TO 'hfs_definer'@'localhost';
+GRANT TRIGGER ON hair_fix_salon.PaymentTransaction TO 'hfs_definer'@'localhost';
+
 -- Temporal copies of mutable salon rows. AppointmentHistory remains the older event log
 -- used by vw_CancellationNoShow. These version tables are the validity-period history.
 -- Role, AppointmentStatus, PaymentMethod, and WebSession are excluded: the first three are
@@ -31,7 +47,7 @@ CREATE TABLE IF NOT EXISTS LocationVersion (
     CONSTRAINT chk_LocationVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.LocationVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.LocationVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.LocationVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS UserAccountVersion (
@@ -58,7 +74,7 @@ CREATE TABLE IF NOT EXISTS UserAccountVersion (
     CONSTRAINT chk_UserAccountVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.UserAccountVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.UserAccountVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.UserAccountVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS CustomerVersion (
@@ -81,7 +97,7 @@ CREATE TABLE IF NOT EXISTS CustomerVersion (
     CONSTRAINT chk_CustomerVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.CustomerVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.CustomerVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.CustomerVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS StaffVersion (
@@ -106,7 +122,7 @@ CREATE TABLE IF NOT EXISTS StaffVersion (
     CONSTRAINT chk_StaffVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.StaffVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.StaffVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.StaffVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS ServiceVersion (
@@ -130,7 +146,7 @@ CREATE TABLE IF NOT EXISTS ServiceVersion (
     CONSTRAINT chk_ServiceVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.ServiceVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.ServiceVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.ServiceVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS StaffServiceVersion (
@@ -152,7 +168,7 @@ CREATE TABLE IF NOT EXISTS StaffServiceVersion (
     CONSTRAINT chk_StaffServiceVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.StaffServiceVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.StaffServiceVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.StaffServiceVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS StaffScheduleVersion (
@@ -181,7 +197,7 @@ CREATE TABLE IF NOT EXISTS StaffScheduleVersion (
     CONSTRAINT chk_StaffScheduleVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.StaffScheduleVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.StaffScheduleVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.StaffScheduleVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS AppointmentStatusTransitionVersion (
@@ -205,7 +221,7 @@ CREATE TABLE IF NOT EXISTS AppointmentStatusTransitionVersion (
     CONSTRAINT chk_AppointmentStatusTransitionVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.AppointmentStatusTransitionVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.AppointmentStatusTransitionVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.AppointmentStatusTransitionVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS AppointmentVersion (
@@ -237,7 +253,7 @@ CREATE TABLE IF NOT EXISTS AppointmentVersion (
     CONSTRAINT chk_AppointmentVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.AppointmentVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.AppointmentVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.AppointmentVersion TO 'hfs_definer'@'localhost';
 
 CREATE TABLE IF NOT EXISTS PaymentTransactionVersion (
@@ -265,7 +281,7 @@ CREATE TABLE IF NOT EXISTS PaymentTransactionVersion (
     CONSTRAINT chk_PaymentTransactionVersion_ChangeType CHECK (ChangeType IN ('INSERT', 'UPDATE', 'DELETE'))
 ) ENGINE = InnoDB;
 
-GRANT SELECT, INSERT ON hair_fix_salon.PaymentTransactionVersion TO 'hfs_definer'@'localhost';
+GRANT SELECT, INSERT, TRIGGER ON hair_fix_salon.PaymentTransactionVersion TO 'hfs_definer'@'localhost';
 GRANT UPDATE (ValidTo) ON hair_fix_salon.PaymentTransactionVersion TO 'hfs_definer'@'localhost';
 
 DROP TRIGGER IF EXISTS trg_Location_VersionInsert;
