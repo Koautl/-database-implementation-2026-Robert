@@ -18,6 +18,7 @@ CREATE TABLE Location (
     AddressLine2  VARCHAR(120)      NULL,
     City          VARCHAR(60)       NOT NULL,
     StateCode     CHAR(2)           NOT NULL,
+    Region        VARCHAR(40)       NOT NULL,
     PostalCode    VARCHAR(10)       NOT NULL,
     Phone         VARCHAR(25)       NOT NULL,
     TimeZone      VARCHAR(64)       NOT NULL,
@@ -91,6 +92,22 @@ CREATE TABLE Service (
     ActiveFlag       BOOLEAN           NOT NULL DEFAULT TRUE,
     PRIMARY KEY (ServiceID)
 ) ENGINE = InnoDB;
+
+-- Effective-dated service cost. This is the cost history, so it is not versioned again.
+-- EffectiveTo is exclusive. A null EffectiveTo means the row is still current.
+CREATE TABLE ServiceCost (
+    ServiceCostID     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    ServiceID         INT UNSIGNED    NOT NULL,
+    CostAmount        DECIMAL(10,2)   NOT NULL,
+    EffectiveFrom     DATETIME        NOT NULL,
+    EffectiveTo       DATETIME        NULL,
+    CurrentServiceID  INT UNSIGNED    GENERATED ALWAYS AS (
+                          CASE WHEN EffectiveTo IS NULL THEN ServiceID ELSE NULL END
+                      ) STORED,
+    PRIMARY KEY (ServiceCostID),
+    UNIQUE KEY uq_ServiceCost_ServiceFrom (ServiceID, EffectiveFrom),
+    UNIQUE KEY uq_ServiceCost_Current (CurrentServiceID)
+) ENGINE = InnoDB;
  
 -- Junction table: composite primary key
 CREATE TABLE StaffService (
@@ -140,6 +157,7 @@ CREATE TABLE Appointment (
     StartDateTime          DATETIME          NOT NULL,
     EndDateTime            DATETIME          NOT NULL,
     BookedPrice            DECIMAL(10,2)     NOT NULL,
+    BookedCost             DECIMAL(10,2)     NOT NULL DEFAULT 0, -- omitted inserts are replaced by the cost trigger
     BookedDurationMinutes  SMALLINT UNSIGNED NOT NULL,
     StatusID               TINYINT UNSIGNED  NOT NULL,
     CreatedAt              DATETIME          NOT NULL DEFAULT CURRENT_TIMESTAMP,

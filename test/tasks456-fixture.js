@@ -43,7 +43,7 @@ export async function createFixture(config) {
   const futureAppointment = await insert(1, 1, '10:00:00', 'Cancelled', DateTime.fromISO(day).plus({ days: 1 }).toISODate());
   await root.execute(`INSERT INTO PaymentTransaction (AppointmentID, Amount, TransactionType, PaymentMethodID,
     PaymentStatus, TransactionDate, RecordedByUserID) VALUES (?, 10, 'Refund', 1, 'Succeeded', ?, 7)`, [futureAppointment, day + ' 15:00:00']);
-  const [location] = await root.execute(`INSERT INTO Location (SalonName, AddressLine1, City, StateCode, PostalCode, Phone, TimeZone)
-    VALUES ('Empty test salon', '1 Test Street', 'Newark', 'NJ', '07102', '555-0100', 'America/New_York')`);
+  const [location] = await root.execute(`INSERT INTO Location (SalonName, AddressLine1, City, StateCode, Region, PostalCode, Phone, TimeZone)
+    VALUES ('Empty test salon', '1 Test Street', 'Newark', 'NJ', 'Northeast', '07102', '555-0100', 'America/New_York')`);
   return { root, day, version: version.version, scheduledId, foreignId, noShowId, emptyLocationId: String(location.insertId) };
 }

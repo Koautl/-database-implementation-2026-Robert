@@ -4,6 +4,7 @@ import { hashPassword, verifyPassword, cookieToken, sameToken } from '../server/
 import { date, id, page, rejectIdentityFields, startDateTime } from '../server/validation.js';
 import { getConfig } from '../server/config.js';
 import { validateScreen } from '../server/metadata.js';
+import { auditQuery } from '../server/audit.js';
 
 test('password hashes use unique salts and verify only the correct password', async () => {
   const password = 'Unit-Test-Password-2026';
@@ -65,4 +66,17 @@ test('metadata conditional requirements and malformed patterns fail closed', () 
   assert.throws(() => validateScreen(screen, { status: 'Cancelled', reason: '' }));
   assert.doesNotThrow(() => validateScreen(screen, { status: 'Cancelled', reason: 'Requested' }));
   assert.throws(() => validateScreen({ fields: [{ ...field, pattern: '[' }] }, { reason: 'abc' }), { status: 503 });
+});
+test('audit filters stay parameterized and reject identity overrides', () => {
+  const admin = { role: 'Administrator' };
+  const parsed = auditQuery(admin, { entityType: 'Appointment', entityId: '15', from: '2026-12-01', to: '2026-12-08', action: 'UPDATE', attribute: 'Notes', changedBy: '4', limit: '10', offset: '25' });
+  assert.equal(parsed.limit, 10); assert.equal(parsed.offset, 25);
+  assert.deepEqual(parsed.params, ['Appointment', '15', '2026-12-01 00:00:00', '2026-12-08 00:00:00', 'UPDATE', 'Notes', '4']);
+  assert.ok(!parsed.sql.includes('15'));
+  const staff = auditQuery({ role: 'Staff', staffLocationId: 3 }, { entityType: 'Service' });
+  assert.equal(staff.params.filter(value => value === 3).length, 6);
+  assert.throws(() => auditQuery({ role: 'Customer' }, {}), (error) => error.status === 403);
+  for (const query of [{ entityType: 'Role' }, { entityId: '1 OR 1=1' }, { locationId: '2' }, { role: 'Administrator' }, { userId: '1' }, { attribute: 'Password Hash' }]) {
+    assert.throws(() => auditQuery(admin, query));
+  }
 });

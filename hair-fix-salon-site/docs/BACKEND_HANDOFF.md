@@ -26,12 +26,11 @@ The original business procedure source remains in `schema/procedures.sql`. The w
 
 The runtime account is `hfs_web`. Its trusted request context is `@hfs_web_session_hash`, validated against `WebSession`. Do not replace this with a browser-supplied user ID or role. The wrapper clears context on the same pooled connection after each call.
 
-Any future history trigger should use the authenticated actor verified by this boundary. WebSession is authentication storage; it does not replace the required business temporal history tables.
+History triggers resolve a web actor from `@hfs_web_session_hash`. WebSession is authentication storage; the business history lives in the version tables. The wrapper also clears `@hfs_temporal_write` so a pooled connection cannot forge a history row.
 
 ## Next integrations
 
-- Extend the implemented drill-downs and metadata only as new requirements need them; preserve server authorization and bounded pages.
-- Add temporal history tables, a denormalized audit view, and a server-authorized audit endpoint.
+- Extend the implemented drill-downs, metadata, and temporal audit only as new requirements need them; preserve server authorization and bounded pages.
 - Keep warehouse/reporting reads separate from the operational daily metrics.
 - Add tests for the original overlap concurrency and payment integrity issues before claiming they are fixed.
 

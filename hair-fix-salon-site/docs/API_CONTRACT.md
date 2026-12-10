@@ -54,8 +54,9 @@ All authenticated writes require the `X-CSRF-Token` header and the session cooki
 | GET /appointments/:id/transitions | Only an authorized appointment owner/assigned staff/admin; returns permitted workflow transitions |
 | PATCH /appointments/:id/status | Authorized user; calls existing status-change procedure |
 | PATCH /appointments/:id/reschedule | Authorized user; calls existing reschedule procedure |
+| GET /audit?entityType=Appointment&entityId=15&limit=25&offset=0 | Staff or administrator. Optional filters: `from`, `to`, `action`, `attribute`, `changedBy`. Customers receive 403. `locationId`, `role`, and `userId` are rejected. |
 
-Health is at `GET /api/health` (outside the v1 prefix). It checks ODS/session-table connectivity and named time-zone conversion. Unknown API routes return 404. Metadata endpoints are implemented; temporal audit and warehouse reporting endpoints are not.
+Health is at `GET /api/health` (outside the v1 prefix). It checks ODS/session-table connectivity and named time-zone conversion. Unknown API routes return 404. Metadata and temporal audit endpoints are implemented; warehouse reporting endpoints are not.
 
 ## Booking body
 

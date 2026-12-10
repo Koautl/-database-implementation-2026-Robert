@@ -5,7 +5,7 @@
 **Baseline review date:** December 5, 2026<br>
 **Presentation:** Tuesday, December 15, 2026 at 2:00 PM ET  
 **Final deliverables due:** Friday, December 18, 2026 at 11:59 PM ET  
-**Progress updated:** December 7, 2026 (tasks 1–6 implementation status)<br>
+**Progress updated:** December 8, 2026 (tasks 1–9 implementation status)<br>
 **Submitted ZIP:** `-database-implementation-2026-Robert-main (1).zip`
 
 ## How to use this checklist
@@ -49,8 +49,9 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | 3 | Live daily dashboard | Robert | In progress | Live metrics tested; final FRD update pending. [Report](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 4–5 | Metric drill-downs and server paging | Robert | Implemented/tested | [Tasks 4–6 guide](TASKS_4_5_6_README.md), [D01–D03 / P01–P02 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 6 | Workflow and INDICATOR/VALUE metadata screens | Robert | Implemented/tested | [M01–M05 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md); exact class naming confirmation still open |
-| 7 | Temporal history and audit query screen | Unassigned | Open | Pending |
-| 8–9 | Columnar warehouse and reporting data model | Unassigned | Open | Pending |
+| 7 | Temporal history and audit query screen | Robert | In progress | Branch `Adding-Task-7`. Version tables, triggers, audit view, and screen are implemented. Unit tests pass. Database evidence is pending `npm run setup:web` and `npm run test:tasks7`. [Notes](TASKS_7_README.md) |
+| 8 | Columnar warehouse schema | Robert | In progress | Branch `Adding-Task-8`. Empty DuckDB star schema and catalog proof. No salon load yet. [Notes](TASKS_8_README.md) |
+| 9 | Region and profit reporting data | Robert | Implemented/tested | [Task 9 notes](TASKS_9_README.md). Region, cost history, and booked-cost snapshot are in the ODS. Warehouse rows stay empty until task 10. The final FRD copy remains section 19. |
 | 10 | Intraday incremental ETL | Unassigned | Open | Pending |
 | 11 | Reporting database and BI simulation queries | Unassigned | Open | Pending |
 | 12–13 | Dummy data and performance evidence | Unassigned | Open | Pending |
@@ -234,6 +235,8 @@ At the submitted-ZIP baseline, workflow transition metadata existed but forms/st
 
 The current `AppointmentHistory` is an event table containing selected previous/new fields. It does not mirror the complete `Appointment` row, does not keep a validity period, and does not satisfy the Nov. 9 temporal-history direction by itself.
 
+**Current evidence:** `Adding-Task-7` adds one version table per mutable core table, capture triggers, `vw_TemporalAudit`, and `/audit.html`. `Role`, `AppointmentStatus`, `PaymentMethod`, and `WebSession` are excluded. Password hashes stay in `UserAccountVersion` and the screen receives `(hidden)`. Unit tests cover the audit filters. The database tests in `test/tasks7.test.js` still need to be run with `npm run setup:web` and `ALLOW_INTEGRATION_WRITES=1 npm run test:tasks7`. [Notes](TASKS_7_README.md).
+
 - [ ] Define which tables are “core” in the FRD. The safest mutable-core list includes `UserAccount`, `Customer`, `Staff`, `Service`, `StaffService`, `StaffSchedule`, `Appointment`, `PaymentTransaction`, `Location`, and workflow metadata. If static lookup tables are excluded, document why.
 - [ ] Create one history table per core table.
 - [ ] Make each history table mirror the business columns of its source table.
@@ -291,14 +294,16 @@ The current `AppointmentHistory` is an event table containing selected previous/
 
 ### 9. Add data needed for region and profit reporting
 
-The current ODS has one location and no cost model, so it cannot produce meaningful quarterly profit by region.
+The original ODS had one location and no cost model, so it could not produce meaningful quarterly profit by region. Migration `004_region_and_cost.sql` adds `Location.Region`, effective-dated `ServiceCost`, and `Appointment.BookedCost`.
 
-- [ ] Add or derive a `Region` attribute for locations.
-- [ ] Seed multiple locations across more than one region so the report comparison is visible.
-- [ ] Add a service cost or cost-history model that allows profit calculation.
-- [ ] Snapshot the applicable cost in the warehouse fact so later cost changes do not rewrite historical profit.
+**Current evidence:** Northeast, Southeast, and Midwest locations are seeded with a completed visit, a partial payment, a refunded cancellation, a failed no-show charge, and a succeeded no-show fee. A later haircut cost does not change the October booked cost. `FactAppointment.CostAmount` is the write-once warehouse copy of `BookedCost` and is still empty; `FactPayment.CostAmount` stays unused so profit is not counted twice. The calculation rules are in [the Task 9 notes](TASKS_9_README.md) until the final FRD in section 19. Run `ALLOW_INTEGRATION_WRITES=1 npm run test:tasks9`.
+
+- [x] Add or derive a `Region` attribute for locations.
+- [x] Seed multiple locations across more than one region so the report comparison is visible.
+- [x] Add a service cost or cost-history model that allows profit calculation.
+- [x] Snapshot the applicable cost in the warehouse fact so later cost changes do not rewrite historical profit.
 - [ ] Define revenue, refunds, cost, and profit clearly in the FRD.
-- [ ] Decide how cancelled appointments, no-shows, failed payments, refunds, and partial payments affect revenue and profit.
+- [x] Decide how cancelled appointments, no-shows, failed payments, refunds, and partial payments affect revenue and profit.
 
 ### 10. Build an intraday incremental ODS-to-warehouse load
 

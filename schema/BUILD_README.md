@@ -23,7 +23,7 @@ This build targets MySQL 8 and is not intended for MariaDB.
 
 | Order | File | Purpose |
 |---:|---|---|
-| 1 | `tables.sql` | Recreate the schema and create the 14 InnoDB tables |
+| 1 | `tables.sql` | Recreate the schema and create the base InnoDB tables, including service cost history |
 | 2 | `keys.sql` | Add unique and foreign-key constraints |
 | 3 | `checks.sql` | Add domain and validation checks |
 | 4 | `indexes.sql` | Add workload-oriented indexes |

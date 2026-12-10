@@ -26,6 +26,7 @@ CREATE TABLE Location (
     AddressLine2  VARCHAR(120)      NULL,
     City          VARCHAR(60)       NOT NULL,
     StateCode     CHAR(2)           NOT NULL,
+    Region        VARCHAR(40)       NOT NULL,
     PostalCode    VARCHAR(10)       NOT NULL,
     Phone         VARCHAR(25)       NOT NULL,
     TimeZone      VARCHAR(64)       NOT NULL,
@@ -99,6 +100,22 @@ CREATE TABLE Service (
     ActiveFlag       BOOLEAN           NOT NULL DEFAULT TRUE,
     PRIMARY KEY (ServiceID)
 ) ENGINE = InnoDB;
+
+-- Effective-dated service cost. This is the cost history, so it is not versioned again.
+-- EffectiveTo is exclusive. A null EffectiveTo means the row is still current.
+CREATE TABLE ServiceCost (
+    ServiceCostID     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    ServiceID         INT UNSIGNED    NOT NULL,
+    CostAmount        DECIMAL(10,2)   NOT NULL,
+    EffectiveFrom     DATETIME        NOT NULL,
+    EffectiveTo       DATETIME        NULL,
+    CurrentServiceID  INT UNSIGNED    GENERATED ALWAYS AS (
+                          CASE WHEN EffectiveTo IS NULL THEN ServiceID ELSE NULL END
+                      ) STORED,
+    PRIMARY KEY (ServiceCostID),
+    UNIQUE KEY uq_ServiceCost_ServiceFrom (ServiceID, EffectiveFrom),
+    UNIQUE KEY uq_ServiceCost_Current (CurrentServiceID)
+) ENGINE = InnoDB;
  
 -- Junction table: composite primary key
 CREATE TABLE StaffService (
@@ -148,6 +165,7 @@ CREATE TABLE Appointment (
     StartDateTime          DATETIME          NOT NULL,
     EndDateTime            DATETIME          NOT NULL,
     BookedPrice            DECIMAL(10,2)     NOT NULL,
+    BookedCost             DECIMAL(10,2)     NOT NULL DEFAULT 0, -- omitted inserts are replaced by the cost trigger
     BookedDurationMinutes  SMALLINT UNSIGNED NOT NULL,
     StatusID               TINYINT UNSIGNED  NOT NULL,
     CreatedAt              DATETIME          NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -215,6 +233,11 @@ ALTER TABLE PaymentMethod
  
 ALTER TABLE Service
     ADD CONSTRAINT uq_Service_ServiceName UNIQUE (ServiceName);
+
+ALTER TABLE ServiceCost
+    ADD CONSTRAINT fk_ServiceCost_ServiceID
+        FOREIGN KEY (ServiceID) REFERENCES Service (ServiceID)
+        ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 -- BR-01: one account per email.
 ALTER TABLE UserAccount
@@ -339,12 +362,23 @@ ALTER TABLE Customer
     ADD CONSTRAINT chk_Customer_PhoneNotBlank
         CHECK (CHAR_LENGTH(TRIM(Phone)) > 0);
  
+-- Location region is explicit. It is not derived from the state code.
+ALTER TABLE Location
+    ADD CONSTRAINT chk_Location_RegionNotBlank
+        CHECK (CHAR_LENGTH(TRIM(Region)) > 0);
+
 -- Service - TDD Sec. 7 p.7; FR-05, BR-04
 ALTER TABLE Service
     ADD CONSTRAINT chk_Service_CurrentPrice
         CHECK (CurrentPrice >= 0),          -- free service allowed
     ADD CONSTRAINT chk_Service_DurationMinutes
         CHECK (DurationMinutes > 0);
+
+ALTER TABLE ServiceCost
+    ADD CONSTRAINT chk_ServiceCost_CostAmount
+        CHECK (CostAmount >= 0),
+    ADD CONSTRAINT chk_ServiceCost_EffectiveRange
+        CHECK (EffectiveTo IS NULL OR EffectiveTo > EffectiveFrom);
  
 -- StaffSchedule - TDD Sec. 7 pp.7-8; FR-06, FR-22, BR-16
 -- DayOfWeek: 1 = Sunday ... 7 = Saturday (MySQL DAYOFWEEK())
@@ -381,6 +415,8 @@ ALTER TABLE Appointment
         CHECK (TIMESTAMPDIFF(MINUTE, StartDateTime, EndDateTime) = BookedDurationMinutes),
     ADD CONSTRAINT chk_Appointment_BookedPrice          -- snapshot, FR-18
         CHECK (BookedPrice >= 0),
+    ADD CONSTRAINT chk_Appointment_BookedCost           -- snapshot of service cost
+        CHECK (BookedCost >= 0),
     ADD CONSTRAINT chk_Appointment_BookedDuration
         CHECK (BookedDurationMinutes > 0);
  
@@ -626,6 +662,7 @@ GRANT SELECT ON hair_fix_salon.PaymentMethod               TO 'hfs_definer'@'loc
 GRANT SELECT (UserID, Email, FirstName, LastName, RoleID, AccountStatus)
              ON hair_fix_salon.UserAccount                 TO 'hfs_definer'@'localhost';
 GRANT SELECT ON hair_fix_salon.Service                     TO 'hfs_definer'@'localhost';
+GRANT SELECT ON hair_fix_salon.ServiceCost                 TO 'hfs_definer'@'localhost';
 GRANT SELECT ON hair_fix_salon.StaffService                TO 'hfs_definer'@'localhost';
 GRANT SELECT, UPDATE         ON hair_fix_salon.Customer           TO 'hfs_definer'@'localhost';
 GRANT SELECT, UPDATE         ON hair_fix_salon.Staff              TO 'hfs_definer'@'localhost';
@@ -653,6 +690,7 @@ DROP PROCEDURE IF EXISTS sp_ApplyStatusChange;
 DROP PROCEDURE IF EXISTS sp_RescheduleAppointment;
 DROP PROCEDURE IF EXISTS sp_BookAppointment;
 DROP PROCEDURE IF EXISTS sp_ResolveActor;
+DROP FUNCTION  IF EXISTS fn_ServiceCostAsOf;
 DROP FUNCTION  IF EXISTS fn_IsStaffAvailable;
 DROP FUNCTION  IF EXISTS fn_SalonNow;
 DROP FUNCTION  IF EXISTS fn_InCallerTransaction;
@@ -787,6 +825,27 @@ BEGIN
     END IF;
 END$$
 
+CREATE DEFINER = 'hfs_definer'@'localhost' FUNCTION fn_ServiceCostAsOf(
+    p_ServiceID INT UNSIGNED,
+    p_AsOf      DATETIME
+) RETURNS DECIMAL(10,2)
+NOT DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE v_Cost DECIMAL(10,2);
+    SELECT CostAmount
+      INTO v_Cost
+      FROM ServiceCost
+     WHERE ServiceID = p_ServiceID
+       AND EffectiveFrom <= p_AsOf
+       AND (EffectiveTo IS NULL OR EffectiveTo > p_AsOf)
+     ORDER BY EffectiveFrom DESC
+     LIMIT 1;
+    RETURN v_Cost;
+END$$
+
+GRANT EXECUTE ON FUNCTION hair_fix_salon.fn_ServiceCostAsOf TO 'hfs_definer'@'localhost'$$
+
 CREATE DEFINER = 'hfs_definer'@'localhost' PROCEDURE sp_BookAppointment(IN  p_ActorUserID   BIGINT UNSIGNED,
                                     IN  p_CustomerID    BIGINT UNSIGNED,
                                     IN  p_StaffID       BIGINT UNSIGNED,
@@ -806,6 +865,7 @@ BEGIN
     DECLARE v_LocationActive BOOLEAN;
     DECLARE v_ServiceActive  BOOLEAN;
     DECLARE v_Price          DECIMAL(10,2);
+    DECLARE v_Cost           DECIMAL(10,2);
     DECLARE v_Duration       SMALLINT UNSIGNED;
     DECLARE v_End            DATETIME;
     DECLARE v_Now            DATETIME;
@@ -884,6 +944,11 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Appointment must start in the future';
     END IF;
 
+    SET v_Cost = fn_ServiceCostAsOf(p_ServiceID, p_StartDateTime);
+    IF v_Cost IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No service cost is effective at the appointment start';
+    END IF;
+
     SET v_End = p_StartDateTime + INTERVAL v_Duration MINUTE;
 
     IF NOT fn_IsStaffAvailable(p_StaffID, p_StartDateTime, v_End) THEN
@@ -908,10 +973,10 @@ BEGIN
 
     INSERT INTO Appointment
         (CustomerID, StaffID, ServiceID, LocationID, StartDateTime, EndDateTime,
-         BookedPrice, BookedDurationMinutes, StatusID, Notes)
+         BookedPrice, BookedCost, BookedDurationMinutes, StatusID, Notes)
     VALUES
         (p_CustomerID, p_StaffID, p_ServiceID, v_LocationID, p_StartDateTime, v_End,
-         v_Price, v_Duration, v_ScheduledID, NULLIF(TRIM(p_Notes), ''));
+         v_Price, v_Cost, v_Duration, v_ScheduledID, NULLIF(TRIM(p_Notes), ''));
     SET p_AppointmentID = LAST_INSERT_ID();
 
     INSERT INTO AppointmentHistory
@@ -1696,11 +1761,15 @@ BEGIN
         (3, 'Administrator', 'Maintains salon data and operational reports');
 
     INSERT INTO Location
-        (LocationID, SalonName, AddressLine1, AddressLine2, City, StateCode,
+        (LocationID, SalonName, AddressLine1, AddressLine2, City, StateCode, Region,
          PostalCode, Phone, TimeZone, ActiveFlag)
     VALUES
         (1, 'Hair Fix Salon', '1 College Avenue', NULL, 'New Brunswick', 'NJ',
-         '08901', '732-555-0100', 'America/New_York', TRUE);
+         'Northeast', '08901', '732-555-0100', 'America/New_York', TRUE),
+        (2, 'Hair Fix Atlanta', '100 Peachtree Street', NULL, 'Atlanta', 'GA',
+         'Southeast', '30303', '404-555-0190', 'America/New_York', TRUE),
+        (3, 'Hair Fix Chicago', '200 Michigan Avenue', NULL, 'Chicago', 'IL',
+         'Midwest', '60601', '312-555-0191', 'America/Chicago', TRUE);
 
     INSERT INTO AppointmentStatus
         (StatusID, StatusName, IsFinal, SortOrder)
@@ -1750,7 +1819,11 @@ BEGIN
         (6, 'jordan.lee@hairfix.example.test', 'TEST_HASH_NOT_FOR_AUTHENTICATION_006',
          'Jordan', 'Lee', 2, 'Active'),
         (7, 'admin@hairfix.example.test', 'TEST_HASH_NOT_FOR_AUTHENTICATION_007',
-         'Salon', 'Administrator', 3, 'Active');
+         'Salon', 'Administrator', 3, 'Active'),
+        (8, 'avery.south@hairfix.example.test', 'TEST_HASH_NOT_FOR_AUTHENTICATION_008',
+         'Avery', 'South', 2, 'Active'),
+        (9, 'blake.west@hairfix.example.test', 'TEST_HASH_NOT_FOR_AUTHENTICATION_009',
+         'Blake', 'West', 2, 'Active');
 
     INSERT INTO Customer
         (CustomerID, UserID, Phone, ContactPreference, ProfileStatus)
@@ -1764,7 +1837,9 @@ BEGIN
     VALUES
         (1, 4, '732-555-0111', 'Cuts and grooming', TRUE, '2023-06-12', 1),
         (2, 5, '732-555-0112', 'Color and highlights', TRUE, '2022-09-05', 1),
-        (3, 6, '732-555-0113', 'Cuts and styling', TRUE, '2024-01-15', 1);
+        (3, 6, '732-555-0113', 'Cuts and styling', TRUE, '2024-01-15', 1),
+        (4, 8, '404-555-0140', 'Cuts and color', TRUE, '2024-03-01', 2),
+        (5, 9, '312-555-0141', 'Cuts and grooming', TRUE, '2023-05-01', 3);
 
     INSERT INTO Service
         (ServiceID, ServiceName, Description, CurrentPrice,
@@ -1776,6 +1851,18 @@ BEGIN
         (4, 'Highlights', 'Partial foil highlights and finish', 150.00, 150, TRUE),
         (5, 'Beard Trim', 'Beard shaping and cleanup', 25.00, 30, TRUE),
         (6, 'Deep Conditioning', 'Conditioning treatment and finish', 40.00, 45, TRUE);
+
+    -- EffectiveTo is exclusive. The later haircut cost must not change appointments that already started.
+    INSERT INTO ServiceCost
+        (ServiceID, CostAmount, EffectiveFrom, EffectiveTo)
+    VALUES
+        (1, 18.00, '2020-01-01 00:00:00', '2026-11-01 00:00:00'),
+        (1, 22.00, '2026-11-01 00:00:00', NULL),
+        (2, 20.00, '2020-01-01 00:00:00', NULL),
+        (3, 45.00, '2020-01-01 00:00:00', NULL),
+        (4, 55.00, '2020-01-01 00:00:00', NULL),
+        (5, 8.00, '2020-01-01 00:00:00', NULL),
+        (6, 12.00, '2020-01-01 00:00:00', NULL);
 
     INSERT INTO StaffService
         (StaffID, ServiceID, IsActive)
@@ -1791,7 +1878,12 @@ BEGIN
         (3, 1, TRUE),
         (3, 2, TRUE),
         (3, 3, TRUE),
-        (3, 6, TRUE);
+        (3, 6, TRUE),
+        (4, 1, TRUE),
+        (4, 3, TRUE),
+        (5, 1, TRUE),
+        (5, 2, TRUE),
+        (5, 5, TRUE);
 
     -- DAYOFWEEK convention: 1 Sunday through 7 Saturday.
     INSERT INTO StaffSchedule
@@ -1829,31 +1921,50 @@ BEGIN
         (15, 3, 'RecurringAvailability', 1, NULL, '10:00:00', '15:00:00',
          '2026-01-01', '2026-12-31', NULL),
         (16, 2, 'BlockedTime', NULL, '2026-11-03', '13:00:00', '14:00:00',
-         NULL, NULL, 'Training meeting');
+         NULL, NULL, 'Training meeting'),
+        (17, 4, 'RecurringAvailability', 4, NULL, '09:00:00', '17:00:00',
+         '2026-01-01', '2026-12-31', NULL),
+        (18, 5, 'RecurringAvailability', 4, NULL, '09:00:00', '17:00:00',
+         '2026-01-01', '2026-12-31', NULL);
 
     INSERT INTO Appointment
         (AppointmentID, CustomerID, StaffID, ServiceID, LocationID,
-         StartDateTime, EndDateTime, BookedPrice, BookedDurationMinutes,
+         StartDateTime, EndDateTime, BookedPrice, BookedCost, BookedDurationMinutes,
          StatusID, CreatedAt, UpdatedAt, CancelledAt, Notes)
     VALUES
         (1, 1, 1, 1, 1, '2026-10-20 10:00:00', '2026-10-20 10:45:00',
-         45.00, 45, 4, '2026-10-10 12:00:00', '2026-10-20 10:50:00', NULL,
+         45.00, 18.00, 45, 4, '2026-10-10 12:00:00', '2026-10-20 10:50:00', NULL,
          'Completed sample appointment'),
         (2, 2, 2, 3, 1, '2026-11-03 10:00:00', '2026-11-03 12:00:00',
-         120.00, 120, 1, '2026-10-21 09:00:00', '2026-10-21 09:00:00', NULL,
+         120.00, 45.00, 120, 1, '2026-10-21 09:00:00', '2026-10-21 09:00:00', NULL,
          'Future color appointment'),
         (3, 1, 3, 2, 1, '2026-11-04 13:00:00', '2026-11-04 14:00:00',
-         55.00, 60, 2, '2026-10-22 11:00:00', '2026-10-24 08:30:00', NULL,
+         55.00, 20.00, 60, 2, '2026-10-22 11:00:00', '2026-10-24 08:30:00', NULL,
          'Confirmed blowout'),
         (4, 3, 1, 5, 1, '2026-10-24 14:00:00', '2026-10-24 14:30:00',
-         25.00, 30, 5, '2026-10-15 14:00:00', '2026-10-23 16:00:00',
+         25.00, 8.00, 30, 5, '2026-10-15 14:00:00', '2026-10-23 16:00:00',
          '2026-10-23 16:00:00', 'Cancelled with refund'),
         (5, 2, 3, 1, 1, '2026-10-22 16:00:00', '2026-10-22 16:45:00',
-         45.00, 45, 6, '2026-10-12 10:00:00', '2026-10-22 16:20:00', NULL,
+         45.00, 18.00, 45, 6, '2026-10-12 10:00:00', '2026-10-22 16:20:00', NULL,
          'No-show sample'),
         (6, 3, 2, 4, 1, '2026-11-05 10:00:00', '2026-11-05 12:30:00',
-         150.00, 150, 2, '2026-10-24 13:00:00', '2026-10-25 09:30:00', NULL,
-         'Confirmed highlights appointment');
+         150.00, 55.00, 150, 2, '2026-10-24 13:00:00', '2026-10-25 09:30:00', NULL,
+         'Confirmed highlights appointment'),
+        (7, 1, 4, 1, 2, '2026-07-15 10:00:00', '2026-07-15 10:45:00',
+         45.00, 18.00, 45, 4, '2026-07-10 12:00:00', '2026-07-15 10:50:00', NULL,
+         'Task 9 southeast completed haircut'),
+        (8, 2, 4, 3, 2, '2026-08-10 11:00:00', '2026-08-10 13:00:00',
+         120.00, 45.00, 120, 4, '2026-08-01 09:00:00', '2026-08-10 13:10:00', NULL,
+         'Task 9 southeast partial payment'),
+        (9, 3, 5, 5, 3, '2026-10-08 14:00:00', '2026-10-08 14:30:00',
+         25.00, 8.00, 30, 5, '2026-10-01 12:00:00', '2026-10-07 16:05:00',
+         '2026-10-07 16:00:00', 'Task 9 midwest cancelled refund'),
+        (10, 2, 5, 1, 3, '2026-10-12 16:00:00', '2026-10-12 16:45:00',
+         45.00, 18.00, 45, 6, '2026-10-02 10:00:00', '2026-10-12 16:25:00', NULL,
+         'Task 9 midwest failed no-show'),
+        (11, 1, 5, 2, 3, '2026-10-15 13:00:00', '2026-10-15 14:00:00',
+         55.00, 20.00, 60, 6, '2026-10-03 11:00:00', '2026-10-15 14:05:00', NULL,
+         'Task 9 midwest no-show fee');
 
     INSERT INTO AppointmentHistory
         (HistoryID, AppointmentID, EventType, ChangedByUserID, ChangedAt,
@@ -1915,7 +2026,19 @@ BEGIN
         (4, 5, 45.00, 'Charge', 2, 'Failed', '2026-10-22 16:25:00', 6,
          '2026-10-22 16:25:00', 'SAMPLE-FAILED-0001'),
         (5, 6, 50.00, 'Charge', 3, 'Pending', '2026-10-25 09:35:00', 7,
-         '2026-10-25 09:35:00', 'SAMPLE-PENDING-0001');
+         '2026-10-25 09:35:00', 'SAMPLE-PENDING-0001'),
+        (6, 7, 45.00, 'Charge', 2, 'Succeeded', '2026-07-15 10:50:00', 7,
+         '2026-07-15 10:50:00', 'TASK9-SE-CHARGE-0001'),
+        (7, 8, 50.00, 'Charge', 2, 'Succeeded', '2026-08-10 13:10:00', 7,
+         '2026-08-10 13:10:00', 'TASK9-SE-PARTIAL-0001'),
+        (8, 9, 25.00, 'Charge', 1, 'Succeeded', '2026-10-01 12:00:00', 7,
+         '2026-10-01 12:00:00', 'TASK9-MW-CHARGE-0001'),
+        (9, 9, 25.00, 'Refund', 1, 'Succeeded', '2026-10-07 16:05:00', 7,
+         '2026-10-07 16:05:00', 'TASK9-MW-REFUND-0001'),
+        (10, 10, 45.00, 'Charge', 2, 'Failed', '2026-10-12 16:25:00', 7,
+         '2026-10-12 16:25:00', 'TASK9-MW-FAILED-0001'),
+        (11, 11, 25.00, 'Charge', 2, 'Succeeded', '2026-10-15 14:05:00', 7,
+         '2026-10-15 14:05:00', 'TASK9-MW-FEE-0001');
 
     COMMIT;
 END//
@@ -2209,12 +2332,12 @@ BEGIN
      WHERE s1.StatusName NOT IN ('Cancelled', 'No-Show')
        AND s2.StatusName NOT IN ('Cancelled', 'No-Show');
 
-    IF BaseTableCount <> 14 THEN
+    IF BaseTableCount <> 15 THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Core verification failed: expected 14 base tables';
+            SET MESSAGE_TEXT = 'Core verification failed: expected 15 base tables';
     END IF;
 
-    IF InnoDBTableCount <> 14 THEN
+    IF InnoDBTableCount <> 15 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Core verification failed: every base table must use InnoDB';
     END IF;
@@ -2234,8 +2357,8 @@ BEGIN
             SET MESSAGE_TEXT = 'Core verification failed: routines or triggers are missing';
     END IF;
 
-    IF RoleCount <> 3 OR LocationCount <> 1 OR StatusCount <> 6
-       OR ServiceCount <> 6 OR AccountCount <> 7 OR AppointmentCount <> 6 THEN
+    IF RoleCount <> 3 OR LocationCount <> 3 OR StatusCount <> 6
+       OR ServiceCount <> 6 OR AccountCount <> 9 OR AppointmentCount <> 11 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Core verification failed: sample-data counts do not match';
     END IF;

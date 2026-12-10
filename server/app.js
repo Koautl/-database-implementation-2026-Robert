@@ -9,6 +9,7 @@ import { locationContext, getMetrics, getAppointments, appointmentScope } from '
 import { withActor } from './database.js';
 import { getDrilldown } from './drilldown.js';
 import { getScreen, validateScreen } from './metadata.js';
+import { getAudit } from './audit.js';
 
 export async function createApp({ pool, config, log = line => console.log(JSON.stringify(line)) }) {
   const app = express();
@@ -171,10 +172,14 @@ export async function createApp({ pool, config, log = line => console.log(JSON.s
         text(req.body.reason, 500, 'Reason', true)]));
     res.json({ appointmentId: req.params.id, persisted: true });
   });
+  app.get('/api/v1/audit', allow('Staff', 'Administrator'), async (req, res) => {
+    res.json(await getAudit(pool, req.auth.user, req.query));
+  });
   app.use('/api', (req, res) => res.status(404).json({ code: 'NOT_IMPLEMENTED', message: 'This endpoint is not part of the current milestone.' }));
   const protectedPages = {
     '/admin-dashboard.html': ['Administrator'], '/staff-dashboard.html': ['Staff'],
-    '/customer-dashboard.html': ['Customer'], '/reports.html': ['Administrator'], '/book.html': ['Customer', 'Administrator']
+    '/customer-dashboard.html': ['Customer'], '/reports.html': ['Administrator'],
+    '/audit.html': ['Staff', 'Administrator'], '/book.html': ['Customer', 'Administrator']
   };
   for (const [path, roles] of Object.entries(protectedPages)) {
     app.get(path, (req, res, next) => {

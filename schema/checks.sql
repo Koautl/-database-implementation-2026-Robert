@@ -15,12 +15,23 @@ ALTER TABLE Customer
     ADD CONSTRAINT chk_Customer_PhoneNotBlank
         CHECK (CHAR_LENGTH(TRIM(Phone)) > 0);
  
+-- Location region is explicit. It is not derived from the state code.
+ALTER TABLE Location
+    ADD CONSTRAINT chk_Location_RegionNotBlank
+        CHECK (CHAR_LENGTH(TRIM(Region)) > 0);
+
 -- Service - TDD Sec. 7 p.7; FR-05, BR-04
 ALTER TABLE Service
     ADD CONSTRAINT chk_Service_CurrentPrice
         CHECK (CurrentPrice >= 0),          -- free service allowed
     ADD CONSTRAINT chk_Service_DurationMinutes
         CHECK (DurationMinutes > 0);
+
+ALTER TABLE ServiceCost
+    ADD CONSTRAINT chk_ServiceCost_CostAmount
+        CHECK (CostAmount >= 0),
+    ADD CONSTRAINT chk_ServiceCost_EffectiveRange
+        CHECK (EffectiveTo IS NULL OR EffectiveTo > EffectiveFrom);
  
 -- StaffSchedule - TDD Sec. 7 pp.7-8; FR-06, FR-22, BR-16
 -- DayOfWeek: 1 = Sunday ... 7 = Saturday (MySQL DAYOFWEEK())
@@ -57,6 +68,8 @@ ALTER TABLE Appointment
         CHECK (TIMESTAMPDIFF(MINUTE, StartDateTime, EndDateTime) = BookedDurationMinutes),
     ADD CONSTRAINT chk_Appointment_BookedPrice          -- snapshot, FR-18
         CHECK (BookedPrice >= 0),
+    ADD CONSTRAINT chk_Appointment_BookedCost           -- snapshot of service cost
+        CHECK (BookedCost >= 0),
     ADD CONSTRAINT chk_Appointment_BookedDuration
         CHECK (BookedDurationMinutes > 0);
  

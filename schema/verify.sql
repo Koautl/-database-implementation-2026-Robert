@@ -117,12 +117,12 @@ BEGIN
      WHERE s1.StatusName NOT IN ('Cancelled', 'No-Show')
        AND s2.StatusName NOT IN ('Cancelled', 'No-Show');
 
-    IF BaseTableCount <> 14 THEN
+    IF BaseTableCount <> 15 THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Core verification failed: expected 14 base tables';
+            SET MESSAGE_TEXT = 'Core verification failed: expected 15 base tables';
     END IF;
 
-    IF InnoDBTableCount <> 14 THEN
+    IF InnoDBTableCount <> 15 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Core verification failed: every base table must use InnoDB';
     END IF;
@@ -142,8 +142,8 @@ BEGIN
             SET MESSAGE_TEXT = 'Core verification failed: routines or triggers are missing';
     END IF;
 
-    IF RoleCount <> 3 OR LocationCount <> 1 OR StatusCount <> 6
-       OR ServiceCount <> 6 OR AccountCount <> 7 OR AppointmentCount <> 6 THEN
+    IF RoleCount <> 3 OR LocationCount <> 3 OR StatusCount <> 6
+       OR ServiceCount <> 6 OR AccountCount <> 9 OR AppointmentCount <> 11 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Core verification failed: sample-data counts do not match';
     END IF;
