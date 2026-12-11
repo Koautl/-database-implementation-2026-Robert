@@ -389,20 +389,20 @@ The original ODS had one location and no cost model, so it could not produce mea
 
 ### 17. Time-zone and workflow cleanup
 
-- [ ] Make the build verify that named MySQL time zones are loaded.
-- [ ] Do not silently fall back to server local time when `CONVERT_TZ` fails.
+- [x] Make the build verify that named MySQL time zones are loaded.
+- [x] Do not silently fall back to server local time when `CONVERT_TZ` fails.
 - [ ] Reconcile hard-coded status-name logic with workflow metadata.
 - [ ] Consider adding a metadata flag such as `BlocksSchedule` instead of treating Cancelled/No-Show differently in different routines.
 - [ ] Move enforcement triggers before operational sample-data loading or load operational seed data through the controlled procedures.
 
 ### 18. Versioning and migration support
 
-- [ ] Add a `SchemaVersion` or migration-history table.
-- [ ] Create numbered, non-destructive migration scripts for final changes.
-- [ ] Add checksums and applied timestamps.
-- [ ] Make the build report the Git tag/commit and schema version.
+- [x] Add a `SchemaVersion` or migration-history table.
+- [x] Create numbered, non-destructive migration scripts for final changes.
+- [x] Add checksums and applied timestamps.
+- [x] Make the build report the Git tag/commit and schema version.
 - [ ] Create a final Git tag and use that exact tag for the presentation and test run.
-- [ ] Keep the destructive clean build for development, but provide an upgrade path that preserves production data.
+- [x] Keep the destructive clean build for development, but provide an upgrade path that preserves production data.
 
 ## P1: final documents and tests
 

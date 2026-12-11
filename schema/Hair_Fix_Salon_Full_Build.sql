@@ -724,8 +724,23 @@ NOT DETERMINISTIC
 READS SQL DATA
 BEGIN
     DECLARE v_TimeZone VARCHAR(64);
+    DECLARE v_Now DATETIME;
+
     SET v_TimeZone = (SELECT TimeZone FROM Location WHERE LocationID = p_LocationID);
-    RETURN COALESCE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', v_TimeZone), NOW());
+    SET v_Now = CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', v_TimeZone);
+    IF v_TimeZone IS NULL THEN
+        SET @hfs_salon_now_error = LEFT(CONCAT(
+            'Location ', IFNULL(p_LocationID, 0), ' was not found.'), 128);
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = @hfs_salon_now_error;
+    END IF;
+    IF v_Now IS NULL THEN
+        SET @hfs_salon_now_error = LEFT(CONCAT(
+            'Location ', p_LocationID, ' zone ', v_TimeZone,
+            ' is not loaded. Load the MySQL time-zone tables.'), 128);
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = @hfs_salon_now_error;
+    END IF;
+    SET @hfs_salon_now_error = NULL;
+    RETURN v_Now;
 END$$
 
 CREATE DEFINER = 'hfs_definer'@'localhost' FUNCTION fn_IsStaffAvailable(p_StaffID BIGINT UNSIGNED,
@@ -2242,6 +2257,7 @@ BEGIN
     DECLARE InvalidQualificationCount INT DEFAULT 0;
     DECLARE InactiveServiceBookingCount INT DEFAULT 0;
     DECLARE OverlapCount INT DEFAULT 0;
+    DECLARE MissingZoneCount INT DEFAULT 0;
 
     SELECT COUNT(*)
       INTO BaseTableCount
@@ -2329,8 +2345,8 @@ BEGIN
        AND a1.EndDateTime > a2.StartDateTime
       JOIN AppointmentStatus AS s1 ON s1.StatusID = a1.StatusID
       JOIN AppointmentStatus AS s2 ON s2.StatusID = a2.StatusID
-     WHERE s1.StatusName NOT IN ('Cancelled', 'No-Show')
-       AND s2.StatusName NOT IN ('Cancelled', 'No-Show');
+     WHERE s1.StatusName <> 'Cancelled'
+       AND s2.StatusName <> 'Cancelled';
 
     IF BaseTableCount <> 15 THEN
         SIGNAL SQLSTATE '45000'
@@ -2367,6 +2383,23 @@ BEGIN
        OR OverlapCount <> 0 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Core verification failed: sample appointment validity check failed';
+    END IF;
+
+    SELECT COUNT(*)
+      INTO MissingZoneCount
+      FROM (
+            SELECT 1 AS missing
+             WHERE CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') IS NULL
+            UNION ALL
+            SELECT 1
+              FROM Location
+             WHERE ActiveFlag = TRUE
+               AND CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', TimeZone) IS NULL
+           ) AS missing_zones;
+
+    IF MissingZoneCount <> 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Core verification failed: named MySQL time zones are not loaded';
     END IF;
 END//
 

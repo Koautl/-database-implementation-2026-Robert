@@ -69,7 +69,20 @@ fails. MySQL output is written to `schema/logs/build_YYYYMMDD_HHMMSS.log`.
 ## Additive final-project migrations
 
 The web setup applies `schema/migrations/001_web_sessions.sql` through
-`005_integrity.sql` without dropping the ODS. Migration 005 adds payment
+`006_salon_time.sql` without dropping the ODS. Migration 005 adds payment
 constraints and idempotency handling, locking-aware booking procedures, and
-the administrator-only correction procedure. Run `npm run setup:web` after the
-destructive base build and before `npm run setup:etl`.
+the administrator-only correction procedure. Migration 006 replaces
+`fn_SalonNow` so a missing location or an unloaded named time zone raises an
+error instead of returning the server clock, and creates `SchemaVersion`.
+Setup records each script's SHA-256 checksum and applied time. A later run
+skips a script whose checksum is unchanged. It prints the MySQL version, the
+highest schema version, and the current git commit. `./build.sh --execute`
+remains the destructive development rebuild. Run `npm run setup:web` after
+that rebuild and before `npm run setup:etl`.
+
+## Named time zones
+
+`fn_SalonNow` converts UTC with the location's named zone. `verify.sql` fails
+the build when `America/New_York` does not convert, and when any active
+location zone does not convert. There is no fallback to `NOW()`. The command
+that loads the MySQL time-zone tables is in the tasks 1–3 setup guide.
