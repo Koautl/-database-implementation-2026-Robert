@@ -27,6 +27,7 @@ BEGIN
     DECLARE InvalidQualificationCount INT DEFAULT 0;
     DECLARE InactiveServiceBookingCount INT DEFAULT 0;
     DECLARE OverlapCount INT DEFAULT 0;
+    DECLARE MissingZoneCount INT DEFAULT 0;
 
     SELECT COUNT(*)
       INTO BaseTableCount
@@ -152,6 +153,23 @@ BEGIN
        OR OverlapCount <> 0 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Core verification failed: sample appointment validity check failed';
+    END IF;
+
+    SELECT COUNT(*)
+      INTO MissingZoneCount
+      FROM (
+            SELECT 1 AS missing
+             WHERE CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') IS NULL
+            UNION ALL
+            SELECT 1
+              FROM Location
+             WHERE ActiveFlag = TRUE
+               AND CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', TimeZone) IS NULL
+           ) AS missing_zones;
+
+    IF MissingZoneCount <> 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Core verification failed: named MySQL time zones are not loaded';
     END IF;
 END//
 

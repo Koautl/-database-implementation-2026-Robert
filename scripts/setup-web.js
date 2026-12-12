@@ -1,7 +1,23 @@
 import mysql from 'mysql2/promise';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { hashPassword } from '../server/security.js';
 import { getConfig } from '../server/config.js';
+
+function currentGitCommit() {
+  try {
+    const hash = execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
+      cwd: fileURLToPath(new URL('..', import.meta.url)),
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    return hash || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
 
 const config = getConfig();
 const demoPassword = process.env.DEMO_PASSWORD;
@@ -19,8 +35,23 @@ try {
   if (!/^8\./.test(version.version) || /MariaDB/i.test(version.version)) throw new Error('Use MySQL 8.x, not MariaDB');
   const [[tz]] = await connection.query("SELECT CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', 'America/New_York') AS salon_now");
   if (!tz.salon_now) throw new Error('Load the MySQL named time-zone tables before setup; see TASKS_1_2_3_README.md');
-  for (const migration of ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql', '004_region_and_cost.sql', '005_integrity.sql']) {
+  const gitCommit = currentGitCommit();
+  await connection.query(`CREATE TABLE IF NOT EXISTS SchemaVersion (
+    Version    SMALLINT UNSIGNED NOT NULL,
+    ScriptName VARCHAR(64)       NOT NULL,
+    Checksum   CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    AppliedAt  DATETIME(6)       NOT NULL,
+    GitCommit  VARCHAR(40)       NULL,
+    PRIMARY KEY (Version)
+  ) ENGINE = InnoDB`);
+  const migrations = ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql', '004_region_and_cost.sql', '005_integrity.sql', '006_salon_time.sql'];
+  for (const migration of migrations) {
+  const scriptVersion = Number(migration.slice(0, 3));
+  if (!Number.isInteger(scriptVersion) || scriptVersion < 1) throw new Error(`Migration name must start with a number: ${migration}`);
   const source = await readFile(new URL('../schema/migrations/' + migration, import.meta.url), 'utf8');
+  const checksum = createHash('sha256').update(source).digest('hex');
+  const [[recorded]] = await connection.execute('SELECT Checksum FROM SchemaVersion WHERE Version = ?', [scriptVersion]);
+  if (recorded?.Checksum === checksum) continue;
   let delimiter = ';', buffer = '';
   for (const line of source.split('\n')) {
     if (line.startsWith('DELIMITER ')) { delimiter = line.slice(10).trim(); continue; }
@@ -31,7 +62,12 @@ try {
       buffer = '';
     }
   }
-  if (buffer.trim()) throw new Error('Incomplete migration statement');
+  if (buffer.trim()) throw new Error(`Incomplete migration statement in ${migration}`);
+  await connection.execute(`INSERT INTO SchemaVersion (Version, ScriptName, Checksum, AppliedAt, GitCommit)
+    VALUES (?, ?, ?, UTC_TIMESTAMP(6), ?) AS incoming
+    ON DUPLICATE KEY UPDATE ScriptName = incoming.ScriptName, Checksum = incoming.Checksum,
+      AppliedAt = incoming.AppliedAt, GitCommit = incoming.GitCommit`,
+    [scriptVersion, migration, checksum, gitCommit]);
   }
   // MySQL has no CREATE INDEX IF NOT EXISTS. Check exact names before creating.
   const indexes = [
@@ -73,7 +109,8 @@ try {
       initialized++;
     }
   }
-  console.log(`Web setup complete on MySQL ${version.version}; initialized ${initialized} demo password(s).`);
+  const [[schema]] = await connection.query('SELECT MAX(Version) AS schemaVersion FROM SchemaVersion');
+  console.log(`Web setup complete on MySQL ${version.version}; schema version ${schema.schemaVersion}; git ${gitCommit}; initialized ${initialized} demo password(s).`);
   console.log('Existing business data and real password hashes were preserved.');
 } catch (error) {
   // Database errors may include SQL containing credentials. Do not print that SQL.
