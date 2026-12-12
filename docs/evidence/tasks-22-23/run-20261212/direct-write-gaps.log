@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: GAP-01 direct overlapping appointment must be rejected by database rule
+not ok 1 - GAP-01 direct overlapping appointment must be rejected by database rule
+  ---
+  duration_ms: 30.372689
+  location: '/tmp/hfs-tasks-22-23/test/direct-write-gaps.test.js:11:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async file:///tmp/hfs-tasks-22-23/test/direct-write-gaps.test.js:13:2
+    async probe (file:///tmp/hfs-tasks-22-23/test/direct-write-gaps.test.js:8:197)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: GAP-02 direct appointment for inactive service must be rejected
+not ok 2 - GAP-02 direct appointment for inactive service must be rejected
+  ---
+  duration_ms: 6.610416
+  location: '/tmp/hfs-tasks-22-23/test/direct-write-gaps.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async file:///tmp/hfs-tasks-22-23/test/direct-write-gaps.test.js:17:2
+    async probe (file:///tmp/hfs-tasks-22-23/test/direct-write-gaps.test.js:8:197)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 135.214135

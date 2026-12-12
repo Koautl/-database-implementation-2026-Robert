@@ -1,0 +1,15 @@
+
+> hair-fix-salon@0.2.0 seed:large
+> node --env-file-if-exists=.env scripts/seed-scale.js --count=100000
+
+{"seedProgress":10000,"target":100000,"added":10000}
+{"seedProgress":20000,"target":100000,"added":20000}
+{"seedProgress":30000,"target":100000,"added":30000}
+{"seedProgress":40000,"target":100000,"added":40000}
+{"seedProgress":50000,"target":100000,"added":50000}
+{"seedProgress":60000,"target":100000,"added":60000}
+{"seedProgress":70000,"target":100000,"added":70000}
+{"seedProgress":80000,"target":100000,"added":80000}
+{"seedProgress":90000,"target":100000,"added":90000}
+{"seedProgress":100000,"target":100000,"added":100000}
+{"seed":"v1","requested":100000,"added":100000,"seconds":37.84,"appointments":"100000","versions":"101044","payments":"111303"}

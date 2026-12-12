@@ -1,0 +1,78 @@
+
+> hair-fix-salon@0.2.0 test:integrity
+> node --env-file-if-exists=.env --test test/tasks141516.test.js
+
+TAP version 13
+# Subtest: tasks 14–16: integrity, concurrent writes, endpoint policy and append-only corrections
+    # Subtest: a waiting booking uses a current read, not its older snapshot
+    ok 1 - a waiting booking uses a current read, not its older snapshot
+      ---
+      duration_ms: 19.690758
+      ...
+    # Subtest: touching endpoints succeed; a customer cannot overlap across stylists
+    ok 2 - touching endpoints succeed; a customer cannot overlap across stylists
+      ---
+      duration_ms: 8.154574
+      ...
+    # Subtest: No-Show still blocks the occupied interval
+    ok 3 - No-Show still blocks the occupied interval
+      ---
+      duration_ms: 6.375983
+      ...
+    # Subtest: all payment FKs and domain checks reject invalid direct writes
+    ok 4 - all payment FKs and domain checks reject invalid direct writes
+      ---
+      duration_ms: 7.558393
+      ...
+    # Subtest: simultaneous duplicate references produce exactly one payment and version
+    not ok 5 - simultaneous duplicate references produce exactly one payment and version
+      ---
+      duration_ms: 6.28742
+      location: '/tmp/hfs-tasks-22-23/test/tasks141516.test.js:40:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        '40001' !== '45000'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '45000'
+      actual: '40001'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/hfs-tasks-22-23/test/tasks141516.test.js:44:66)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:980:9)
+        async TestContext.<anonymous> (file:///tmp/hfs-tasks-22-23/test/tasks141516.test.js:40:3)
+        async Test.run (node:internal/test_runner/test:980:9)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: only administrators append corrections; historical rows remain immutable
+    ok 6 - only administrators append corrections; historical rows remain immutable
+      ---
+      duration_ms: 9.669298
+      ...
+    # Subtest: service and booked price changes are captured without calling a history procedure
+    ok 7 - service and booked price changes are captured without calling a history procedure
+      ---
+      duration_ms: 47.205713
+      ...
+    1..7
+not ok 1 - tasks 14–16: integrity, concurrent writes, endpoint policy and append-only corrections
+  ---
+  duration_ms: 158.62071
+  location: '/tmp/hfs-tasks-22-23/test/tasks141516.test.js:9:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 6
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 268.924937

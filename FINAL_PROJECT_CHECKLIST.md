@@ -57,7 +57,8 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | 12–13 | Dummy data and performance evidence | Unassigned | Open | Pending |
 | 14–18 | Remaining ODS integrity and versioning work | Unassigned | Open | Pending |
 | 19–21 | Final FRD, TDD, and ERDs | Unassigned | Open | Pending |
-| 22–23 | Test rerun and traceability | Unassigned | Open | Pending |
+| 22 | Test rerun and evidence | Robert | In progress: candidate tested, release gaps open | [Testing plan](docs/FINAL_TESTING_PLAN.md), [actual results](docs/FINAL_TEST_RESULTS.md); 20 original cases passed; direct-write and scale-quality failures remain |
+| 23 | Requirement traceability | Robert | Implemented: final-document reconciliation pending | [FR-01–25 and FNL-01–16 matrix](docs/FINAL_TRACEABILITY.md), including failed/partial/open requirements |
 | 24–26 | Repository setup, live demo, and submission | Unassigned | Open | Pending |
 
 ## Reviewed snapshot
@@ -447,32 +448,40 @@ The original ODS had one location and no cost model, so it could not produce mea
 
 ### 22. Testing plan and evidence
 
-- [ ] Replace the October 25 MariaDB report that says zero procedures and zero triggers.
+- [x] Supersede the October 25 MariaDB report with a current candidate report; retain old files as historical evidence, not current results.
 - [ ] Run all original 20 tests on the exact final MySQL 8 build.
-- [ ] Add server authentication and authorization tests.
-- [ ] Add role-tampering tests.
-- [ ] Add dashboard metric-to-drill-down reconciliation tests.
-- [ ] Add pagination tests.
-- [ ] Add metadata-driven rendering and validation tests.
+- [x] Run all original 20 adapted tests on the task 17–18 candidate on MySQL 8.4.11 (20 passed). Rerun after final fixes/tag before checking the final-build item above.
+- [x] Add server authentication and authorization tests.
+- [x] Add role-tampering tests.
+- [x] Add dashboard metric-to-drill-down reconciliation tests.
+- [x] Add pagination tests.
+- [x] Add metadata-driven rendering and validation tests.
 - [ ] Add temporal-history and audit-screen tests.
-- [ ] Add initial and incremental ETL tests.
-- [ ] Add failed-load and watermark rollback tests.
-- [ ] Add warehouse reconciliation tests.
+- [x] Execute temporal-history and audit API tests; manual audit-screen walkthrough remains open.
+- [x] Add initial and incremental ETL tests.
+- [x] Add failed-load and control-state/receipt rollback tests, including post-commit acknowledgement retry.
+- [x] Add warehouse reconciliation tests.
 - [ ] Add reporting calculation tests for revenue, refunds, costs, profit, quarter, and region.
-- [ ] Add large-data performance tests.
-- [ ] Record actual pass/fail results, server versions, timestamps, and evidence.
-- [ ] Do not leave final test cases marked “Pending” without explaining a real limitation.
+- [x] Execute independent ODS-to-report quarter/region aggregation; cross-quarter refund policy acceptance remains open.
+- [x] Add large-data performance tests (populated deep page passed; seed scheduling quality failed).
+- [x] Record actual pass/fail results, server versions, timestamps, source hashes and evidence.
+- [x] Identify unexecuted checks and limitations instead of silently marking them passed.
+
+December 12 candidate evidence: [results](docs/FINAL_TEST_RESULTS.md), [reproduction and original case definitions](docs/FINAL_TESTING_PLAN.md). No application defect is fixed merely by documenting it. Task 22 release sign-off remains open for the recorded failures and final-tag rerun.
 
 ### 23. Traceability
 
-- [ ] Assign new final-project requirement IDs.
-- [ ] Map every requirement to its ODS table/view/procedure/trigger.
-- [ ] Map GUI requirements to page/component and API endpoint.
-- [ ] Map metadata requirements to metadata tables, renderer, server validation, and tests.
-- [ ] Map warehouse requirements to ETL code, warehouse objects, reporting objects, and tests.
-- [ ] Map audit requirements to every history table, capture trigger, denormalized view, endpoint, screen, and tests.
-- [ ] Include actual result/evidence links, not only planned test IDs.
-- [ ] Verify each requirement has implementation and test evidence, or an explicitly recorded open gap. Link supporting infrastructure to the requirements it supports.
+- [x] Assign new final-project requirement IDs (FNL-01–FNL-16; preserve FR-01–FR-25).
+- [x] Map every requirement to its implementation or an explicit open gap.
+- [x] Map GUI requirements to page/component and API endpoint.
+- [x] Map metadata requirements to metadata tables, renderer, server validation, and tests.
+- [x] Map warehouse requirements to ETL code, warehouse objects, reporting objects, and tests.
+- [x] Inventory all ten mirrored history tables and map capture/protection, audit view, endpoint and screen; distinguish tested from unverified coverage.
+- [x] Include actual result/evidence links, not only planned test IDs.
+- [x] Record implementation/test evidence or explicit failed/partial/open status for each requirement.
+- [ ] Reconcile final FRD/TDD IDs with this matrix when tasks 19–20 are published and attach final-tag rerun evidence.
+
+Current deliverable: [Final traceability](docs/FINAL_TRACEABILITY.md). Mapping a failure does not resolve it.
 
 ## P1: repository and presentation
 
