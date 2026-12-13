@@ -1,0 +1,17 @@
+MySQLVersion
+8.4.11
+TABLE_TYPE	ObjectCount
+BASE TABLE	31
+VIEW	8
+ROUTINE_TYPE	ObjectCount
+FUNCTION	6
+PROCEDURE	14
+TriggerCount
+64
+Version	ScriptName	AppliedAt	GitCommit
+1	001_web_sessions.sql	2026-12-12 17:27:23.383147	7ef2f21
+2	002_screen_metadata.sql	2026-12-12 17:27:23.436430	7ef2f21
+3	003_temporal_history.sql	2026-12-12 17:27:24.233183	7ef2f21
+4	004_region_and_cost.sql	2026-12-12 17:27:24.642213	7ef2f21
+5	005_integrity.sql	2026-12-12 17:27:25.030753	7ef2f21
+6	006_salon_time.sql	2026-12-12 17:27:25.041788	7ef2f21

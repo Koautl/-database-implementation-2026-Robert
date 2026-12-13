@@ -7,6 +7,9 @@
     "node": ">=22.14.0"
   },
   "scripts": {
+    "test:original20": "node --env-file-if-exists=.env --test --test-concurrency=1 test/original20.test.js",
+    "test:final-warehouse": "node --env-file-if-exists=.env --test --test-concurrency=1 test/final-warehouse.test.js",
+    "test:final": "node --env-file-if-exists=.env scripts/run-final-tests.js",
     "start": "node --env-file-if-exists=.env server/index.js",
     "dev": "node --env-file-if-exists=.env --watch server/index.js",
     "setup:web": "node --env-file-if-exists=.env scripts/setup-web.js",

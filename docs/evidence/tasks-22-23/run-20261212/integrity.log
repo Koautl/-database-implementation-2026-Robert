@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: tasks 14–16: integrity, concurrent writes, endpoint policy and append-only corrections
+    # Subtest: a waiting booking uses a current read, not its older snapshot
+    ok 1 - a waiting booking uses a current read, not its older snapshot
+      ---
+      duration_ms: 16.168762
+      ...
+    # Subtest: touching endpoints succeed; a customer cannot overlap across stylists
+    ok 2 - touching endpoints succeed; a customer cannot overlap across stylists
+      ---
+      duration_ms: 7.583825
+      ...
+    # Subtest: No-Show still blocks the occupied interval
+    ok 3 - No-Show still blocks the occupied interval
+      ---
+      duration_ms: 5.699634
+      ...
+    # Subtest: all payment FKs and domain checks reject invalid direct writes
+    ok 4 - all payment FKs and domain checks reject invalid direct writes
+      ---
+      duration_ms: 6.071091
+      ...
+    # Subtest: simultaneous duplicate references produce exactly one payment and version
+    ok 5 - simultaneous duplicate references produce exactly one payment and version
+      ---
+      duration_ms: 5.56344
+      ...
+    # Subtest: only administrators append corrections; historical rows remain immutable
+    ok 6 - only administrators append corrections; historical rows remain immutable
+      ---
+      duration_ms: 7.312133
+      ...
+    # Subtest: service and booked price changes are captured without calling a history procedure
+    ok 7 - service and booked price changes are captured without calling a history procedure
+      ---
+      duration_ms: 51.498886
+      ...
+    1..7
+ok 1 - tasks 14–16: integrity, concurrent writes, endpoint policy and append-only corrections
+  ---
+  duration_ms: 141.15048
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.787341
