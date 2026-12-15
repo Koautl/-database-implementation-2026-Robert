@@ -1,0 +1,36 @@
+TAP version 13
+# {"runId":"941de290-2b36-4464-9272-0bf6f0297dc9","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# {"runId":"682f92a3-9c9e-4658-bba6-7b500b1a39f0","status":"SUCCESS","extracted":1,"inserted":1,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# {"runId":"b1147206-3b6f-42df-9523-1ffbd8314391","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# Subtest: WH-REC-01 pending delta rolls back before commit; retry loads once
+ok 1 - WH-REC-01 pending delta rolls back before commit; retry loads once
+  ---
+  duration_ms: 27145.773859
+  ...
+# {"runId":"3d24de68-0b79-4237-be4a-850a889b68f3","status":"SUCCESS","extracted":1,"inserted":0,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# {"runId":"7257cc6d-9f51-47cf-b984-5a6d6e763f0e","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# Subtest: WH-REC-02 committed but unacknowledged delta replays without duplication
+ok 2 - WH-REC-02 committed but unacknowledged delta replays without duplication
+  ---
+  duration_ms: 22208.507962
+  ...
+# Subtest: WH-SEC-01 ETL account cannot write business records or execute payment routine
+ok 3 - WH-SEC-01 ETL account cannot write business records or execute payment routine
+  ---
+  duration_ms: 3.206345
+  ...
+# {"reportingDatabase":"/tmp/hfs-integrity-final-reporting.duckdb","from":"2025-01-01","to":"2027-12-31","quarterly":[{"CalendarYear":2025,"CalendarQuarter":1,"Region":"Midwest","Revenue":132743,"RecognizedCost":49500,"Profit":83243,"Appointments":3080},{"CalendarYear":2025,"CalendarQuarter":1,"Region":"Northeast","Revenue":132849,"RecognizedCost":49500,"Profit":83349,"Appointments":3080},{"CalendarYear":2025,"CalendarQuarter":1,"Region":"Southeast","Revenue":132463,"RecognizedCost":49500,"Profit":82963,"Appointments":3080},{"CalendarYear":2025,"CalendarQuarter":2,"Region":"Midwest","Revenue":134513,"RecognizedCost":50143,"Profit":84370,"Appointments":3120},{"CalendarYear":2025,"CalendarQuarter":2,"Region":"Northeast","Revenue":134756,"RecognizedCost":50214,"Profit":84542,"Appointments":3120},{"CalendarYear":2025,"CalendarQuarter":2,"Region":"Southeast","Revenue":134217,"RecognizedCost":50073,"Profit":84144,"Appointments":3120},{"CalendarYear":2025,"CalendarQuarter":3,"Region":"Midwest","Revenue":136309,"RecognizedCost":50834,"Profit":85475,"Appointments":3160},{"CalendarYear":2025,"CalendarQuarter":3,"Region":"Northeast","Revenue":135789,"RecognizedCost":50730,"Profit":85059,"Appointments":3160},{"CalendarYear":2025,"CalendarQuarter":3,"Region":"Southeast","Revenue":136273,"RecognizedCost":50828,"Profit":85445,"Appointments":3160},{"CalendarYear":2025,"CalendarQuarter":4,"Region":"Midwest","Revenue":136120,"RecognizedCost":50802,"Profit":85318,"Appointments":3160},{"CalendarYear":2025,"CalendarQuarter":4,"Region":"Northeast","Revenue":136192,"RecognizedCost":50822,"Profit":85370,"Appointments":3160},{"CalendarYear":2025,"CalendarQuarter":4,"Region":"Southeast","Revenue":135998,"RecognizedCost":50742,"Profit":85256,"Appointments":3160},{"CalendarYear":2026,"CalendarQuarter":1,"Region":"Midwest","Revenue":134973,"RecognizedCost":51920,"Profit":83053,"Appointments":3080},{"CalendarYear":2026,"CalendarQuarter":1,"Region":"Northeast","Revenue":135102,"RecognizedCost":51920,"Profit":83182,"Appointments":3080},{"CalendarYear":2026,"CalendarQuarter":1,"Region":"Southeast","Revenue":135069,"RecognizedCost":51920,"Profit":83149,"Appointments":3080},{"CalendarYear":2026,"CalendarQuarter":2,"Region":"Midwest","Revenue":136832,"RecognizedCost":52623,"Profit":84209,"Appointments":3120},{"CalendarYear":2026,"CalendarQuarter":2,"Region":"Northeast","Revenue":136567,"RecognizedCost":52545,"Profit":84022,"Appointments":3120},{"CalendarYear":2026,"CalendarQuarter":2,"Region":"Southeast","Revenue":136771,"RecognizedCost":52637,"Profit":84134,"Appointments":3120},{"CalendarYear":2026,"CalendarQuarter":3,"Region":"Midwest","Revenue":138286,"RecognizedCost":53171,"Profit":85115,"Appointments":3160},{"CalendarYear":2026,"CalendarQuarter":3,"Region":"Northeast","Revenue":138512,"RecognizedCost":53338,"Profit":85174,"Appointments":3160},{"CalendarYear":2026,"CalendarQuarter":3,"Region":"Southeast","Revenue":138190,"RecognizedCost":53291,"Profit":84899,"Appointments":3162},{"CalendarYear":2026,"CalendarQuarter":4,"Region":"Midwest","Revenue":146582,"RecognizedCost":40350,"Profit":106232,"Appointments":3163},{"CalendarYear":2026,"CalendarQuarter":4,"Region":"Northeast","Revenue":146097,"RecognizedCost":40306,"Profit":105791,"Appointments":3166},{"CalendarYear":2026,"CalendarQuarter":4,"Region":"Southeast","Revenue":146474,"RecognizedCost":40351,"Profit":106123,"Appointments":3160},{"CalendarYear":2027,"CalendarQuarter":1,"Region":"Midwest","Revenue":165002,"RecognizedCost":0,"Profit":165002,"Appointments":3080},{"CalendarYear":2027,"CalendarQuarter":1,"Region":"Northeast","Revenue":164939,"RecognizedCost":0,"Profit":164939,"Appointments":3080},{"CalendarYear":2027,"CalendarQuarter":1,"Region":"Southeast","Revenue":165279,"RecognizedCost":0,"Profit":165279,"Appointments":3080},{"CalendarYear":2027,"CalendarQuarter":2,"Region":"Midwest","Revenue":166998,"RecognizedCost":0,"Profit":166998,"Appointments":3120},{"CalendarYear":2027,"CalendarQuarter":2,"Region":"Northeast","Revenue":167106,"RecognizedCost":0,"Profit":167106,"Appointments":3120},{"CalendarYear":2027,"CalendarQuarter":2,"Region":"Southeast","Revenue":166998,"RecognizedCost":0,"Profit":166998,"Appointments":3120},{"CalendarYear":2027,"CalendarQuarter":3,"Region":"Midwest","Revenue":112090,"RecognizedCost":0,"Profit":112090,"Appointments":2093},{"CalendarYear":2027,"CalendarQuarter":3,"Region":"Northeast","Revenue":112393,"RecognizedCost":0,"Profit":112393,"Appointments":2094},{"CalendarYear":2027,"CalendarQuarter":3,"Region":"Southeast","Revenue":112238,"RecognizedCost":0,"Profit":112238,"Appointments":2093}]}
+# Subtest: WH-RPT-01 report agrees with independent ODS region/quarter aggregation
+ok 4 - WH-RPT-01 report agrees with independent ODS region/quarter aggregation
+  ---
+  duration_ms: 1195.737353
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50808.688723

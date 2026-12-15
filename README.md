@@ -31,3 +31,14 @@ Locations now have an explicit region, services have an effective-dated cost, an
 ## Tasks 10–16: final data flow and integrity
 
 The intraday warehouse/reporting flow, deterministic scale seed, performance evidence, payment constraints, concurrency policy, and audit correction path are documented in [TASKS_10_16_README.md](TASKS_10_16_README.md). The main commands are `npm run setup:etl`, `npm run intraday`, `npm run reporting:pull`, `npm run seed:demo`, `npm run seed:large`, `npm run test:etl`, `npm run test:integrity`, and `npm run test:performance`. Run the seed only against an isolated development ODS.
+
+## December 13 integrity fixes
+
+Stop the app, ETL worker, and other database writers before running `npm run setup:web`. This applies migrations 007–008 without rebuilding the ODS. Back up your database first. Do not rerun the destructive full build on a database you want to keep.
+
+- Database triggers now reject overlapping staff/customer bookings and inactive services on inserts or booking changes. A derived `AppointmentInterval` table supports concurrent checks; the app cannot edit it. Cancellation releases the interval; no-shows still block it.
+- Setup refuses changes to previously applied migration files. Restore the matching original file and put schema changes in a new migration; do not edit checksums to bypass the warning. Existing conflicting bookings also block migration 007 and need a separate, reviewed correction.
+- Payment references remain unique. Concurrent duplicates return a business error rather than creating two payments. This is duplicate rejection, not an automatic replay of an earlier receipt.
+- The v2 demo seed fits service lengths into working hours without overlapping bookings. It refuses legacy v1 fixtures instead of rewriting their appointments or history. Use a separate fresh demo database if you need the corrected large fixture. Run the seed before the tests, with the app stopped, to keep test-generated IDs out of its reserved range.
+
+For the latest checks and remaining handoff work, see [integrity verification](docs/FINAL_INTEGRITY_FIXES.md). Yaswanth's [final FRD draft](docs/Hair_Fix_Salon_FRD.md), [TDD draft](docs/Hair_Fix_Salon_TDD.md), and [schema history](docs/SCHEMA_HISTORY.md) are merged. The [checklist](FINAL_PROJECT_CHECKLIST.md) distinguishes those drafts from final approval, the replacement ERD, and the rehearsal still to verify.

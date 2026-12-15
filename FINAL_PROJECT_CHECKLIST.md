@@ -46,18 +46,22 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | --- | --- | --- | --- | --- |
 | 1 | Application service and real ODS connection | Robert | In progress | [Merged PR #1](https://github.com/Koautl/-database-implementation-2026-Robert/pull/1); operational routes tested; audit endpoint remains task 7 |
 | 2 | Server authentication and role enforcement | Robert | Implemented/tested | [PR #1](https://github.com/Koautl/-database-implementation-2026-Robert/pull/1), [regression evidence](docs/evidence/tasks456-regression.tap) |
-| 3 | Live daily dashboard | Robert | In progress | Live metrics tested; final FRD update pending. [Report](docs/TASKS_4_5_6_TEST_REPORT.md) |
+| 3 | Live daily dashboard | Robert | Implemented/tested | Live metrics tested; documented in the merged final FRD draft. [Report](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 4–5 | Metric drill-downs and server paging | Robert | Implemented/tested | [Tasks 4–6 guide](TASKS_4_5_6_README.md), [D01–D03 / P01–P02 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md) |
 | 6 | Workflow and INDICATOR/VALUE metadata screens | Robert | Implemented/tested | [M01–M05 / browser tests](docs/TASKS_4_5_6_TEST_REPORT.md); exact class naming confirmation still open |
-| 7 | Temporal history and audit query screen | Yaswanth Gosukonda | In progress | Branch `Adding-Task-7`. Version tables, triggers, audit view, and screen are implemented. Unit tests pass. Database evidence is pending `npm run setup:web` and `npm run test:tasks7`. [Notes](TASKS_7_README.md) |
-| 8 | Columnar warehouse schema | Yaswanth Gosukonda | In progress | Branch `Adding-Task-8`. Empty DuckDB star schema and catalog proof. No salon load yet. [Notes](TASKS_8_README.md) |
-| 9 | Region and profit reporting data | Yaswanth Gosukonda   | Implemented/tested | [Task 9 notes](TASKS_9_README.md). Region, cost history, and booked-cost snapshot are in the ODS. Warehouse rows stay empty until task 10. The final FRD copy remains section 19. |
-| 10 | Intraday incremental ETL | Unassigned | Open | Pending |
-| 11 | Reporting database and BI simulation queries | Unassigned | Open | Pending |
-| 12–13 | Dummy data and performance evidence | Unassigned | Open | Pending |
-| 14–18 | Remaining ODS integrity and versioning work | Unassigned | Open | Pending |
-| 19–21 | Final FRD, TDD, and ERDs | Unassigned | Open | Pending |
-| 22 | Test rerun and evidence | Robert | In progress: candidate tested, release gaps open | [Testing plan](docs/FINAL_TESTING_PLAN.md), [actual results](docs/FINAL_TEST_RESULTS.md); 20 original cases passed; direct-write and scale-quality failures remain |
+| 7 | Temporal history and audit query screen | Yaswanth Gosukonda | Implemented; database/API tests passed | [Notes](TASKS_7_README.md), [regression results](docs/FINAL_TEST_RESULTS.md); final manual audit-screen rehearsal remains open |
+| 8 | Columnar warehouse schema | Yaswanth Gosukonda | Implemented and integrated with ETL | [Notes](TASKS_8_README.md), [tasks 10–16](TASKS_10_16_README.md); the earlier empty-warehouse milestone is historical |
+| 9 | Region and profit reporting data | Yaswanth Gosukonda | Implemented/tested | [Task 9 notes](TASKS_9_README.md), [final FRD draft](docs/Hair_Fix_Salon_FRD.md); region, cost history and booked-cost snapshots feed reporting |
+| 10 | Intraday incremental ETL | Robert | Implemented; regression evidence linked below | [Tasks 10–16 guide](TASKS_10_16_README.md), [test results](docs/FINAL_TEST_RESULTS.md) |
+| 11 | Reporting database and BI simulation queries | Robert | Implemented; regression evidence linked below | [Tasks 10–16 guide](TASKS_10_16_README.md) |
+| 12–13 | Dummy data and performance evidence | Robert | v2 verified: 100k appointments, zero conflicts, populated deep page | [Integrity follow-up](docs/FINAL_INTEGRITY_FIXES.md) |
+| 14–16 | Payment, booking and audit integrity | Robert | Implemented/tested; direct-write guards and 30 payment races passed | [Integrity follow-up](docs/FINAL_INTEGRITY_FIXES.md) |
+| 17 | Time-zone and workflow cleanup | Yaswanth Gosukonda | Time-zone changes implemented; workflow cleanup remains partial | Migration 006; unchecked items in section 17 remain open |
+| 18 | Versioning and migration support | Yaswanth Gosukonda | Implemented; final tag still open | [Schema history](docs/SCHEMA_HISTORY.md); checksum safety strengthened in this follow-up |
+| 19 | Final FRD | Yaswanth Gosukonda | Draft merged; final review remains | [FRD](docs/Hair_Fix_Salon_FRD.md), merged PR #7; audit-query-screen requirement and requirement-ID reconciliation still needed |
+| 20 | Final TDD | Yaswanth Gosukonda | Draft merged; evidence/current-fix reconciliation remains | [TDD](docs/Hair_Fix_Salon_TDD.md), merged PR #7; actual-results cells remain blank |
+| 21 | Final ODS and warehouse/reporting ERDs | Yaswanth Gosukonda | Reported complete by teammate; updated artifact not found on main | TDD section 5 explicitly retains the historical midterm ERD; push/link the replacement before marking verified |
+| 22 | Test rerun and evidence | Robert | Candidate passed; exact final-tag sign-off still open | [December 14 follow-up](docs/FINAL_INTEGRITY_FIXES.md): all 14 groups and 20 original cases passed; direct-write and v2 scale-quality failures resolved |
 | 23 | Requirement traceability | Robert | Implemented: final-document reconciliation pending | [FR-01–25 and FNL-01–16 matrix](docs/FINAL_TRACEABILITY.md), including failed/partial/open requirements |
 | 24–26 | Repository setup, live demo, and submission | Unassigned | Open | Pending |
 
@@ -409,34 +413,42 @@ The original ODS had one location and no cost model, so it could not produce mea
 
 ### 19. Functional Requirements Document
 
+Reviewed December 14 against merged commit `40bc286` (PR #7). Draft exists; retained midterm PDFs are historical. This is not a claim that all final acceptance is complete. The new draft reuses FR identifiers with different meanings, so task 23 needs a final-to-midterm ID crosswalk.
+
 - [ ] Replace the September midterm FRD with a final version.
-- [ ] Add functional requirements for the application service and authenticated sessions.
-- [ ] Add server-side authorization and role-tampering rejection.
-- [ ] Add daily dashboard metrics and drill-down behavior.
-- [ ] Add server-side paged grids.
-- [ ] Add workflow-generated controls and INDICATOR/VALUE-generated screens and validations.
+- [x] Add functional requirements for the application service and authenticated sessions.
+- [x] Add server-side authorization and role-tampering rejection.
+- [x] Add daily dashboard metrics and drill-down behavior.
+- [x] Add server-side paged grids.
+- [x] Add workflow-generated controls and INDICATOR/VALUE-generated screens and validations.
 - [ ] Add the temporal audit history and audit query screen.
-- [ ] Add the columnar warehouse, incremental intraday load, watermarks, and reporting database.
-- [ ] Add quarterly revenue/profit by region and define the calculations.
-- [ ] Add data-volume and performance requirements.
-- [ ] Add acceptance criteria for both live demo flows.
-- [ ] Update assumptions, scope, roles, and out-of-scope statements.
+- [x] Document temporal history; the draft's review note deliberately excludes the audit-screen requirement, which still needs inclusion.
+- [x] Add the columnar warehouse, incremental intraday load, watermarks, and reporting database.
+- [x] Add quarterly revenue/profit by region and define the calculations.
+- [x] Add data-volume and performance requirements.
+- [x] Add acceptance criteria for both live demo flows.
+- [x] Update assumptions, scope, roles, and out-of-scope statements.
 
 ### 20. Technical Design Document
 
+The merged Markdown draft covers the design areas below. Final approval still needs the new migrations 007–008, current performance/test evidence, the audit-screen/API details, and consistent requirement IDs. Leave the teammate's draft editable; do not silently call blank actual-results cells passed.
+
 - [ ] Replace the October midterm TDD with a final version.
-- [ ] Add an architecture diagram showing `ODS -> App Service -> GUI` and `ODS -> Incremental ETL -> Columnar DW -> Reporting DB`.
-- [ ] Document server framework, routes, session storage, password hashing, and role middleware.
-- [ ] Document the metadata schema and dynamic-screen renderer.
+- [x] Add an architecture diagram showing `ODS -> App Service -> GUI` and `ODS -> Incremental ETL -> Columnar DW -> Reporting DB`.
+- [x] Document server framework, routes, session storage, password hashing, and role middleware.
+- [x] Document the metadata schema and dynamic-screen renderer.
 - [ ] Document pagination request/response shapes and database queries.
-- [ ] Document the temporal history-table pattern and denormalized audit view.
-- [ ] Document the warehouse star schema, columnar engine, ETL flow, watermark, retry, and idempotency.
-- [ ] Document reporting tables/views and Power BI simulation queries.
-- [ ] Document security boundaries and prove the client never decides its own role.
-- [ ] Document deployment, configuration, logs, backup, recovery, and migration/version strategy.
+- [x] Document paging limits, offsets and SQL behavior; explicit request/response examples remain to be added.
+- [x] Document the temporal history-table pattern and denormalized audit view.
+- [x] Document the warehouse star schema, columnar engine, ETL flow, watermark, retry, and idempotency.
+- [x] Document reporting tables/views and Power BI simulation queries.
+- [x] Document security boundaries and prove the client never decides its own role.
+- [x] Document deployment, configuration, logs, backup, recovery, and migration/version strategy.
 - [ ] Include current performance evidence.
 
 ### 21. ER diagrams
+
+Reported completed by teammate on December 14, but the fetched `main` has only the midterm ERD. The final TDD explicitly says a replacement is not part of its draft. These boxes remain unverified until the final ODS and warehouse/reporting diagrams are pushed and checked against SQL.
 
 - [ ] Replace the current ODS-only ERD.
 - [ ] Include all final ODS changes, metadata tables, and temporal history tables.
@@ -463,11 +475,13 @@ The original ODS had one location and no cost model, so it could not produce mea
 - [x] Add warehouse reconciliation tests.
 - [ ] Add reporting calculation tests for revenue, refunds, costs, profit, quarter, and region.
 - [x] Execute independent ODS-to-report quarter/region aggregation; cross-quarter refund policy acceptance remains open.
-- [x] Add large-data performance tests (populated deep page passed; seed scheduling quality failed).
+- [x] Add large-data performance tests (December 14 populated deep page and corrected v2 scheduling quality passed).
 - [x] Record actual pass/fail results, server versions, timestamps, source hashes and evidence.
 - [x] Identify unexecuted checks and limitations instead of silently marking them passed.
 
 December 12 candidate evidence: [results](docs/FINAL_TEST_RESULTS.md), [reproduction and original case definitions](docs/FINAL_TESTING_PLAN.md). No application defect is fixed merely by documenting it. Task 22 release sign-off remains open for the recorded failures and final-tag rerun.
+
+December 14 follow-up: [all 14 groups passed](docs/FINAL_INTEGRITY_FIXES.md), including the original 20 cases and the fixes for direct writes, payment races and scale quality. The earlier failures are historical. Final-tag testing, final document reconciliation and manual rehearsal remain open.
 
 ### 23. Traceability
 

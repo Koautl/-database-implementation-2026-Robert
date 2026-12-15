@@ -8,7 +8,7 @@ FR-01–FR-25 are the IDs from `MidtermDocs/Hair_Fix_Salon_FRD_Revised.pdf`, not
 
 **PASS** means the named scope has passing execution evidence. **PARTIAL** means supporting tests passed but some promised behavior is not covered or implemented. **FAIL** means an observed acceptance check failed. **OPEN** means no completed verification. Presence of an object alone is not a pass.
 
-All current execution links point into [the recorded run](evidence/tasks-22-23/run-20261212/run.json); see [results and limitations](FINAL_TEST_RESULTS.md). Application source baseline is `7ef2f21`; source hashes identify the added test files. Nothing here certifies the later final release until rerun.
+The original execution links point into [the December 12 run](evidence/tasks-22-23/run-20261212/run.json). The [December 13 integrity follow-up](FINAL_INTEGRITY_FIXES.md) records the newer direct-write, scale-quality, payment-race and migration checks. Nothing here certifies the later final release until rerun.
 
 ## Original FRD
 
@@ -22,7 +22,7 @@ All current execution links point into [the recorded run](evidence/tasks-22-23/r
 | FR-06 | Recurring/date availability; blocked precedence | `StaffSchedule`, `sp_SaveStaffSchedule`, availability function; `/api/v1/availability` | **PARTIAL:** TC-11/17 pass; all conflicting schedule policies not covered |
 | FR-07 | Eligible non-overlapping available slots | `StaffSchedule`, `StaffService`, `Appointment`; `sp_GetAvailableSlots`; booking page/API | **PASS tested slots:** TC-02/03/11, integration booking |
 | FR-08 | Active qualified future booking with snapshots/history | `sp_BookAppointment` (migration 005), `Appointment`, `AppointmentHistory`, `AppointmentVersion`; POST appointments | **PASS tested booking:** TC-02/06, integration, browser; all inactive combinations still need coverage |
-| FR-09 | Controlled booking/reschedule rejects overlap | locking reads in migration 005; appointment indexes | **PASS tested procedure concurrency:** TC-03 and integrity. Direct-write feedback requirement fails separately (FNL-13) |
+| FR-09 | Controlled booking/reschedule rejects overlap | locking reads in migration 005; migration 007 trigger guards and interval indexes | **PASS tested procedure/direct-write concurrency:** December 14 integrity and final-fixes logs |
 | FR-10 | Own eligible cancellation/reschedule ≥24h | reschedule/cancel procedures; PATCH status/reschedule; event history | **PARTIAL:** TC-09/10/19 and browser cancellation pass; complete reschedule GUI journey not certified |
 | FR-11 | Authorized status transitions and history | `AppointmentStatusTransition`, status procedures; generated controls | **PASS tested scope:** TC-04/05, integration, M04 |
 | FR-12 | Assigned staff/admin-only No-Show with reason | status procedure/role check; metadata reason validation | **PASS tested scope:** TC-04, M04, integration staff actor |
@@ -57,8 +57,8 @@ TC evidence: [original20.log](evidence/tasks-22-23/run-20261212/original20.log).
 | FNL-09 | Safe failed-load recovery and duplicate-free replay | DuckDB transaction + ODS receipts; FAILED/ACK_PENDING status | **PASS:** WH-REC-01/02 with pending changes and pre/post-commit failures |
 | FNL-10 | Separate reporting DB and BI-style query pull | reporting/refresh.js + queries.sql; QuarterlyRegion, RefreshStatus | **PASS executed pull/reconciliation:** WH-RPT-01 and reporting log |
 | FNL-11 | Quarterly revenue/cost/profit by region | BookedCost snapshots, Location.Region; FactPayment/FactAppointment, QuarterlyRegion | **PARTIAL:** independent ODS aggregation passes; cross-quarter accounting sign-off MAN-03 open |
-| FNL-12 | Meaningful dummy volume, filtering and scale | seed-scale.js; appointment/payment/history tables and indexes | **PARTIAL/FAIL quality:** 100k seed and populated page measured; adjacent booking conflicts remain |
-| FNL-13 | Earlier requested overlap/inactive-service direct-write protection | procedure checks exist; matching blocking triggers absent | **FAIL:** GAP-01/02 accept prohibited direct inserts; probes roll back |
+| FNL-12 | Meaningful dummy volume, filtering and scale | v2 seed-scale.js; appointment/payment/history tables and indexes | **PASS measured v2 fixture:** 100k appointments, zero staff/customer conflicts or schedule violations, 100-row deep page; v1 is not silently repaired |
+| FNL-13 | Earlier requested overlap/inactive-service direct-write protection | migration 007 insert/update guards and transactionally maintained AppointmentInterval | **PASS:** December 14 direct-write and final-fixes regressions; runtime cannot edit projection |
 | FNL-14 | Ordered repeatable build/migrations/security | Full_Build.sql, setup-web.js, SchemaVersion, runtime/ETL grants | **PARTIAL:** fresh/repeat setup and permissions pass; checksum drift/populated upgrade audit remains open |
 | FNL-15 | Final FRD/TDD/ERDs/testing/traceability | MidtermDocs + these task 22/23 documents | **PARTIAL:** test plan and mapping produced; final FRD/TDD/ERDs remain other tasks |
 | FNL-16 | Two live demo flows on same operational data | operational app; intraday script; reporting pull | **PARTIAL:** automated components pass; teammate rehearsal MAN-02 open |
