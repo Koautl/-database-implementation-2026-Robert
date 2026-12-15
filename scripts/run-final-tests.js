@@ -12,7 +12,8 @@ const cases=[['original20',['--test','--test-concurrency=1','test/original20.tes
  ['region-cost',['--test','test/tasks9.test.js']],['integrity',['--test','test/tasks141516.test.js']],
  ['browser',['test/tasks456-browser.js']],['intraday',['scripts/intraday.js']],
  ['etl',['--test','test/etl.test.js']],['warehouse-final',['--test','--test-concurrency=1','test/final-warehouse.test.js']],
- ['reporting',['scripts/reporting-pull.js']],['direct-write-gaps',['--test','test/direct-write-gaps.test.js']]];
+ ['reporting',['scripts/reporting-pull.js']],['direct-write-gaps',['--test','test/direct-write-gaps.test.js']],
+ ['final-fixes',['--test','--test-concurrency=1','test/final-fixes.test.js']]];
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const paths=[...new Set([...git('ls-files').split('\n'),...git('ls-files','--others','--exclude-standard').split('\n')])]
  .filter(p=>p&&!p.startsWith('docs/evidence/')&&!p.startsWith('test-artifacts/')&&!p.endsWith('.pdf')&&!p.endsWith('.png')&&!p.endsWith('.docx'));

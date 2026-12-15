@@ -1,0 +1,316 @@
+{
+  "startedAt": "2026-12-15T01:20:00.191Z",
+  "baseCommit": "40bc286837a2b3b636643227a856a4f90dbbf7b1",
+  "dirty": true,
+  "node": "v22.14.0",
+  "browserExecutable": "/home/god/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome",
+  "sourceHashes": {
+    ".env.example": "4c28212d10d7934b3bdb5be0d18517e5ac6dfb52659c05756092706e546f2f44",
+    ".gitignore": "3f78fe4bcfc2b95febd57d3afd3bf01d9a806f49ce23ac1a69e8f10a3bc8cfec",
+    "FINAL_PROJECT_CHECKLIST.md": "9c5faab3c3dac9d85d367e3234937661d670fedc32348821cac60e9f11b23c96",
+    "Hair_Fix_Salon_SQL_Test_Results.txt": "bae051400a086ab9a382f9689f16ab2dc2b9aec2b4640ecc58513653616490ad",
+    "Hair_Fix_Salon_Test_Cases.sql": "c6169a5269cabd40800eb1e2decf880aebc02da3a5e3b8805833719d7f1d398f",
+    "MidtermDocs/ERDiagramHairSalon_Light.dot": "9b830b5889e7b25378988548df791c931ac8acd33dd04a14cee1a26cd8ca4c17",
+    "MidtermDocs/temp": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "MidtermQnA.md": "e74ce8882f85d4df38c00b560ba28afcf5b0f705bd6c6209e0ba62c3b3e8b238",
+    "README.md": "db859d70c45b59278a44b0c740e76ece74b2b9579628d04578aa14e3beaa1e08",
+    "README_UPLOAD.txt": "b4e8aa3e088f5cc82b43311baa125e455e72ad35a90b575b1121015008476668",
+    "TASKS_10_16_README.md": "7a2fde7ebf964612708b7fa63affb5b9416ac4e0e2a10de39ac7156604e5f7b0",
+    "TASKS_1_2_3_FILES.sha256": "c03d73d95c661b57246e5ef928b4045fafb45338d47464fca9f86f1ce7cbcf2f",
+    "TASKS_1_2_3_README.md": "e5c316a8fc00c0ec452fd2c924a1cb1535ca37a3e801853ffac68f0e185edb62",
+    "TASKS_4_5_6_README.md": "03cf44eaa16876b119fbfe602a09ff11fa9680e4d176ebf16324e49ca00c2bc1",
+    "TASKS_7_8_9_REVIEW.md": "a2de52c36aee3489c2067c95f4ed922fca0b9a0bf5566876e992c1d71c45286e",
+    "TASKS_7_README.md": "51689a6e5eb8438c7d08d3d948fe7c2a67f949622527449350fc731a94863f36",
+    "TASKS_8_README.md": "726d6446b759cafcbe54b0241efaa1a361c41a2353befd15b62e981f43e28901",
+    "TASKS_9_README.md": "ca2bf7f79255184324be3f035650bda67b842a98d28adcf176f5f0f4a9cf9d06",
+    "docs/FINAL_TESTING_PLAN.md": "611fe74ba40d02074c87f4918dab6d8649e22c51917ec48599002b355797cc22",
+    "docs/FINAL_TEST_RESULTS.md": "9edac993b9c3591d4dea4928e1546c7db606609e0e42d6a068e0f37ca2845374",
+    "docs/FINAL_TRACEABILITY.md": "228f6cd380816fdf86a8b11de584f4304cab414d239d9a8fda1b52573fff7d42",
+    "docs/Hair_Fix_Salon_FRD.md": "84fcef7273499dd79751d56274cdabd857af3e31c61fd849e89c861e069d7d92",
+    "docs/Hair_Fix_Salon_TDD.md": "ab8911f7bdf8eb172e5cd371183b2437214370417a743e4b57888708f3837047",
+    "docs/SCHEMA_HISTORY.md": "9bfbf6460fde5a8c8dc69a4e7f8b3e65d852b82bd05f3f715acb093cc787de3c",
+    "docs/TASKS_1_2_3_TEST_REPORT.md": "c826d0e25666081c4549b712e00de5aba515d3565806160363da7c14c817d960",
+    "docs/TASKS_4_5_6_TEST_REPORT.md": "607694496559ede24e11683cf26062acb711a91f06afc842fa3d92e61b2494c4",
+    "expectations.md": "6670e52ecdfd1763fea02614328b2937d31322762f9c9985c763efbae71f7e61",
+    "hair-fix-salon-site/README.md": "4ae0239e8edec274bace17582cc589cba8c07e2366fd5502009ce339b58eb715",
+    "hair-fix-salon-site/admin-dashboard.html": "063576df67a0916facc084bd206b44b4594aa014e2af97d619981fd079fe3fa7",
+    "hair-fix-salon-site/assets/api-client.js": "c46539290b824b9ce016781e7a744ec2e7546a2fd7a48b4a2b149422877ed003",
+    "hair-fix-salon-site/assets/app.js": "f1b9809a69330a52ae960849283508aede8e012064cf6a4244f6ead2906be7ca",
+    "hair-fix-salon-site/assets/audit.js": "1db6897f93fd710d55bb3632049db8a56c6e118a9d46b9e8f1dc853dcff9a0ae",
+    "hair-fix-salon-site/assets/booking.js": "7c173d04f82fb48387b99adcaa45ca12d18f4fb4f8777864d6ae0aee63d5a247",
+    "hair-fix-salon-site/assets/config.js": "de0554c49a4a80ee46fde494778e799ed89f1abaccd28d1353988e603c7a800f",
+    "hair-fix-salon-site/assets/dashboard.js": "058721d87dfdd09a9765b65953115582f3a5ea90a1b98087d394a54ecaee46a7",
+    "hair-fix-salon-site/assets/metadata-form.js": "19e997129c88c758e68dcf2283f7fa40e1e0fa51aeeda0793073938bff206e2d",
+    "hair-fix-salon-site/assets/mock-data.js": "3031b33c06a8b3d68d96239a9389feb92a46d310d22acd5969a1f56b12ea1d46",
+    "hair-fix-salon-site/assets/styles.css": "e60a31bd7c034735a7bc45b2ba205acdaea2b029eee41144afd2a99aad1fc2db",
+    "hair-fix-salon-site/audit.html": "02320acd8396e0b791b887e08f4a16238266aa9640798afe4283bbfffa1a529c",
+    "hair-fix-salon-site/book.html": "c8ce85a0912b789aa352addb27adce9a9234dedcb7e6dbfa0dccf237604c02b0",
+    "hair-fix-salon-site/customer-dashboard.html": "49b79d6be5a0136eda1a259a0ed8e91df323ec49d59826f2b367b985adf39b1d",
+    "hair-fix-salon-site/docs/API_CONTRACT.md": "75c6e8cce01408f6adc14ac7fb30e6bf4229882096984c722c1c613f458fec35",
+    "hair-fix-salon-site/docs/BACKEND_HANDOFF.md": "7feceb9068823638ab79a5a1397243f136c63c1d4a077efa403ec263e521d634",
+    "hair-fix-salon-site/index.html": "4863b02980c0b7f135b2a3dd3558f8351701871a425f46562359a5bb353080c9",
+    "hair-fix-salon-site/login.html": "91e2f5de60c3dfe5ae1a196b8b74ffc071389c5eef3e95e82bc99d34e37c416b",
+    "hair-fix-salon-site/reports.html": "fa858c4fbd350d4d51ffdefb07a2495694f15c2910717b669eea11bde46df84f",
+    "hair-fix-salon-site/services.html": "06ecc667950f88c2e5f662382743b163e9f19c75542231535c50ed50dc8c0962",
+    "hair-fix-salon-site/staff-dashboard.html": "3b11df9dbc2db533ea6674ea0fbffb43f8cfa8bcdb02adadf82e223bf03b367d",
+    "markdown-practice.md": "3c8a327f0bb76ecdcb54ec602c1155f8f9caf3b69049006a179badf61d0ed15b",
+    "package-lock.json": "44b829d981817ca410dc7011fb033534bae3fb54dad2dcbc5ddea54cccfbc0ed",
+    "package.json": "31220c05c8216a6bce12082e3e3840c37c33d9c5e435633f24d5ecf77972b601",
+    "performance/PERFORMANCE_README.md": "35f688be7775652936771954498f4287ba8027d33d3ba6c3b676aa99ed3967f4",
+    "performance/latest.json": "a48c3820658f01608372d432b67567c6e3b2ff9136d3cce7bde54ef63d0019da",
+    "performance/queries.sql": "ea46bb814ce6456c597d69b6152effb2958efdf5c3cc26c2250c22feb4415ba6",
+    "reporting/latest-quarterly.json": "057707ff10a68913ef6abfc25e7ef32ecd069790db3d7793c3c424eeb8bf71da",
+    "reporting/power-bi-pull.sql": "df9aff962ecc75ab8100c6c5f0276ebbe3d42169b451657ab7e38246e88b2905",
+    "reporting/refresh.js": "b51d0f564d1fe7a16d5c7ffc01563b3cea58f1744cae648d1b0e08622cf718f6",
+    "reporting/utilization.sql": "a717123f68820d2a871207738d5317df7570e31d9fb78b04ca3c6958895048f2",
+    "schema/BUILD_README.md": "7a04bd24c396a00981d0a262bab825422c4b51529601ba97abc47d565219afff",
+    "schema/Hair_Fix_Salon_Full_Build.sql": "c51a5f7f1ed162f6cea77889c14f2fac6d0cc9700a20fae68a13c879897c5e7b",
+    "schema/build.sh": "843169b1ce0ce0487f5a3e955039a306a31f88c8974629fd0025f1431093e200",
+    "schema/checks.sql": "0b97e81f77649072a1d0ca08cce75dcda65679a96795637e4c4d11aef2b0189f",
+    "schema/indexes.sql": "a185c1267c5d3eed5e55c732ce69c3d24ed8d75042d8947d95a5c11b3585d9f6",
+    "schema/keys.sql": "2b9cdec01e9ed4cf3e1f32e29319b7706aed404842faf21b8e9881ac498213e7",
+    "schema/migrations/001_web_sessions.sql": "a63d4ecf21b8d3bbe365f45649f795cd63c3ebcf611f4e9c2a5af185b4f9591e",
+    "schema/migrations/002_screen_metadata.sql": "f5410ef5ea061003a2b1384a69f20dcbd8c163e7fd8c7136c80e1111af669f3e",
+    "schema/migrations/003_temporal_history.sql": "13d86e6ce874aea7fd442fb2a4e598bdc8d5de1582ac0f1e61dc2a77bb0bf63d",
+    "schema/migrations/004_region_and_cost.sql": "5dfc67396890fc8cd7fd52f4e94b48597bcd55b2253f6444f600ca902f84b664",
+    "schema/migrations/005_integrity.sql": "ca5e8978d6eed9753d6a27ac38f597f974ba3c0e3a945f60b9269bf9184cab14",
+    "schema/migrations/006_salon_time.sql": "1ae5231418297d7bbf6ea2521a1353b79478e0936f1684b32888ae9fce371588",
+    "schema/procedures.sql": "1a7f40170d70333235596f72c7efd3e87f47dfa589075607bc82ec6f6141f5be",
+    "schema/sample_data.sql": "d89a1ea4efac94007f578c16a846d8669006ec170240da79cf85e5d6d8d92d2d",
+    "schema/security.sql": "7c81e51ce2c30d7f0e37ddecd302d0f62de80b7e22adf2490197aae267fbb10c",
+    "schema/tables.sql": "1e28561f268aeb05e710637b6ba0ebdb62a3c9e46b59f8dd749bf63e32aab735",
+    "schema/triggers.sql": "3aae58ff0c2a58cd9e2754bc0db48b72045ac87949d8ce5b72b33d18170d45c4",
+    "schema/verify.sql": "7977c89f12ff263b0ccfb8dd94de112558dbd979bab6806907c5f7e130ee218a",
+    "schema/views.sql": "3633003808cc3897f067adc27657301b5e460552917bf75a813702fca2a47c28",
+    "scripts/etl-sweep.js": "37d6e6f8edf1423f5a5e91c9b441977b71279ec9aa1b4d59366395506cfe430a",
+    "scripts/intraday.js": "619df5d5f350b7c856f5d70029d4d1a37ac7f1f96175ab00388002e61e228f27",
+    "scripts/package-tasks123.py": "b78746c21d86789ab5a6499cc77c1b6b887957a513c20d0d01d37f539d74e318",
+    "scripts/performance.js": "56e5c7ab8c7d2090caec22c2265953729cf7bec8f48dbdbc2ee93402f6ae5bde",
+    "scripts/refresh-reporting.js": "4672bcdd138c00896da835515e46f985344ac5209c2f8d1b4d80d240930155dc",
+    "scripts/reporting-pull.js": "924d9dcae9a5dea469c81dbd705973b57cf50877a873fc12780a676eff1616fd",
+    "scripts/run-final-tests.js": "150384cf270a8749b52e9a35ba84e4ee0b9eb4c3bdbba74d4b7f0ab6baa5069c",
+    "scripts/seed-scale.js": "884464756a1648a8c1ec8c554c41660b662becc7621e8aa3d0bb3d780ba027a3",
+    "scripts/setup-etl.js": "facf37fbb04b4b6e9ae2f8fd0fe0f63c95f416f9271ba2655ea38cb9710b00e8",
+    "scripts/setup-warehouse.js": "9887c8dc81412232fdd1b6108eba3678147586f79d210b296a02bae2024800ad",
+    "scripts/setup-web.js": "b550d94f444e6f423104c407702d21b06fa5b932c3744c3f0b46df1fbb37426d",
+    "scripts/sql.js": "5e7bc9081d133035e0c6a6eca81e63780d5759070c1766f4c3007a98ffc68dd7",
+    "server/app.js": "23243e1cd153d512ff5f95e88706f0fda6f0a6739b326f3102cbddb19700517a",
+    "server/audit.js": "b912fc549bf9695e95d13568464f15c4a51df4a976996edebc5b8bd8bcfe5578",
+    "server/auth.js": "8a96a0514f729213270a177faa6a1305fe391174d171e48968d0019af54bc6c5",
+    "server/config.js": "4c980479992f99a2c5ea2cc46f7f4eade853a20fc365692d761ddba3d063eef7",
+    "server/dashboard.js": "127f76d90545f3fb2f6a70bb56939be35d93bf2a6988e12113577fb95824fccd",
+    "server/database.js": "19bee5c48b9eef79d4049e2769f380d8e038c21fbc347cabee80466d7d3fe292",
+    "server/drilldown.js": "ee8016c270ebcd78d622fc002ab6e5ab7672fa571ef26cf5171267edf6bcbf31",
+    "server/index.js": "a2ba5f9356f5e1b1e3a52eed5aa4f12a06525b7fddfc86f49a8249edad5c4fbe",
+    "server/metadata.js": "1e2cdf1234f68aabb4b137dd8371ebfb94c73ca8f538dec7d31bac37f5111e3d",
+    "server/security.js": "525d33c134aff21d8730ba6efc4df2ea73af94686d7861fe70d3dd88708b2e16",
+    "server/validation.js": "6247b6dd04e7d2785e28fe00729a4a4a16a53a6687d630e1d431568deb25122c",
+    "test/browser-smoke.js": "db0aa38fac72e24cc1c0c2510320e9cf2ddacb5fb0f92adb8003bbb7c28d5b39",
+    "test/direct-write-gaps.test.js": "273ce8f3cf534885748d6a188332319517848e30d97a2181ce1419dcfb8bd375",
+    "test/etl.test.js": "85306f982156dc59cc9406375a3de796f0c0edb1cf97cecdc6f528c31c4ea714",
+    "test/final-warehouse.test.js": "793f12f853282ca8829b44bf7fd5b7e64a8c4e092489c9fed7595d0373c6db5e",
+    "test/integration.test.js": "ad8ad196f575c1f44c11bcd4868219d81135f15f21870257906d56042dd02eb9",
+    "test/original20.test.js": "e8342f91c890b0076eada3290171f2984bd30fd98870f9ae322ec44530472583",
+    "test/scale-evidence.js": "118b09011ea3761f8e1c3c7e65929094a1bca154fb38d3a47ae012d5e378c12c",
+    "test/tasks141516.test.js": "d27b89490b7e27fb5adff8a7b1d87e78673d775981bb8930095133b1ce8f35da",
+    "test/tasks456-browser.js": "5d62db30b7785dfc1e661d3c30d5b1e25493f816b8ec4cad939f335d3598e7a0",
+    "test/tasks456-fixture.js": "9d18f8312b0b3866ed6dda0c3670a1e273ae1bc0054a767f8925f5cf8eaa5825",
+    "test/tasks456.test.js": "e4a25b4d5abe2d71c12643cb48556f3bf095792597745ea9c5264d2896942bdb",
+    "test/tasks7.test.js": "a4199195065f369e36727117ea4fc46832cbd6ac6fbeb09e9a4026e15efaeb0d",
+    "test/tasks9.test.js": "39a49e0b6ca6ba8059af24352517bb99c7629a4e6772d68f8f4df30d20c993c1",
+    "test/unit.test.js": "29273c4bfe12d23014447def67e9438e10383ba220a49ef9d03c2c51e838db84",
+    "warehouse/etl.js": "5aea064c2baffad2f7b99f05593beb8302f3b87cb9a95f0265c8558895cd003e",
+    "warehouse/runtime.sql": "67218f2429c918358561673074f183333c9f991cd95781744586201421601275",
+    "warehouse/star.sql": "a60b2c93d407a109af4ea4a0e9456eed0f9e7a097de2593bd27d674424aafbf5",
+    "warehouse/transform.sql": "ea8ad6c0a4840cf03bf2759b29ab7fc64e7684b067175f3a68927124a59f40c7",
+    "docs/FINAL_INTEGRITY_FIXES.md": "cfaed66d096440e6098f102cd70823f5a83e68f5d8a6937fa6b978efde11aa04",
+    "schema/migrations/007_booking_guards.sql": "3d0494995271e71a0cf90b34badc604dca30c01ec6069f5c69ac485556a4971a",
+    "schema/migrations/008_payment_lock.sql": "a248e0625ccc3907559507bd9133db52552274061b0d22d39124ac96dfe6545f",
+    "test/final-fixes.test.js": "a8ef1042b7c7b969cfeafa1cdfa39c1efbccac61d6b09688d244297f3988adfe"
+  },
+  "suites": [
+    {
+      "id": "original20",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "--test-concurrency=1",
+        "test/original20.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 1.29,
+      "log": "docs/evidence/final-integrity-20261214/original20.log"
+    },
+    {
+      "id": "unit",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/unit.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 0.654,
+      "log": "docs/evidence/final-integrity-20261214/unit.log"
+    },
+    {
+      "id": "integration",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/integration.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 24.405,
+      "log": "docs/evidence/final-integrity-20261214/integration.log"
+    },
+    {
+      "id": "tasks456",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/tasks456.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 65.486,
+      "log": "docs/evidence/final-integrity-20261214/tasks456.log"
+    },
+    {
+      "id": "audit",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/tasks7.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 45.542,
+      "log": "docs/evidence/final-integrity-20261214/audit.log"
+    },
+    {
+      "id": "region-cost",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/tasks9.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 1.109,
+      "log": "docs/evidence/final-integrity-20261214/region-cost.log"
+    },
+    {
+      "id": "integrity",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/tasks141516.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 4.29,
+      "log": "docs/evidence/final-integrity-20261214/integrity.log"
+    },
+    {
+      "id": "browser",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "test/tasks456-browser.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 78.344,
+      "log": "docs/evidence/final-integrity-20261214/browser.log"
+    },
+    {
+      "id": "intraday",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "scripts/intraday.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 10.903,
+      "log": "docs/evidence/final-integrity-20261214/intraday.log"
+    },
+    {
+      "id": "etl",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/etl.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 28.13,
+      "log": "docs/evidence/final-integrity-20261214/etl.log"
+    },
+    {
+      "id": "warehouse-final",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "--test-concurrency=1",
+        "test/final-warehouse.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 50.844,
+      "log": "docs/evidence/final-integrity-20261214/warehouse-final.log"
+    },
+    {
+      "id": "reporting",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "scripts/reporting-pull.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 0.324,
+      "log": "docs/evidence/final-integrity-20261214/reporting.log"
+    },
+    {
+      "id": "direct-write-gaps",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "test/direct-write-gaps.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 0.209,
+      "log": "docs/evidence/final-integrity-20261214/direct-write-gaps.log"
+    },
+    {
+      "id": "final-fixes",
+      "command": [
+        "node",
+        "--env-file-if-exists=.env",
+        "--test",
+        "--test-concurrency=1",
+        "test/final-fixes.test.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "seconds": 1.794,
+      "log": "docs/evidence/final-integrity-20261214/final-fixes.log"
+    }
+  ],
+  "finishedAt": "2026-12-15T01:25:13.527Z"
+}

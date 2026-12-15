@@ -1,5 +1,7 @@
 # Final-project test results: candidate review
 
+December 13 update: see [integrity fixes and verification](FINAL_INTEGRITY_FIXES.md) for the follow-up code changes and rerun. The December 12 results below are preserved as historical evidence, not silently changed to passing results.
+
 Hair Fix Salon — Robert Martinez-Olivera and Yaswanth Gosukonda
 Executed December 12, 2026. This is candidate evidence, not approval of the final release.
 

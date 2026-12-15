@@ -44,7 +44,27 @@ try {
     GitCommit  VARCHAR(40)       NULL,
     PRIMARY KEY (Version)
   ) ENGINE = InnoDB`);
-  const migrations = ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql', '004_region_and_cost.sql', '005_integrity.sql', '006_salon_time.sql'];
+  const [[setupLock]] = await connection.query("SELECT GET_LOCK('hair_fix_schema_setup',0) acquired");
+  if (Number(setupLock.acquired) !== 1) throw new Error('Another schema setup is running');
+  const migrations = ['001_web_sessions.sql', '002_screen_metadata.sql', '003_temporal_history.sql', '004_region_and_cost.sql', '005_integrity.sql', '006_salon_time.sql', '007_booking_guards.sql', '008_payment_lock.sql'];
+  // Validate ALL applied scripts before executing any pending migration.
+  const [applied] = await connection.query('SELECT Version,ScriptName,Checksum FROM SchemaVersion');
+  for (const record of applied) {
+    const name = migrations.find(m => Number(m.slice(0,3)) === Number(record.Version));
+    if (!name || name !== record.ScriptName) throw new Error(`Unknown applied migration ${record.Version}; use the matching release`);
+    const bytes = await readFile(new URL('../schema/migrations/' + name, import.meta.url), 'utf8');
+    if (createHash('sha256').update(bytes).digest('hex') !== record.Checksum)
+      throw new Error(`Applied migration checksum mismatch: ${name}. Restore the original file and add a new numbered migration; no migrations were applied.`);
+  }
+  if (!applied.some(r => Number(r.Version) === 7)) {
+    for (const key of ['StaffID','CustomerID']) {
+      const [[bad]] = await connection.query(`SELECT COUNT(*) n FROM (
+        SELECT a.StartDateTime,MAX(a.EndDateTime) OVER(PARTITION BY a.${key} ORDER BY a.StartDateTime,a.AppointmentID ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) previousEnd
+        FROM Appointment a JOIN AppointmentStatus s USING(StatusID) WHERE s.StatusName<>'Cancelled'
+      ) intervals WHERE StartDateTime<previousEnd`);
+      if (Number(bad.n)) throw new Error(`Existing ${key} booking overlaps (${bad.n}) block migration 007. No business rows were changed. Correct approved data separately, or recreate only a disposable legacy demo database.`);
+    }
+  }
   for (const migration of migrations) {
   const scriptVersion = Number(migration.slice(0, 3));
   if (!Number.isInteger(scriptVersion) || scriptVersion < 1) throw new Error(`Migration name must start with a number: ${migration}`);
@@ -52,6 +72,7 @@ try {
   const checksum = createHash('sha256').update(source).digest('hex');
   const [[recorded]] = await connection.execute('SELECT Checksum FROM SchemaVersion WHERE Version = ?', [scriptVersion]);
   if (recorded?.Checksum === checksum) continue;
+  if (recorded) throw new Error(`Applied migration changed during setup: ${migration}`);
   let delimiter = ';', buffer = '';
   for (const line of source.split('\n')) {
     if (line.startsWith('DELIMITER ')) { delimiter = line.slice(10).trim(); continue; }

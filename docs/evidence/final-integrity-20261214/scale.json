@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-15T01:20:00.004Z",
+  "mysql": "8.4.11",
+  "counts": [
+    {
+      "entity": "Appointment",
+      "n": "100011"
+    },
+    {
+      "entity": "AppointmentHistory",
+      "n": "100741"
+    },
+    {
+      "entity": "AppointmentVersion",
+      "n": "101471"
+    },
+    {
+      "entity": "PaymentTransaction",
+      "n": "111314"
+    },
+    {
+      "entity": "PaymentTransactionVersion",
+      "n": "111314"
+    }
+  ],
+  "seedV2Count": 100000,
+  "location1Count": 33340,
+  "offset": 33140,
+  "rows": 100,
+  "milliseconds": 13.941243999999983,
+  "firstID": "1099402",
+  "lastID": "1099699",
+  "plan": [
+    {
+      "EXPLAIN": "-> Limit/Offset: 100/33140 row(s)  (cost=5007 rows=100) (actual time=14.2..14.2 rows=100 loops=1)\n    -> Covering index lookup on Appointment using idx_Web_LocationStartID (LocationID=1)  (cost=5007 rows=49724) (actual time=1.77..12.3 rows=33240 loops=1)\n"
+    }
+  ],
+  "conflicts": {
+    "StaffID": 0,
+    "CustomerID": 0
+  },
+  "seedScheduleViolations": 0,
+  "projectionMismatches": 0,
+  "paginationPassed": true,
+  "dataQualityPassed": true
+}

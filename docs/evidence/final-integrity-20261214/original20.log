@@ -1,0 +1,111 @@
+TAP version 13
+# Original TC-01..20 on MySQL 8.4.11
+# Subtest: TC-01 duplicate account email rejected
+ok 1 - TC-01 duplicate account email rejected
+  ---
+  duration_ms: 339.64845
+  ...
+# Subtest: TC-02 qualified future booking captures snapshots and history
+ok 2 - TC-02 qualified future booking captures snapshots and history
+  ---
+  duration_ms: 17.558858
+  ...
+# Subtest: TC-03 partially overlapping procedure booking rejected without rows
+ok 3 - TC-03 partially overlapping procedure booking rejected without rows
+  ---
+  duration_ms: 65.263387
+  ...
+# Subtest: TC-04 customer cannot assign No-Show
+ok 4 - TC-04 customer cannot assign No-Show
+  ---
+  duration_ms: 37.949867
+  ...
+# Subtest: TC-05 Completed cannot return to Scheduled
+ok 5 - TC-05 Completed cannot return to Scheduled
+  ---
+  duration_ms: 40.693402
+  ...
+# Subtest: TC-06 injected history failure rolls back entire booking
+ok 6 - TC-06 injected history failure rolls back entire booking
+  ---
+  duration_ms: 119.261215
+  ...
+# Subtest: TC-07 service price/duration edits preserve appointment snapshots
+ok 7 - TC-07 service price/duration edits preserve appointment snapshots
+  ---
+  duration_ms: 12.178944
+  ...
+# Subtest: TC-08 ordinary application account cannot update/delete history
+ok 8 - TC-08 ordinary application account cannot update/delete history
+  ---
+  duration_ms: 1.742858
+  ...
+# Subtest: TC-09 owned reschedule >24h keeps ID and captures previous time
+ok 9 - TC-09 owned reschedule >24h keeps ID and captures previous time
+  ---
+  duration_ms: 13.753761
+  ...
+# Subtest: TC-10 customer reschedule <24h rejected without changes
+ok 10 - TC-10 customer reschedule <24h rejected without changes
+  ---
+  duration_ms: 44.046751
+  ...
+# Subtest: TC-11 blocked time excluded from availability and booking
+ok 11 - TC-11 blocked time excluded from availability and booking
+  ---
+  duration_ms: 47.724217
+  ...
+# Subtest: TC-12 assigned staff records succeeded charge with actor/time
+ok 12 - TC-12 assigned staff records succeeded charge with actor/time
+  ---
+  duration_ms: 11.288515
+  ...
+# Subtest: TC-13 customer payment creation rejected; direct editing denied
+ok 13 - TC-13 customer payment creation rejected; direct editing denied
+  ---
+  duration_ms: 40.3857
+  ...
+# Subtest: TC-14 revenue counts succeeded charges minus refunds only
+ok 14 - TC-14 revenue counts succeeded charges minus refunds only
+  ---
+  duration_ms: 56.987
+  ...
+# Subtest: TC-15 inactive service cannot be booked; historical booking remains
+ok 15 - TC-15 inactive service cannot be booked; historical booking remains
+  ---
+  duration_ms: 39.701906
+  ...
+# Subtest: TC-16 daily staff schedule filters and orders rows
+ok 16 - TC-16 daily staff schedule filters and orders rows
+  ---
+  duration_ms: 12.677454
+  ...
+# Subtest: TC-17 reversed schedule interval rejected
+ok 17 - TC-17 reversed schedule interval rejected
+  ---
+  duration_ms: 2.967901
+  ...
+# Subtest: TC-18 blank phone and invalid contact preference rejected
+ok 18 - TC-18 blank phone and invalid contact preference rejected
+  ---
+  duration_ms: 3.23575
+  ...
+# Subtest: TC-19 rescheduling preserves existing payment relationship
+ok 19 - TC-19 rescheduling preserves existing payment relationship
+  ---
+  duration_ms: 11.981185
+  ...
+# Subtest: TC-20 cancelled/no-show appointments accept authorized payments without status change
+ok 20 - TC-20 cancelled/no-show appointments accept authorized payments without status change
+  ---
+  duration_ms: 17.854257
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1248.108968

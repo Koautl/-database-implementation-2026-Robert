@@ -1,0 +1,4578 @@
+SELECT CalendarYear,CalendarQuarter,Region,Revenue,RecognizedCost,Profit,Appointments
+FROM QuarterlyRegion ORDER BY CalendarYear,CalendarQuarter,Region
+[
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "Region": "Midwest",
+    "Revenue": 132743,
+    "RecognizedCost": 49500,
+    "Profit": 83243,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "Region": "Northeast",
+    "Revenue": 132849,
+    "RecognizedCost": 49500,
+    "Profit": 83349,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "Region": "Southeast",
+    "Revenue": 132463,
+    "RecognizedCost": 49500,
+    "Profit": 82963,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "Region": "Midwest",
+    "Revenue": 134513,
+    "RecognizedCost": 50143,
+    "Profit": 84370,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "Region": "Northeast",
+    "Revenue": 134756,
+    "RecognizedCost": 50214,
+    "Profit": 84542,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "Region": "Southeast",
+    "Revenue": 134217,
+    "RecognizedCost": 50073,
+    "Profit": 84144,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "Region": "Midwest",
+    "Revenue": 136309,
+    "RecognizedCost": 50834,
+    "Profit": 85475,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "Region": "Northeast",
+    "Revenue": 135789,
+    "RecognizedCost": 50730,
+    "Profit": 85059,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "Region": "Southeast",
+    "Revenue": 136273,
+    "RecognizedCost": 50828,
+    "Profit": 85445,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "Region": "Midwest",
+    "Revenue": 136120,
+    "RecognizedCost": 50802,
+    "Profit": 85318,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "Region": "Northeast",
+    "Revenue": 136192,
+    "RecognizedCost": 50822,
+    "Profit": 85370,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "Region": "Southeast",
+    "Revenue": 135998,
+    "RecognizedCost": 50742,
+    "Profit": 85256,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "Region": "Midwest",
+    "Revenue": 134973,
+    "RecognizedCost": 51920,
+    "Profit": 83053,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "Region": "Northeast",
+    "Revenue": 135102,
+    "RecognizedCost": 51920,
+    "Profit": 83182,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "Region": "Southeast",
+    "Revenue": 135069,
+    "RecognizedCost": 51920,
+    "Profit": 83149,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "Region": "Midwest",
+    "Revenue": 136832,
+    "RecognizedCost": 52623,
+    "Profit": 84209,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "Region": "Northeast",
+    "Revenue": 136567,
+    "RecognizedCost": 52545,
+    "Profit": 84022,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "Region": "Southeast",
+    "Revenue": 136771,
+    "RecognizedCost": 52637,
+    "Profit": 84134,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Region": "Midwest",
+    "Revenue": 138286,
+    "RecognizedCost": 53171,
+    "Profit": 85115,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Region": "Northeast",
+    "Revenue": 138512,
+    "RecognizedCost": 53338,
+    "Profit": 85174,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Region": "Southeast",
+    "Revenue": 138190,
+    "RecognizedCost": 53291,
+    "Profit": 84899,
+    "Appointments": 3162
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Region": "Midwest",
+    "Revenue": 146582,
+    "RecognizedCost": 40350,
+    "Profit": 106232,
+    "Appointments": 3163
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Region": "Northeast",
+    "Revenue": 146097,
+    "RecognizedCost": 40306,
+    "Profit": 105791,
+    "Appointments": 3166
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Region": "Southeast",
+    "Revenue": 146474,
+    "RecognizedCost": 40351,
+    "Profit": 106123,
+    "Appointments": 3160
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "Region": "Midwest",
+    "Revenue": 165002,
+    "RecognizedCost": 0,
+    "Profit": 165002,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "Region": "Northeast",
+    "Revenue": 164939,
+    "RecognizedCost": 0,
+    "Profit": 164939,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "Region": "Southeast",
+    "Revenue": 165279,
+    "RecognizedCost": 0,
+    "Profit": 165279,
+    "Appointments": 3080
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "Region": "Midwest",
+    "Revenue": 166998,
+    "RecognizedCost": 0,
+    "Profit": 166998,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "Region": "Northeast",
+    "Revenue": 167106,
+    "RecognizedCost": 0,
+    "Profit": 167106,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "Region": "Southeast",
+    "Revenue": 166998,
+    "RecognizedCost": 0,
+    "Profit": 166998,
+    "Appointments": 3120
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "Region": "Midwest",
+    "Revenue": 112090,
+    "RecognizedCost": 0,
+    "Profit": 112090,
+    "Appointments": 2093
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "Region": "Northeast",
+    "Revenue": 112393,
+    "RecognizedCost": 0,
+    "Profit": 112393,
+    "Appointments": 2094
+  },
+  {
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "Region": "Southeast",
+    "Revenue": 112238,
+    "RecognizedCost": 0,
+    "Profit": 112238,
+    "Appointments": 2093
+  }
+]
+SELECT Region,ServiceName,Appointments,CompletedAppointments FROM ServiceVolume ORDER BY Region,Appointments DESC,ServiceName
+[
+  {
+    "Region": "Midwest",
+    "ServiceName": "Beard Trim",
+    "Appointments": 5715,
+    "CompletedAppointments": 3808
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Blowout",
+    "Appointments": 5715,
+    "CompletedAppointments": 2598
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Deep Conditioning",
+    "Appointments": 5715,
+    "CompletedAppointments": 3810
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Haircut",
+    "Appointments": 5715,
+    "CompletedAppointments": 2597
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Demo Textured Cut",
+    "Appointments": 5713,
+    "CompletedAppointments": 3808
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Hair Color",
+    "Appointments": 2382,
+    "CompletedAppointments": 1386
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Highlights",
+    "Appointments": 2381,
+    "CompletedAppointments": 1385
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Haircut",
+    "Appointments": 5717,
+    "CompletedAppointments": 2597
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Blowout",
+    "Appointments": 5715,
+    "CompletedAppointments": 2597
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Demo Textured Cut",
+    "Appointments": 5715,
+    "CompletedAppointments": 3810
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Beard Trim",
+    "Appointments": 5714,
+    "CompletedAppointments": 3809
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Deep Conditioning",
+    "Appointments": 5714,
+    "CompletedAppointments": 3809
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Highlights",
+    "Appointments": 2383,
+    "CompletedAppointments": 1386
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Hair Color",
+    "Appointments": 2382,
+    "CompletedAppointments": 1385
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Beard Trim",
+    "Appointments": 5715,
+    "CompletedAppointments": 3810
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Blowout",
+    "Appointments": 5715,
+    "CompletedAppointments": 2597
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Haircut",
+    "Appointments": 5715,
+    "CompletedAppointments": 2599
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Demo Textured Cut",
+    "Appointments": 5714,
+    "CompletedAppointments": 3809
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Deep Conditioning",
+    "Appointments": 5713,
+    "CompletedAppointments": 3809
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Hair Color",
+    "Appointments": 2382,
+    "CompletedAppointments": 1386
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Highlights",
+    "Appointments": 2381,
+    "CompletedAppointments": 1384
+  }
+]
+SELECT Region,CalendarYear,CalendarQuarter,Appointments,Cancelled,NoShows,CancellationRate,NoShowRate
+FROM OutcomeRates ORDER BY CalendarYear,CalendarQuarter,Region
+[
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 308,
+    "NoShows": 308,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 308,
+    "NoShows": 308,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 308,
+    "NoShows": 308,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 312,
+    "NoShows": 312,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 312,
+    "NoShows": 312,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 312,
+    "NoShows": 312,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 308,
+    "NoShows": 308,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 308,
+    "NoShows": 308,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 308,
+    "NoShows": 308,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 312,
+    "NoShows": 312,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 312,
+    "NoShows": 312,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 312,
+    "NoShows": 312,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Appointments": 3160,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 10,
+    "NoShowRate": 10
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Appointments": 3162,
+    "Cancelled": 316,
+    "NoShows": 316,
+    "CancellationRate": 9.99,
+    "NoShowRate": 9.99
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Appointments": 3163,
+    "Cancelled": 237,
+    "NoShows": 238,
+    "CancellationRate": 7.49,
+    "NoShowRate": 7.52
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Appointments": 3166,
+    "Cancelled": 237,
+    "NoShows": 237,
+    "CancellationRate": 7.49,
+    "NoShowRate": 7.49
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Appointments": 3160,
+    "Cancelled": 236,
+    "NoShows": 236,
+    "CancellationRate": 7.47,
+    "NoShowRate": 7.47
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "Appointments": 3080,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "Appointments": 3120,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "Appointments": 2093,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "Appointments": 2094,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "Appointments": 2093,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  }
+]
+SELECT StaffID,StaffName,Region,CalendarYear,CalendarQuarter,AvailableMinutes,CompletedMinutes,CompletedUtilizationPercent
+FROM StaffUtilization ORDER BY CalendarYear,CalendarQuarter,Region,StaffID
+[
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 20130,
+    "CompletedUtilizationPercent": 54.46
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 20130,
+    "CompletedUtilizationPercent": 54.46
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 20130,
+    "CompletedUtilizationPercent": 54.46
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15735,
+    "CompletedUtilizationPercent": 42.03
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18015,
+    "CompletedUtilizationPercent": 48.12
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 17985,
+    "CompletedUtilizationPercent": 48.04
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15765,
+    "CompletedUtilizationPercent": 42.11
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 20415,
+    "CompletedUtilizationPercent": 54.53
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18015,
+    "CompletedUtilizationPercent": 48.12
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 20445,
+    "CompletedUtilizationPercent": 54.61
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15735,
+    "CompletedUtilizationPercent": 42.03
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18015,
+    "CompletedUtilizationPercent": 48.12
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18000,
+    "CompletedUtilizationPercent": 48.08
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15765,
+    "CompletedUtilizationPercent": 42.11
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18000,
+    "CompletedUtilizationPercent": 48.08
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15645,
+    "CompletedUtilizationPercent": 41.79
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 20415,
+    "CompletedUtilizationPercent": 54.53
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15675,
+    "CompletedUtilizationPercent": 41.87
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18000,
+    "CompletedUtilizationPercent": 48.08
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 17985,
+    "CompletedUtilizationPercent": 48.04
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15915,
+    "CompletedUtilizationPercent": 41.97
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15885,
+    "CompletedUtilizationPercent": 41.89
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20640,
+    "CompletedUtilizationPercent": 54.43
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20550,
+    "CompletedUtilizationPercent": 54.19
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15900,
+    "CompletedUtilizationPercent": 41.93
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15810,
+    "CompletedUtilizationPercent": 41.69
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15900,
+    "CompletedUtilizationPercent": 41.93
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20655,
+    "CompletedUtilizationPercent": 54.47
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15990,
+    "CompletedUtilizationPercent": 42.17
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15990,
+    "CompletedUtilizationPercent": 42.17
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15900,
+    "CompletedUtilizationPercent": 41.93
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20640,
+    "CompletedUtilizationPercent": 54.43
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20730,
+    "CompletedUtilizationPercent": 54.67
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15900,
+    "CompletedUtilizationPercent": 41.93
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15990,
+    "CompletedUtilizationPercent": 42.17
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15915,
+    "CompletedUtilizationPercent": 41.97
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20730,
+    "CompletedUtilizationPercent": 54.67
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15885,
+    "CompletedUtilizationPercent": 41.89
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2025,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 5760,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 20130,
+    "CompletedUtilizationPercent": 54.46
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 29160,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 29940,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 28380,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 20130,
+    "CompletedUtilizationPercent": 54.46
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 5760,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 20130,
+    "CompletedUtilizationPercent": 54.46
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 15510,
+    "CompletedUtilizationPercent": 41.96
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 17820,
+    "CompletedUtilizationPercent": 48.21
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15645,
+    "CompletedUtilizationPercent": 41.79
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15675,
+    "CompletedUtilizationPercent": 41.87
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 17985,
+    "CompletedUtilizationPercent": 48.04
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 20445,
+    "CompletedUtilizationPercent": 54.61
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 29640,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 30420,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 28860,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18015,
+    "CompletedUtilizationPercent": 48.12
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 20340,
+    "CompletedUtilizationPercent": 54.33
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 17985,
+    "CompletedUtilizationPercent": 48.04
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15765,
+    "CompletedUtilizationPercent": 42.11
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18015,
+    "CompletedUtilizationPercent": 48.12
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15660,
+    "CompletedUtilizationPercent": 41.83
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15735,
+    "CompletedUtilizationPercent": 42.03
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18000,
+    "CompletedUtilizationPercent": 48.08
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 20325,
+    "CompletedUtilizationPercent": 54.29
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18105,
+    "CompletedUtilizationPercent": 48.36
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 15765,
+    "CompletedUtilizationPercent": 42.11
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 18075,
+    "CompletedUtilizationPercent": 48.28
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 6720,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15900,
+    "CompletedUtilizationPercent": 41.93
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15990,
+    "CompletedUtilizationPercent": 42.17
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20625,
+    "CompletedUtilizationPercent": 54.39
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 30120,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 30900,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 29340,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20730,
+    "CompletedUtilizationPercent": 54.67
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15885,
+    "CompletedUtilizationPercent": 41.89
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18180,
+    "CompletedUtilizationPercent": 47.94
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15990,
+    "CompletedUtilizationPercent": 42.17
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 6720,
+    "CompletedMinutes": 165,
+    "CompletedUtilizationPercent": 2.46
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15900,
+    "CompletedUtilizationPercent": 41.93
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18360,
+    "CompletedUtilizationPercent": 48.42
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 20640,
+    "CompletedUtilizationPercent": 54.43
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18255,
+    "CompletedUtilizationPercent": 48.14
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15810,
+    "CompletedUtilizationPercent": 41.69
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18285,
+    "CompletedUtilizationPercent": 48.22
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 18270,
+    "CompletedUtilizationPercent": 48.18
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 11910,
+    "CompletedUtilizationPercent": 31.41
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13605,
+    "CompletedUtilizationPercent": 35.88
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13695,
+    "CompletedUtilizationPercent": 36.12
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 11910,
+    "CompletedUtilizationPercent": 31.41
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15375,
+    "CompletedUtilizationPercent": 40.55
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 30120,
+    "CompletedMinutes": 45,
+    "CompletedUtilizationPercent": 0.15
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 30840,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 29340,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15345,
+    "CompletedUtilizationPercent": 40.47
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 11835,
+    "CompletedUtilizationPercent": 31.21
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13665,
+    "CompletedUtilizationPercent": 36.04
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13680,
+    "CompletedUtilizationPercent": 36.08
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 11805,
+    "CompletedUtilizationPercent": 31.13
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13665,
+    "CompletedUtilizationPercent": 36.04
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 11925,
+    "CompletedUtilizationPercent": 31.45
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13575,
+    "CompletedUtilizationPercent": 35.8
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 15450,
+    "CompletedUtilizationPercent": 40.74
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13605,
+    "CompletedUtilizationPercent": 35.88
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 11910,
+    "CompletedUtilizationPercent": 31.41
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13665,
+    "CompletedUtilizationPercent": 36.04
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 13695,
+    "CompletedUtilizationPercent": 36.12
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 36960,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 37440,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000002,
+    "StaffName": "Stylist 2",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000005,
+    "StaffName": "Stylist 5",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000008,
+    "StaffName": "Stylist 8",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000011,
+    "StaffName": "Stylist 11",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000014,
+    "StaffName": "Stylist 14",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000017,
+    "StaffName": "Stylist 17",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000020,
+    "StaffName": "Stylist 20",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000023,
+    "StaffName": "Stylist 23",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000026,
+    "StaffName": "Stylist 26",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000029,
+    "StaffName": "Stylist 29",
+    "Region": "Midwest",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000000,
+    "StaffName": "Stylist 0",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000003,
+    "StaffName": "Stylist 3",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000006,
+    "StaffName": "Stylist 6",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000009,
+    "StaffName": "Stylist 9",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000012,
+    "StaffName": "Stylist 12",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000015,
+    "StaffName": "Stylist 15",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000018,
+    "StaffName": "Stylist 18",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000021,
+    "StaffName": "Stylist 21",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000024,
+    "StaffName": "Stylist 24",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000027,
+    "StaffName": "Stylist 27",
+    "Region": "Northeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000001,
+    "StaffName": "Stylist 1",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000004,
+    "StaffName": "Stylist 4",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000007,
+    "StaffName": "Stylist 7",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000010,
+    "StaffName": "Stylist 10",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000013,
+    "StaffName": "Stylist 13",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000016,
+    "StaffName": "Stylist 16",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000019,
+    "StaffName": "Stylist 19",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000022,
+    "StaffName": "Stylist 22",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000025,
+    "StaffName": "Stylist 25",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1000028,
+    "StaffName": "Stylist 28",
+    "Region": "Southeast",
+    "CalendarYear": 2027,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 37920,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  }
+]
+SELECT * FROM RefreshStatus
+[
+  {
+    "ReportingRefreshedAt": "2026-12-15T01:25:10.007Z",
+    "WarehouseRunID": "7257cc6d-9f51-47cf-b984-5a6d6e763f0e",
+    "WarehouseLoadedAt": "2026-12-14T20:25:02.810Z",
+    "FromDate": "2025-01-01T00:00:00.000Z",
+    "ThroughDate": "2027-12-31T00:00:00.000Z"
+  }
+]

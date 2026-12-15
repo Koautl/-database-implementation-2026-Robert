@@ -1,0 +1,18 @@
+TAP version 13
+# {"runId":"9bf57590-5e4e-4d9c-8eac-d2cdbb21b3ba","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# {"runId":"c6f51ce2-51b8-40ad-a43f-799fcbf803fc","status":"SUCCESS","extracted":1,"inserted":1,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# {"runId":"61700136-d5c7-4803-aba0-1dac69dc87aa","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":100158,"payments":111328,"netRevenue":4621040}}
+# Subtest: intraday ETL is idempotent and loads only a new version
+ok 1 - intraday ETL is idempotent and loads only a new version
+  ---
+  duration_ms: 27812.258348
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28090.851613

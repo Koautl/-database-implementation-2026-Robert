@@ -52,8 +52,9 @@ The final runner records each command, exit code, timestamps and source SHA-256 
 | Integrity | `test/tasks141516.test.js` | Concurrent bookings, customer/staff conflicts, payment uniqueness, protected corrections |
 | Incremental ETL | `test/etl.test.js` | New version only, no-change/replay idempotency |
 | Recovery/reporting | `test/final-warehouse.test.js` | Pending-delta rollback, post-commit acknowledgement recovery, ETL grants and independent ODS reconciliation |
-| Direct-write protection | `test/direct-write-gaps.test.js` | Requested overlap/inactive-service rules also reject direct writes; currently failing |
-| Scale | `test/scale-evidence.js` | A populated deep page and zero unexplained seed conflicts; data quality currently failing |
+| Direct-write protection | `test/direct-write-gaps.test.js` | Requested overlap/inactive-service rules also reject direct writes; see December 13 follow-up |
+| Integrity regression | `test/final-fixes.test.js` | Direct-write concurrency, update guards, projection rollback/permissions, 30 payment races, checksum drift and repeat setup |
+| Scale | `test/scale-evidence.js` | Populated deep page, no staff/customer conflicts, schedule fit and projection consistency; see December 13 follow-up |
 
 ### Original acceptance cases
 
@@ -95,4 +96,4 @@ Record the tester, date, commit and evidence for each before marking it passed:
 
 ## Release gate
 
-Executing the tests completes evidence collection, not release acceptance. A release needs zero unexplained critical failures, resolution of the intermittent duplicate-payment deadlock outcome, corrected sample scheduling/direct-write policy, finished final documents and manual sign-off. Failed/unexecuted requirements remain visible in the matrix. No failing probe is inverted into an expected pass.
+Executing the tests completes evidence collection, not release acceptance. The [December 14 follow-up](FINAL_INTEGRITY_FIXES.md) records passing checks for the payment race, corrected sample scheduling and direct-write protection. A release still needs finished final documents, manual sign-off and a rerun on the exact final tag. Failed/unexecuted requirements remain visible in the matrix. No failing probe is inverted into an expected pass.
