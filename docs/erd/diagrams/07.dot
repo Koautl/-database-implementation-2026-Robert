@@ -1,0 +1,24 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="1.0", splines=polyline];
+node [shape=plain, fontname="Helvetica", fontsize=12];
+edge [fontname="Helvetica", fontsize=10, color="black", arrowsize=0.65];
+"DimDate" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>DimDate</B></TD></TR><TR><TD ALIGN="LEFT">PK DateKey; UQ FullDate</TD></TR><TR><TD ALIGN="LEFT">CalendarYear; CalendarQuarter</TD></TR><TR><TD ALIGN="LEFT">MonthNumber; MonthName</TD></TR></TABLE>>];
+"DimLocation" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>DimLocation</B></TD></TR><TR><TD ALIGN="LEFT">PK LocationKey; UQ LocationID</TD></TR><TR><TD ALIGN="LEFT">SalonName; City; StateCode; Region</TD></TR><TR><TD ALIGN="LEFT">Type 1</TD></TR></TABLE>>];
+"DimCustomer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>DimCustomer</B></TD></TR><TR><TD ALIGN="LEFT">PK CustomerKey</TD></TR><TR><TD ALIGN="LEFT">CustomerID [ODS business key]</TD></TR><TR><TD ALIGN="LEFT">CustomerName; Phone; ProfileStatus</TD></TR><TR><TD ALIGN="LEFT">UQ (CustomerID, ValidFrom)</TD></TR><TR><TD ALIGN="LEFT">ValidFrom; ValidTo; IsCurrent [Type 2]</TD></TR></TABLE>>];
+"DimStaff" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>DimStaff</B></TD></TR><TR><TD ALIGN="LEFT">PK StaffKey</TD></TR><TR><TD ALIGN="LEFT">StaffID [ODS business key]</TD></TR><TR><TD ALIGN="LEFT">StaffName; Specialty; ActiveFlag; LocationID</TD></TR><TR><TD ALIGN="LEFT">UQ (StaffID, ValidFrom)</TD></TR><TR><TD ALIGN="LEFT">ValidFrom; ValidTo; IsCurrent [Type 2]</TD></TR></TABLE>>];
+"DimService" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>DimService</B></TD></TR><TR><TD ALIGN="LEFT">PK ServiceKey</TD></TR><TR><TD ALIGN="LEFT">ServiceID [ODS business key]</TD></TR><TR><TD ALIGN="LEFT">ServiceName; CurrentPrice; DurationMinutes; ActiveFlag</TD></TR><TR><TD ALIGN="LEFT">UQ (ServiceID, ValidFrom)</TD></TR><TR><TD ALIGN="LEFT">ValidFrom; ValidTo; IsCurrent [Type 2]</TD></TR></TABLE>>];
+"DimAppointmentStatus" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>DimAppointmentStatus</B></TD></TR><TR><TD ALIGN="LEFT">PK StatusKey; UQ StatusID</TD></TR><TR><TD ALIGN="LEFT">StatusName; Type 1</TD></TR></TABLE>>];
+"FactAppointment" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>FactAppointment</B></TD></TR><TR><TD ALIGN="LEFT">PK AppointmentFactKey; UQ AppointmentID</TD></TR><TR><TD ALIGN="LEFT">Logical keys: DateKey; LocationKey</TD></TR><TR><TD ALIGN="LEFT">CustomerKey; StaffKey; ServiceKey; StatusKey</TD></TR><TR><TD ALIGN="LEFT">BookedPrice; BookedDurationMinutes</TD></TR><TR><TD ALIGN="LEFT">CostAmount = booked-cost snapshot</TD></TR></TABLE>>];
+"FactPayment" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>FactPayment</B></TD></TR><TR><TD ALIGN="LEFT">PK PaymentFactKey; UQ TransactionID</TD></TR><TR><TD ALIGN="LEFT">Logical keys: AppointmentID; DateKey</TD></TR><TR><TD ALIGN="LEFT">LocationKey; CustomerKey; StaffKey</TD></TR><TR><TD ALIGN="LEFT">Amount; TransactionType; PaymentStatus</TD></TR><TR><TD ALIGN="LEFT">CostAmount [unused]</TD></TR></TABLE>>];
+"DimDate" -> "FactAppointment" [label="0..1 : 0..N | DateKey", style=dashed];
+"DimLocation" -> "FactAppointment" [label="0..1 : 0..N | LocationKey", style=dashed];
+"DimCustomer" -> "FactAppointment" [label="0..1 : 0..N | CustomerKey", style=dashed];
+"DimStaff" -> "FactAppointment" [label="0..1 : 0..N | StaffKey", style=dashed];
+"DimService" -> "FactAppointment" [label="0..1 : 0..N | ServiceKey", style=dashed];
+"DimAppointmentStatus" -> "FactAppointment" [label="0..1 : 0..N | StatusKey", style=dashed];
+"DimDate" -> "FactPayment" [label="0..1 : 0..N | DateKey", style=dashed];
+"DimLocation" -> "FactPayment" [label="0..1 : 0..N | LocationKey", style=dashed];
+"DimCustomer" -> "FactPayment" [label="0..1 : 0..N | CustomerKey", style=dashed];
+"DimStaff" -> "FactPayment" [label="0..1 : 0..N | StaffKey", style=dashed];
+"FactAppointment" -> "FactPayment" [label="0..1 : 0..N | AppointmentID", style=dashed];
+}

@@ -2,6 +2,8 @@
 Course work for Database Implementation.”
 Files include work for Midterm Project by Robert Martinez-Olivera and Yaswanth Gosukonda
 
+Final project ERD: [PDF](output/pdf/Hair_Fix_Salon_Final_ERD.pdf) | [editable sources and verification](docs/erd/README.md). Covers the ODS, temporal history, warehouse, and reporting schemas on a white background.
+
 ## Final project: operational website milestone
 
 Tasks 1–3 add a Node.js application service, authenticated sessions with server-side roles, and live MySQL dashboards using the existing frontend.
@@ -41,4 +43,4 @@ Stop the app, ETL worker, and other database writers before running `npm run set
 - Payment references remain unique. Concurrent duplicates return a business error rather than creating two payments. This is duplicate rejection, not an automatic replay of an earlier receipt.
 - The v2 demo seed fits service lengths into working hours without overlapping bookings. It refuses legacy v1 fixtures instead of rewriting their appointments or history. Use a separate fresh demo database if you need the corrected large fixture. Run the seed before the tests, with the app stopped, to keep test-generated IDs out of its reserved range.
 
-For the latest checks and remaining handoff work, see [integrity verification](docs/FINAL_INTEGRITY_FIXES.md). Yaswanth's [final FRD draft](docs/Hair_Fix_Salon_FRD.md), [TDD draft](docs/Hair_Fix_Salon_TDD.md), and [schema history](docs/SCHEMA_HISTORY.md) are merged. The [checklist](FINAL_PROJECT_CHECKLIST.md) distinguishes those drafts from final approval, the replacement ERD, and the rehearsal still to verify.
+For the latest checks and remaining handoff work, see [integrity verification](docs/FINAL_INTEGRITY_FIXES.md). Yaswanth's [final FRD draft](docs/Hair_Fix_Salon_FRD.md), [TDD draft](docs/Hair_Fix_Salon_TDD.md), and [schema history](docs/SCHEMA_HISTORY.md) are merged. The [checklist](FINAL_PROJECT_CHECKLIST.md) records the replacement ERD and distinguishes delivered artifacts from final approval and the rehearsal still to verify.

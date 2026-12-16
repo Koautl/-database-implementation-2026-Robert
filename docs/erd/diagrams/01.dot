@@ -1,0 +1,24 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="1.0", splines=polyline];
+node [shape=plain, fontname="Helvetica", fontsize=12];
+edge [fontname="Helvetica", fontsize=10, color="black", arrowsize=0.65];
+"Role" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Role</B></TD></TR><TR><TD ALIGN="LEFT">PK RoleID</TD></TR><TR><TD ALIGN="LEFT">UQ RoleName</TD></TR></TABLE>>];
+"UserAccount" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>UserAccount</B></TD></TR><TR><TD ALIGN="LEFT">PK UserID</TD></TR><TR><TD ALIGN="LEFT">FK RoleID</TD></TR><TR><TD ALIGN="LEFT">UQ Email</TD></TR><TR><TD ALIGN="LEFT">PasswordHash; AccountStatus</TD></TR><TR><TD ALIGN="LEFT">FirstName; LastName</TD></TR></TABLE>>];
+"Customer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Customer</B></TD></TR><TR><TD ALIGN="LEFT">PK CustomerID</TD></TR><TR><TD ALIGN="LEFT">FK / UQ UserID</TD></TR><TR><TD ALIGN="LEFT">Phone; ContactPreference</TD></TR><TR><TD ALIGN="LEFT">ProfileStatus</TD></TR></TABLE>>];
+"Staff" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Staff</B></TD></TR><TR><TD ALIGN="LEFT">PK StaffID</TD></TR><TR><TD ALIGN="LEFT">FK / UQ UserID</TD></TR><TR><TD ALIGN="LEFT">FK LocationID</TD></TR><TR><TD ALIGN="LEFT">Specialty; ActiveFlag</TD></TR></TABLE>>];
+"Location" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Location</B></TD></TR><TR><TD ALIGN="LEFT">PK LocationID</TD></TR><TR><TD ALIGN="LEFT">SalonName; City; StateCode</TD></TR><TR><TD ALIGN="LEFT">Region; TimeZone; ActiveFlag</TD></TR></TABLE>>];
+"WebSession" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>WebSession</B></TD></TR><TR><TD ALIGN="LEFT">PK SessionHash</TD></TR><TR><TD ALIGN="LEFT">FK UserID (delete cascade)</TD></TR><TR><TD ALIGN="LEFT">CsrfToken; AuthVersion</TD></TR><TR><TD ALIGN="LEFT">CreatedAt; ExpiresAt</TD></TR></TABLE>>];
+"Service" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Service</B></TD></TR><TR><TD ALIGN="LEFT">PK ServiceID</TD></TR><TR><TD ALIGN="LEFT">UQ ServiceName</TD></TR><TR><TD ALIGN="LEFT">CurrentPrice; DurationMinutes</TD></TR><TR><TD ALIGN="LEFT">ActiveFlag</TD></TR></TABLE>>];
+"ServiceCost" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>ServiceCost</B></TD></TR><TR><TD ALIGN="LEFT">PK ServiceCostID</TD></TR><TR><TD ALIGN="LEFT">FK ServiceID</TD></TR><TR><TD ALIGN="LEFT">CostAmount; EffectiveFrom; EffectiveTo</TD></TR><TR><TD ALIGN="LEFT">UQ (ServiceID, EffectiveFrom)</TD></TR><TR><TD ALIGN="LEFT">UQ CurrentServiceID [generated]</TD></TR></TABLE>>];
+"StaffService" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>StaffService</B></TD></TR><TR><TD ALIGN="LEFT">PK / FK (StaffID, ServiceID)</TD></TR><TR><TD ALIGN="LEFT">IsActive; AssignedAt</TD></TR></TABLE>>];
+"StaffSchedule" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>StaffSchedule</B></TD></TR><TR><TD ALIGN="LEFT">PK ScheduleID; FK StaffID</TD></TR><TR><TD ALIGN="LEFT">ScheduleType; DayOfWeek; ScheduleDate</TD></TR><TR><TD ALIGN="LEFT">StartTime; EndTime</TD></TR><TR><TD ALIGN="LEFT">EffectiveStartDate; EffectiveEndDate</TD></TR></TABLE>>];
+"Role" -> "UserAccount" [label="1 : 0..N | RoleID", style=solid];
+"UserAccount" -> "Customer" [label="1 : 0..1 | UserID", style=solid];
+"UserAccount" -> "Staff" [label="1 : 0..1 | UserID", style=solid];
+"UserAccount" -> "WebSession" [label="1 : 0..N | UserID", style=solid];
+"Location" -> "Staff" [label="1 : 0..N | LocationID", style=solid];
+"Staff" -> "StaffService" [label="1 : 0..N | StaffID", style=solid];
+"Service" -> "StaffService" [label="1 : 0..N | ServiceID", style=solid];
+"Service" -> "ServiceCost" [label="1 : 0..N | ServiceID", style=solid];
+"Staff" -> "StaffSchedule" [label="1 : 0..N | StaffID", style=solid];
+}

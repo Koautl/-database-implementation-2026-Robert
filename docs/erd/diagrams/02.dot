@@ -1,0 +1,25 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="1.0", splines=polyline];
+node [shape=plain, fontname="Helvetica", fontsize=12];
+edge [fontname="Helvetica", fontsize=10, color="black", arrowsize=0.65];
+"Customer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Customer</B></TD></TR><TR><TD ALIGN="LEFT">PK CustomerID</TD></TR><TR><TD ALIGN="LEFT">FK / UQ UserID</TD></TR><TR><TD ALIGN="LEFT">Phone; ContactPreference</TD></TR><TR><TD ALIGN="LEFT">ProfileStatus</TD></TR></TABLE>>];
+"Staff" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Staff</B></TD></TR><TR><TD ALIGN="LEFT">PK StaffID</TD></TR><TR><TD ALIGN="LEFT">FK / UQ UserID</TD></TR><TR><TD ALIGN="LEFT">FK LocationID</TD></TR><TR><TD ALIGN="LEFT">Specialty; ActiveFlag</TD></TR></TABLE>>];
+"Service" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Service</B></TD></TR><TR><TD ALIGN="LEFT">PK ServiceID</TD></TR><TR><TD ALIGN="LEFT">UQ ServiceName</TD></TR><TR><TD ALIGN="LEFT">CurrentPrice; DurationMinutes</TD></TR><TR><TD ALIGN="LEFT">ActiveFlag</TD></TR></TABLE>>];
+"Location" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Location</B></TD></TR><TR><TD ALIGN="LEFT">PK LocationID</TD></TR><TR><TD ALIGN="LEFT">SalonName; City; StateCode</TD></TR><TR><TD ALIGN="LEFT">Region; TimeZone; ActiveFlag</TD></TR></TABLE>>];
+"AppointmentStatus" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>AppointmentStatus</B></TD></TR><TR><TD ALIGN="LEFT">PK StatusID</TD></TR><TR><TD ALIGN="LEFT">UQ StatusName; UQ SortOrder</TD></TR><TR><TD ALIGN="LEFT">IsFinal</TD></TR></TABLE>>];
+"AppointmentStatusTransition" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>AppointmentStatusTransition</B></TD></TR><TR><TD ALIGN="LEFT">PK / FK (FromStatusID, ToStatusID)</TD></TR><TR><TD ALIGN="LEFT">CustomerAllowed; StaffAllowed</TD></TR><TR><TD ALIGN="LEFT">AdministratorAllowed; RequiresReason</TD></TR></TABLE>>];
+"Appointment" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Appointment</B></TD></TR><TR><TD ALIGN="LEFT">PK AppointmentID</TD></TR><TR><TD ALIGN="LEFT">FK CustomerID; StaffID; ServiceID</TD></TR><TR><TD ALIGN="LEFT">FK LocationID; StatusID</TD></TR><TR><TD ALIGN="LEFT">StartDateTime; EndDateTime</TD></TR><TR><TD ALIGN="LEFT">BookedPrice; BookedCost</TD></TR><TR><TD ALIGN="LEFT">BookedDurationMinutes; Notes</TD></TR></TABLE>>];
+"PaymentTransaction" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>PaymentTransaction</B></TD></TR><TR><TD ALIGN="LEFT">PK TransactionID</TD></TR><TR><TD ALIGN="LEFT">FK AppointmentID; PaymentMethodID</TD></TR><TR><TD ALIGN="LEFT">FK RecordedByUserID</TD></TR><TR><TD ALIGN="LEFT">UQ ExternalReference [nullable]</TD></TR><TR><TD ALIGN="LEFT">Amount; TransactionType; PaymentStatus</TD></TR><TR><TD ALIGN="LEFT">TransactionDate</TD></TR></TABLE>>];
+"PaymentMethod" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>PaymentMethod</B></TD></TR><TR><TD ALIGN="LEFT">PK PaymentMethodID</TD></TR><TR><TD ALIGN="LEFT">UQ MethodName; ActiveFlag</TD></TR></TABLE>>];
+"UserAccount" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>UserAccount</B></TD></TR><TR><TD ALIGN="LEFT">PK UserID</TD></TR><TR><TD ALIGN="LEFT">FK RoleID</TD></TR><TR><TD ALIGN="LEFT">UQ Email</TD></TR><TR><TD ALIGN="LEFT">PasswordHash; AccountStatus</TD></TR><TR><TD ALIGN="LEFT">FirstName; LastName</TD></TR></TABLE>>];
+"Customer" -> "Appointment" [label="1 : 0..N | CustomerID", style=solid];
+"Staff" -> "Appointment" [label="1 : 0..N | StaffID", style=solid];
+"Service" -> "Appointment" [label="1 : 0..N | ServiceID", style=solid];
+"Location" -> "Appointment" [label="1 : 0..N | LocationID", style=solid];
+"AppointmentStatus" -> "Appointment" [label="1 : 0..N | StatusID", style=solid];
+"AppointmentStatus" -> "AppointmentStatusTransition" [label="1 : 0..N | FromStatusID", style=solid];
+"AppointmentStatus" -> "AppointmentStatusTransition" [label="1 : 0..N | ToStatusID", style=solid];
+"Appointment" -> "PaymentTransaction" [label="1 : 0..N | AppointmentID", style=solid];
+"PaymentMethod" -> "PaymentTransaction" [label="1 : 0..N | PaymentMethodID", style=solid];
+"UserAccount" -> "PaymentTransaction" [label="1 : 0..N | RecordedByUserID", style=solid];
+}

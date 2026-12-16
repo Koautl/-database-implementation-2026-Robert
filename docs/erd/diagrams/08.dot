@@ -1,0 +1,17 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="1.0", splines=polyline];
+node [shape=plain, fontname="Helvetica", fontsize=12];
+edge [fontname="Helvetica", fontsize=10, color="black", arrowsize=0.65];
+"WarehouseIdentity" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>WarehouseIdentity</B></TD></TR><TR><TD ALIGN="LEFT">DuckDB warehouse</TD></TR><TR><TD ALIGN="LEFT">PK ConsumerID</TD></TR></TABLE>>];
+"EtlReceipt" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>EtlReceipt</B></TD></TR><TR><TD ALIGN="LEFT">MySQL ODS</TD></TR><TR><TD ALIGN="LEFT">PK (ConsumerID, SourceObject, VersionID)</TD></TR><TR><TD ALIGN="LEFT">DeliveredAt; no declared FKs</TD></TR></TABLE>>];
+"RawChange" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>RawChange</B></TD></TR><TR><TD ALIGN="LEFT">PK (SourceObject, VersionID)</TD></TR><TR><TD ALIGN="LEFT">Payload [JSON]</TD></TR></TABLE>>];
+"RawStatus" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>RawStatus</B></TD></TR><TR><TD ALIGN="LEFT">PK StatusID</TD></TR><TR><TD ALIGN="LEFT">StatusName; IsFinal</TD></TR></TABLE>>];
+"EtlControl" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>EtlControl</B></TD></TR><TR><TD ALIGN="LEFT">PK EtlControlID; UQ SourceObject</TD></TR><TR><TD ALIGN="LEFT">LastTimestamp; LastTieBreakerId</TD></TR><TR><TD ALIGN="LEFT">LastRun; Status; RowCount</TD></TR></TABLE>>];
+"EtlRun" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>EtlRun</B></TD></TR><TR><TD ALIGN="LEFT">PK RunID</TD></TR><TR><TD ALIGN="LEFT">StartedAt; EndedAt; Status</TD></TR><TR><TD ALIGN="LEFT">ExtractedRows; InsertedRows; UpdatedRows</TD></TR><TR><TD ALIGN="LEFT">RejectedRows; ErrorText</TD></TR></TABLE>>];
+"current_* views" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>current_* views</B></TD></TR><TR><TD ALIGN="LEFT">WAREHOUSE VIEWS (not tables)</TD></TR><TR><TD ALIGN="LEFT">Latest source versions from RawChange</TD></TR><TR><TD ALIGN="LEFT">Location; UserAccount; Customer; Staff</TD></TR><TR><TD ALIGN="LEFT">Service; StaffSchedule; Appointment</TD></TR><TR><TD ALIGN="LEFT">PaymentTransaction</TD></TR></TABLE>>];
+"WarehouseIdentity" -> "EtlReceipt" [label="1 : 0..N | ConsumerID (cross-database)", style=dashed];
+"RawChange" -> "EtlReceipt" [label="1 : 0..N | SourceObject + VersionID", style=dashed];
+"RawChange" -> "current_* views" [label="latest version / deletion handling", style=dotted];
+"EtlControl" -> "RawChange" [label="tracks progress per source", style=dotted];
+"EtlRun" -> "EtlControl" [label="records load outcome", style=dotted];
+}
