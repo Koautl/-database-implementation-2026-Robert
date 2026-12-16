@@ -1,8 +1,8 @@
 # Hair Fix Salon Functional Requirements Document
 
-**Status:** Final draft for review. This file is new. It does not replace `MidtermDocs/Hair_Fix_Salon_FRD_Revised.pdf`.
+**Status:** Current final-project requirements, reconciled December 15, 2026; team acceptance remains pending. This document supersedes the midterm PDF for final-project scope. The PDF is retained as a historical record.
 
-**Review note:** A requirement is included only when a detailed checklist box is checked and this workspace implements it. The progress table at the top of `FINAL_PROJECT_CHECKLIST.md` was not used. These open boxes are not written as requirements: the task 7 audit-screen boxes, the task 8 warehouse boxes that were left unchecked, a `BlocksSchedule` flag, metadata-driven schedule blocking, moving enforcement triggers ahead of sample-data loading, and a final Git tag. The warehouse, incremental load, and reports are included because tasks 10 and 11 are checked and the code implements them. The temporal history view and administrator correction note are included because tasks 14 and 16 are checked. Confirm each requirement against the file named in the technical design traceability table.
+**Review note:** Requirements describe the intended final scope, not automatic test passes. [Final traceability](FINAL_TRACEABILITY.md) maps FR-01–FR-30 to implementation, actual evidence and remaining limitations. Historical midterm IDs are prefixed MID-FR there. The professor-required audit query screen is explicitly included as FR-30; its manual acceptance is still pending.
 
 ## 1. Project identification
 
@@ -11,8 +11,8 @@
 | Project title | Hair Fix Salon |
 | Prepared by | Robert Martinez-Olivera and Yaswanth Gosukonda |
 | Course/section | Database Systems Implementation, 01:198:437:01 |
-| Date | December 12, 2026 |
-| Version | Final draft |
+| Date | December 15, 2026 |
+| Version | Final review baseline |
 | Repository | `-database-implementation-2026-Robert` |
 | Earlier versions | `MidtermDocs/Hair_Fix_Salon_FRD_Revised.pdf` and `MidtermDocs/Hair_Fix_Salon_Technical_Design_Document.pdf` |
 
@@ -38,6 +38,15 @@ The purpose of this project is a relational operational database, an authenticat
 | A deterministic data set of at least 100,000 appointments for performance evidence | |
 
 ## 4. Stakeholders and user roles
+
+### Delivered interface boundaries
+
+- Browser: login, daily dashboards, paged appointment/drill-down grids, generated booking/status forms, cancellation, and audit search.
+- Rescheduling: server API and stored procedure; a browser reschedule form is not delivered.
+- Payment recording, schedule maintenance and correction notes: controlled database procedures, not completed browser entry screens. Full profile/staff/service maintenance interfaces are also not delivered. Their absence is not a passing UI test.
+- Warehouse reports: command-line reporting queries against the separate reporting database. The Reports page explains this flow; it does not display live warehouse results. Power BI integration is out of scope for the required demonstration.
+
+These boundaries do not silently waive broader midterm promises. Remaining gaps are recorded in the historical section of the traceability matrix for team/professor review.
 
 | Stakeholder or role | Responsibilities | Database needs | Typical access |
 | --- | --- | --- | --- |
@@ -81,6 +90,7 @@ A person has one role. The person does not choose that role in the browser. The 
 | FR-27 | The system shall copy new and changed operational versions into a separate columnar warehouse without loading the same version twice. | High | Warehouse, ETL control | Administrator |
 | FR-28 | The system shall publish quarterly revenue, recognized cost, and profit by region, plus service volume, outcome rates, and staff utilization, from the warehouse only. | High | Reporting | Manager |
 | FR-29 | The system shall load a repeatable demonstration data set of at least 100,000 appointments spread across dates, regions, statuses, services, and staff. | Medium | Appointment, payment, location | Administrator |
+| FR-30 | The system shall provide an audit query screen to search a core record by entity and ID and view who changed it, when, and each changed attribute's old/new values and validity period, with bounded pages. Administrators may search all supported entities; staff access follows the location-scoped audit policy, and customers are denied. | High | Temporal versions, audit view | Staff, administrator |
 
 ## 6. Transaction flows
 
@@ -234,6 +244,7 @@ Actual pass or fail is recorded when the tests are run. This draft states the ex
 | FR-22 | Request offsets 0, 25, and 50. Each request is a separate server read. | Three responses with those offsets |
 | FR-23, FR-24 | Change a metadata label or rule, refresh, and see the generated form change. Submit a value the metadata rejects. | Screen before and after, and the server error |
 | FR-25, FR-26, SEC-09 | Update an appointment, including a direct SQL change, and read the temporal history. Append an administrator correction and show that the prior history row is unchanged. | Audit view rows |
+| FR-30 | Search a known appointment on the audit page as administrator and staff; inspect the actor, attribute changes and period; verify customer denial. | API evidence plus manual browser walkthrough (MAN-01 pending) |
 | FR-27, FR-28, RQ-05 | Run the incremental load, change one appointment or payment, run it again, and show that the quarterly region result moved and the already loaded version was not inserted twice. | Warehouse run, watermark, and reporting rows |
 | BR-10, BR-16, BR-17, BR-18 | Show that a later service cost does not change an earlier booked cost, and that profit follows the completed-visit and succeeded-payment rules. | Booked cost and quarterly profit |
 | FR-29, RQ-09 | Load the 100,000-appointment set on an isolated database and show the captured plans. | `performance/latest.json` |
@@ -241,4 +252,4 @@ Actual pass or fail is recorded when the tests are run. This draft states the ex
 
 ## 13. Requirement traceability
 
-The technical design document maps each identifier above to the table, procedure, route, and test. File names used to check this draft are in that table, not in the requirement sentences.
+The technical design document maps the design scenarios. [Final traceability](FINAL_TRACEABILITY.md) maps each final functional ID to actual executable evidence and explicitly distinguishes the historical midterm IDs. [Latest verification](FINAL_INTEGRITY_FIXES.md) records the December 14 run; no new full database run is claimed by this documentation update.

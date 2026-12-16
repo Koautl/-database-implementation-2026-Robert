@@ -2,29 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reports | Hair Fix Salon</title>
-  <link rel="stylesheet" href="assets/styles.css"><script src="assets/config.js" defer></script><script src="assets/api-client.js" defer></script><script src="assets/app.js" defer></script>
+  <title>Reporting guide | Hair Fix Salon</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script><script src="assets/api-client.js" defer></script><script src="assets/app.js" defer></script>
 </head>
 <body class="dashboard-body">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="dashboard-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">HF</span><span>Hair Fix Salon</span></a><div class="button-row"><span class="meta">Administrator report preview</span><button class="button secondary small" type="button" data-logout>Sign out</button></div></div></header>
+  <header class="dashboard-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">HF</span><span>Hair Fix Salon</span></a>
+    <div class="button-row"><span class="meta">Administrator reporting guide</span><button class="button secondary small" type="button" data-logout>Sign out</button></div>
+  </div></header>
   <div class="dashboard-shell">
-    <aside class="sidebar"><nav aria-label="Administrator portal"><a href="admin-dashboard.html">Overview</a><a href="admin-dashboard.html#appointments">Appointments</a><a href="admin-dashboard.html#staff">Staff</a><a href="admin-dashboard.html#services">Services</a><a class="active" href="reports.html">Reports</a></nav></aside>
-    <div class="container notice" role="note" data-page-message>Report layout preview only. These sample figures are not live database results. Live operational metrics are available in <a href="admin-dashboard.html">the dashboard</a>; warehouse reports and the temporal audit screen are a later milestone.</div><main class="dashboard-main" id="main">
-      <div class="dashboard-title"><div><p class="eyebrow">Administrator reports</p><h1>Performance at a glance.</h1><p class="muted">All figures are fictional front-end sample data.</p></div><button class="button secondary" type="button">Export preview</button></div>
-      <section class="panel" style="margin-bottom:1.25rem"><div class="form-grid"><div class="field"><label for="report-type">Report</label><select id="report-type"><option>Monthly revenue summary</option><option>Daily schedule</option><option>Service popularity</option><option>Staff workload</option><option>Cancellations and no-shows</option></select></div><div class="field"><label for="report-range">Date range</label><select id="report-range"><option>October 2026</option><option>Last 30 days</option><option>Quarter to date</option><option>Year to date</option></select></div></div></section>
-      <div class="stats-grid">
-        <article class="stat-card"><span class="meta">Net revenue</span><p class="stat-value">$8,460</p><span class="meta">+8.3% from September</span></article>
-        <article class="stat-card"><span class="meta">Completed visits</span><p class="stat-value">184</p><span class="meta">92% completion rate</span></article>
-        <article class="stat-card"><span class="meta">Average ticket</span><p class="stat-value">$62</p><span class="meta">Succeeded charges</span></article>
-        <article class="stat-card"><span class="meta">Cancellations</span><p class="stat-value">11</p><span class="meta">5.5% of appointments</span></article>
-      </div>
-      <div class="dashboard-grid">
-        <section class="panel"><div class="panel-head"><div><p class="eyebrow">Monthly revenue</p><h2 style="font-size:1.8rem">Six-month trend</h2></div><strong>$43,720 total</strong></div><div class="bar-chart" role="img" aria-label="Revenue bar chart from May through October"><div class="bar-group"><div class="bar" style="height:58%"></div><span class="bar-label">May</span></div><div class="bar-group"><div class="bar" style="height:66%"></div><span class="bar-label">Jun</span></div><div class="bar-group"><div class="bar" style="height:61%"></div><span class="bar-label">Jul</span></div><div class="bar-group"><div class="bar" style="height:76%"></div><span class="bar-label">Aug</span></div><div class="bar-group"><div class="bar" style="height:82%"></div><span class="bar-label">Sep</span></div><div class="bar-group"><div class="bar" style="height:91%"></div><span class="bar-label">Oct</span></div></div></section>
-        <aside class="panel"><p class="eyebrow">Most booked</p><h2 style="font-size:1.7rem">Service popularity</h2><div class="appointment-list"><div class="appointment-row"><div class="appointment-info"><strong>Signature Cut</strong><p>68 completed appointments</p></div><strong>37%</strong></div><div class="appointment-row"><div class="appointment-info"><strong>Silk Press</strong><p>43 completed appointments</p></div><strong>23%</strong></div><div class="appointment-row"><div class="appointment-info"><strong>Color Refresh</strong><p>31 completed appointments</p></div><strong>17%</strong></div><div class="appointment-row"><div class="appointment-info"><strong>Other services</strong><p>42 completed appointments</p></div><strong>23%</strong></div></div></aside>
-      </div>
-      <section class="panel" style="margin-top:1.25rem"><div class="panel-head"><div><p class="eyebrow">Staff workload</p><h2 style="font-size:1.8rem">October activity</h2></div></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Staff member</th><th>Completed</th><th>Booked hours</th><th>Revenue</th><th>No-shows</th></tr></thead><tbody><tr><td>Maya Brooks</td><td>71</td><td>58.5</td><td>$3,120</td><td>2</td></tr><tr><td>Jordan Lee</td><td>63</td><td>77.0</td><td>$2,840</td><td>1</td></tr><tr><td>Alex Rivera</td><td>50</td><td>81.5</td><td>$2,500</td><td>1</td></tr></tbody></table></div></section>
-      <section class="panel" id="audit" style="margin-top:1.25rem"><div class="panel-head"><div><p class="eyebrow">Appointment audit preview</p><h2 style="font-size:1.8rem">Recent changes</h2></div></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Time</th><th>Appointment</th><th>Event</th><th>Changed by</th></tr></thead><tbody><tr><td>Oct 22 · 1:05 PM</td><td>#1048</td><td>Marked completed</td><td>Maya Brooks</td></tr><tr><td>Oct 22 · 10:42 AM</td><td>#1051</td><td>Rescheduled</td><td>Administrator</td></tr><tr><td>Oct 22 · 9:48 AM</td><td>#1049</td><td>Customer cancelled</td><td>Riley Chen</td></tr></tbody></table></div></section>
+    <aside class="sidebar"><nav aria-label="Administrator portal">
+      <a href="admin-dashboard.html">Overview</a><a href="admin-dashboard.html#appointments">Appointments</a>
+      <a href="audit.html">Audit history</a><a href="book.html">Book appointment</a>
+      <a href="services.html">Service menu</a><a class="active" aria-current="page" href="reports.html">Reporting guide</a>
+    </nav></aside>
+    <main class="dashboard-main" id="main">
+      <div class="dashboard-title"><div><p class="eyebrow">Warehouse and reporting</p><h1>Reporting guide.</h1>
+        <p class="muted">This page contains instructions, not live report results.</p></div></div>
+      <p class="notice" role="alert" data-page-message hidden></p>
+      <section class="panel">
+        <h2>Daily operations and audit history</h2>
+        <p>The dashboard reads live operational data for the selected salon date and location. Select a metric to open its underlying records.</p>
+        <div class="button-row"><a class="button" href="admin-dashboard.html">Open live dashboard</a><a class="button secondary" href="audit.html">Search audit history</a></div>
+      </section>
+      <section class="panel">
+        <h2>Run the warehouse reporting flow</h2>
+        <p>After completing database and ETL setup, run these commands from the repository root in your configured local terminal. They do not run when you open this page.</p>
+        <ol>
+          <li><p><code>npm run intraday</code> loads unacknowledged operational versions into the warehouse and refreshes the separate reporting database. This updates the warehouse, delivery receipts and reporting tables.</p></li>
+          <li><p><code>npm run reporting:pull</code> reads the reporting database and prints the reporting queries and results. It does not refresh the warehouse.</p></li>
+        </ol>
+        <p>The queries simulate a Power BI pull. Power BI and a browser-based warehouse report viewer are not implemented.</p>
+        <p>For the demonstration, make an approved operational change, repeat the load, and compare the reporting results. A repeated load should not duplicate an already ingested version.</p>
+      </section>
+      <section class="panel">
+        <h2>What the reports mean</h2>
+        <p>Quarterly results group appointments by their appointment quarter and salon region. Succeeded charges add revenue; succeeded refunds subtract it. Recognized cost is the booked service cost for completed visits. Profit is revenue minus that cost, not full salon profit after rent, taxes or payroll.</p>
+        <p>Daily dashboard money totals use payment dates, so they may differ from appointment-quarter reports. Check <code>RefreshStatus</code> in the reporting output for freshness. Reports describe the last successful refresh, not changes made afterward.</p>
+        <p>Additional queries cover service volume, cancellation/no-show rates and staff utilization. Setup instructions are in the repository's <code>TASKS_10_16_README.md</code>.</p>
+      </section>
     </main>
   </div>
 </body>

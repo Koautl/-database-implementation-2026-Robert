@@ -10,7 +10,7 @@ This file records how the schema moved from the midterm operational database to 
 | Final draft | `docs/Hair_Fix_Salon_FRD.md` | Current functional requirements |
 | Final draft | `docs/Hair_Fix_Salon_TDD.md` | Current technical design |
 
-The current drafts are Markdown so they can be edited directly. The PDFs above stay in `MidtermDocs/`.
+The current final FRD/TDD are maintained in Markdown and supersede the midterm scope for the final project. The PDFs above remain historical. The [final ERD](../output/pdf/Hair_Fix_Salon_Final_ERD.pdf) covers the ODS, history, warehouse and reporting schemas; [editable sources](erd/README.md) are included.
 
 ## Changes after the midterm ODS
 
@@ -24,5 +24,7 @@ The base operational tables still come from `schema/tables.sql`. Later changes a
 | 4 | `004_region_and_cost.sql` | Adds `Location.Region`, effective-dated `ServiceCost`, and `Appointment.BookedCost`. |
 | 5 | `005_integrity.sql` | Adds payment foreign keys, payment checks, the nullable-safe external-reference uniqueness rule, booking locks, and `sp_AddAppointmentCorrection`. |
 | 6 | `006_salon_time.sql` | Adds `SchemaVersion`. `fn_SalonNow` returns an error when the location or its named time zone is missing. |
+| 7 | `007_booking_guards.sql` | Adds AppointmentInterval and direct insert/update overlap and inactive-service guards; runtime cannot edit the projection. |
+| 8 | `008_payment_lock.sql` | Serializes payments on the appointment, uses the unique reference constraint for duplicate races, and preserves genuine deadlock errors. |
 
 The warehouse and reporting databases are separate DuckDB files, created by `warehouse/star.sql` and the reporting refresh. They are not tables inside the MySQL operational schema.
