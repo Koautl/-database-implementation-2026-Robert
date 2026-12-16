@@ -1,0 +1,11 @@
+{
+  "sqlBaseline": "4178427",
+  "odsTables": 32,
+  "warehouseTables": 13,
+  "reportingTables": 7,
+  "distinctEnforcedFKPairs": 25,
+  "pages": 9,
+  "missingTables": [],
+  "missingFKPairs": [],
+  "note": "Static SQL coverage and PDF text checks; rendered pages reviewed separately. Repeated FKs to one parent shown separately on diagrams."
+}

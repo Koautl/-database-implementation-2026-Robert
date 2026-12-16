@@ -1,0 +1,22 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="1.0", splines=polyline];
+node [shape=plain, fontname="Helvetica", fontsize=12];
+edge [fontname="Helvetica", fontsize=10, color="black", arrowsize=0.65];
+"Warehouse inputs" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>Warehouse inputs</B></TD></TR><TR><TD ALIGN="LEFT">READ-ONLY warehouse attachment</TD></TR><TR><TD ALIGN="LEFT">FactAppointment; FactPayment; dimensions</TD></TR><TR><TD ALIGN="LEFT">current_StaffSchedule; current_Staff</TD></TR><TR><TD ALIGN="LEFT">current_UserAccount; EtlRun</TD></TR></TABLE>>];
+"ReportWindow" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>ReportWindow</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">FromDate; ThroughDate; one configured window</TD></TR></TABLE>>];
+"AppointmentSummary" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>AppointmentSummary</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">Grain: one appointment in ReportWindow</TD></TR><TR><TD ALIGN="LEFT">AppointmentID; FullDate; year/quarter; Region</TD></TR><TR><TD ALIGN="LEFT">ServiceName; StaffID; StaffName; StatusName</TD></TR><TR><TD ALIGN="LEFT">BookedMinutes; NetRevenue; RecognizedCost</TD></TR></TABLE>>];
+"QuarterlyRegion" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>QuarterlyRegion</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">Grain: CalendarYear + CalendarQuarter + Region</TD></TR><TR><TD ALIGN="LEFT">Revenue; RecognizedCost; Profit; Appointments</TD></TR></TABLE>>];
+"ServiceVolume" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>ServiceVolume</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">Grain: Region + ServiceName</TD></TR><TR><TD ALIGN="LEFT">Appointments; CompletedAppointments</TD></TR></TABLE>>];
+"OutcomeRates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>OutcomeRates</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">Grain: Region + CalendarYear + CalendarQuarter</TD></TR><TR><TD ALIGN="LEFT">Appointments; Cancelled; NoShows</TD></TR><TR><TD ALIGN="LEFT">CancellationRate; NoShowRate</TD></TR></TABLE>>];
+"StaffUtilization" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>StaffUtilization</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">Grain: StaffID + StaffName + Region + year/quarter</TD></TR><TR><TD ALIGN="LEFT">AvailableMinutes; CompletedMinutes</TD></TR><TR><TD ALIGN="LEFT">ReservedMinutes; CompletedUtilizationPercent</TD></TR></TABLE>>];
+"RefreshStatus" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white"><TR><TD ALIGN="LEFT"><B>RefreshStatus</B></TD></TR><TR><TD ALIGN="LEFT">REPORT TABLE - no declared PK/FK</TD></TR><TR><TD ALIGN="LEFT">ReportingRefreshedAt; WarehouseRunID</TD></TR><TR><TD ALIGN="LEFT">WarehouseLoadedAt; FromDate; ThroughDate</TD></TR></TABLE>>];
+"Warehouse inputs" -> "AppointmentSummary" [label="join facts + dimensions", style=dotted];
+"ReportWindow" -> "AppointmentSummary" [label="filter appointment dates", style=dotted];
+"AppointmentSummary" -> "QuarterlyRegion" [label="aggregate", style=dotted];
+"AppointmentSummary" -> "ServiceVolume" [label="aggregate", style=dotted];
+"AppointmentSummary" -> "OutcomeRates" [label="aggregate", style=dotted];
+"AppointmentSummary" -> "StaffUtilization" [label="aggregate", style=dotted];
+"Warehouse inputs" -> "StaffUtilization" [label="schedule capacity + current staff", style=dotted];
+"Warehouse inputs" -> "RefreshStatus" [label="successful warehouse run", style=dotted];
+"ReportWindow" -> "RefreshStatus" [label="report bounds", style=dotted];
+}

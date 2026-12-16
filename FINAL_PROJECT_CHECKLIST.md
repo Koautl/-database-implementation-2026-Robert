@@ -60,7 +60,7 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | 18 | Versioning and migration support | Yaswanth Gosukonda | Implemented; final tag still open | [Schema history](docs/SCHEMA_HISTORY.md); checksum safety strengthened in this follow-up |
 | 19 | Final FRD | Yaswanth Gosukonda | Draft merged; final review remains | [FRD](docs/Hair_Fix_Salon_FRD.md), merged PR #7; audit-query-screen requirement and requirement-ID reconciliation still needed |
 | 20 | Final TDD | Yaswanth Gosukonda | Draft merged; evidence/current-fix reconciliation remains | [TDD](docs/Hair_Fix_Salon_TDD.md), merged PR #7; actual-results cells remain blank |
-| 21 | Final ODS and warehouse/reporting ERDs | Yaswanth Gosukonda | Reported complete by teammate; updated artifact not found on main | TDD section 5 explicitly retains the historical midterm ERD; push/link the replacement before marking verified |
+| 21 | Final ODS and warehouse/reporting ERDs | Team | Final PDF and editable sources added; static SQL coverage verified | [Final ERD and verification](docs/erd/README.md), SQL baseline 4178427 |
 | 22 | Test rerun and evidence | Robert | Candidate passed; exact final-tag sign-off still open | [December 14 follow-up](docs/FINAL_INTEGRITY_FIXES.md): all 14 groups and 20 original cases passed; direct-write and v2 scale-quality failures resolved |
 | 23 | Requirement traceability | Robert | Implemented: final-document reconciliation pending | [FR-01–25 and FNL-01–16 matrix](docs/FINAL_TRACEABILITY.md), including failed/partial/open requirements |
 | 24–26 | Repository setup, live demo, and submission | Unassigned | Open | Pending |
@@ -448,15 +448,15 @@ The merged Markdown draft covers the design areas below. Final approval still ne
 
 ### 21. ER diagrams
 
-Reported completed by teammate on December 14, but the fetched `main` has only the midterm ERD. The final TDD explicitly says a replacement is not part of its draft. These boxes remain unverified until the final ODS and warehouse/reporting diagrams are pushed and checked against SQL.
+Updated December 15: [final ERD](output/pdf/Hair_Fix_Salon_Final_ERD.pdf) and [editable sources/verification](docs/erd/README.md) cover SQL baseline 4178427. Static checks cover all 32 ODS, 13 warehouse and 7 reporting tables and all 25 distinct enforced FK parent/child pairs. Pages were visually reviewed. This does not replace live application testing or final FRD/TDD approval. The old midterm diagram remains historical.
 
-- [ ] Replace the current ODS-only ERD.
-- [ ] Include all final ODS changes, metadata tables, and temporal history tables.
-- [ ] Add a separate warehouse/reporting ERD showing dimensions, facts, control tables, and reporting objects.
-- [ ] Show keys and cardinalities consistently.
-- [ ] Reconcile the ERD with the actual SQL. The current drawing shows payment foreign keys that the submitted `keys.sql` does not create.
-- [ ] Export on a light background for readability.
-- [ ] Include the editable ERD source (for example, draw.io) alongside the PDF as a recommended maintenance aid.
+- [x] Provide a final replacement for the ODS-only ERD.
+- [x] Include all final ODS changes, metadata tables, and temporal history tables.
+- [x] Add separate warehouse/reporting pages showing dimensions, facts, control tables, and reporting objects.
+- [x] Show keys and cardinalities consistently; distinguish logical links from enforced FKs.
+- [x] Reconcile the ERD with SQL, including payment FKs added by migration 005.
+- [x] Export on a light background for readability.
+- [x] Include editable Python/Graphviz sources alongside the PDF.
 
 ### 22. Testing plan and evidence
 
@@ -537,8 +537,8 @@ Current deliverable: [Final traceability](docs/FINAL_TRACEABILITY.md). Mapping a
 
 - [ ] FRD is final and covers both parts.
 - [ ] TDD is final and covers both parts.
-- [ ] ODS and warehouse/reporting ERDs are included.
-- [ ] Editable ERD source is included if available.
+- [x] ODS and warehouse/reporting ERDs are included.
+- [x] Editable ERD source is included if available.
 - [ ] Testing plan and actual results are included.
 - [ ] Traceability is complete and current.
 - [ ] ODS build and migrations are included.
