@@ -1,8 +1,8 @@
 # Hair Fix Salon Technical Design Document
 
-**Status:** Final draft for review. This file is new. It does not replace `MidtermDocs/Hair_Fix_Salon_Technical_Design_Document.pdf`.
+**Status:** Current final-project design, reconciled December 15, 2026 through migrations 001–008. Supersedes the midterm TDD for final scope; team approval and exact-final-commit testing remain pending.
 
-This document says how the functional requirements in `docs/Hair_Fix_Salon_FRD.md` are implemented. Expected test results are filled. Actual results stay blank until the tests are run. Schema changes from the midterm are listed in `docs/SCHEMA_HISTORY.md`.
+This document says how the functional requirements in `docs/Hair_Fix_Salon_FRD.md` are implemented. T-01–T-18 are design scenarios, not independently executed test IDs. Actual evidence is mapped in [final traceability](FINAL_TRACEABILITY.md), with limits and manual acceptance explicitly stated. Schema changes from the midterm are listed in `docs/SCHEMA_HISTORY.md`.
 
 ## 1. Project identification
 
@@ -11,8 +11,8 @@ This document says how the functional requirements in `docs/Hair_Fix_Salon_FRD.m
 | Project title | Hair Fix Salon |
 | Prepared by | Robert Martinez-Olivera and Yaswanth Gosukonda |
 | Course/section | Database Systems Implementation, 01:198:437:01 |
-| Date | December 12, 2026 |
-| Version | Final draft |
+| Date | December 15, 2026 |
+| Version | Final review baseline |
 | Repository | `-database-implementation-2026-Robert` |
 | Companion FRD | `docs/Hair_Fix_Salon_FRD.md` |
 
@@ -20,7 +20,7 @@ This document says how the functional requirements in `docs/Hair_Fix_Salon_FRD.m
 
 The operational system is a MySQL 8 database named `hair_fix_salon`. It stores salon locations, accounts, appointments, payments, workflow, screen metadata, and temporal versions. A Node.js service calls the stored procedures and returns role-scoped pages to the existing browser GUI.
 
-A separate DuckDB warehouse stores a star schema. An incremental load copies temporal versions from MySQL into that warehouse. A second DuckDB file, attached to the warehouse read-only, holds the reporting tables that simulate a Power BI read. Reporting never queries MySQL.
+A separate DuckDB warehouse stores a star schema. An incremental load copies temporal versions from MySQL into that warehouse. A second DuckDB file holds the reporting tables and attaches the warehouse read-only that simulate a Power BI read. Reporting never queries MySQL.
 
 ```mermaid
 flowchart LR
@@ -43,9 +43,9 @@ flowchart LR
 | Browser | Existing HTML and JavaScript, server mode | Login, dashboards, generated forms |
 | Warehouse | DuckDB through `@duckdb/node-api` | Columnar star schema |
 | Reporting | Second DuckDB file | BI-style reads |
-| Modeling | Midterm draw.io ERD in `MidtermDocs/` | Historical operational diagram. A replacement ERD is not part of this draft |
+| Modeling | [Final ERD](../output/pdf/Hair_Fix_Salon_Final_ERD.pdf), [editable sources](erd/README.md) | ODS, temporal, warehouse and reporting; baseline 4178427 |
 | Source control | Git | Scripts, service, and these Markdown documents |
-| Evidence | `performance/latest.json`, captured 2026-12-10 | Index plans on the large seed |
+| Evidence | [Latest verification](FINAL_INTEGRITY_FIXES.md), scale JSON and performance/latest.json | December 14 regression and corrected v2 fixture |
 
 ## 4. Architecture and scope
 
@@ -61,7 +61,7 @@ flowchart LR
 
 ## 5. Entity-relationship design
 
-The midterm drawing in `MidtermDocs/ERDiagramHairSalon.pdf` is the historical operational diagram. This draft does not replace it. The relationships below match the current SQL.
+Use the [final ERD](../output/pdf/Hair_Fix_Salon_Final_ERD.pdf). The midterm drawing is historical. Solid links are declared FKs, dashed links are logical relationships and dotted links are data flow. Temporal source identities and warehouse fact links are not enforced FKs. The ERD covers 32 ODS, 13 warehouse and 7 reporting tables; the following inventory is abbreviated.
 
 | Entity | Purpose | Primary key | Important relationships |
 | --- | --- | --- | --- |
@@ -80,6 +80,8 @@ The midterm drawing in `MidtermDocs/ERDiagramHairSalon.pdf` is the historical op
 | AppointmentHistory | Event note, including a correction | HistoryID | One appointment |
 | PaymentMethod | Lookup | PaymentMethodID | Many payments |
 | PaymentTransaction | Charge or refund | TransactionID | One appointment, method, and recording account |
+| AppointmentInterval | Transactionally maintained occupied intervals; no declared FK | AppointmentID | Logical appointment/customer/staff keys; migration 007 |
+| EtlReceipt | Acknowledged source versions | ConsumerID, SourceObject, VersionID | Logical delivery identity |
 | WebSession | Server session | SessionHash | One account |
 | ScreenDefinition | Generated screen | ScreenKey | Many indicators |
 | INDICATOR | Field on a screen | ScreenKey, FieldKey | Many values |
@@ -135,6 +137,8 @@ PaymentTransaction(TransactionID PK, AppointmentID FK, Amount, TransactionType,
                    PaymentMethodID FK, PaymentStatus, TransactionDate,
                    RecordedByUserID FK -> UserAccount, CreatedAt, ExternalReference)
 WebSession(SessionHash PK, UserID FK, CsrfToken, AuthVersion, CreatedAt, ExpiresAt)
+AppointmentInterval(AppointmentID PK, CustomerID, StaffID, StartDateTime, EndDateTime)
+EtlReceipt(ConsumerID, SourceObject, VersionID, DeliveredAt, PK(ConsumerID, SourceObject, VersionID))
 SchemaVersion(Version PK, ScriptName, Checksum, AppliedAt, GitCommit)
 ```
 
@@ -194,7 +198,7 @@ Rules: FR-25, FR-26, SEC-08, SEC-09, BR-20.
 
 ### Warehouse
 
-`DimCustomer`, `DimStaff`, and `DimService` use Type 2 columns. `DimLocation` and `DimAppointmentStatus` use Type 1. Every warehouse row stores SourceSystem, LoadedAt, and SourceUpdatedAt. `FactPayment.CostAmount` is unused so recognized cost is not counted twice. `EtlRun` stores start, end, status, extracted, inserted, updated, rejected, and error text. `RawChange` stages a source version before the dimension and fact merge.
+`DimCustomer`, `DimStaff`, and `DimService` use Type 2 columns. `DimLocation` and `DimAppointmentStatus` use Type 1. Warehouse dimension and fact rows store SourceSystem, LoadedAt, and SourceUpdatedAt; control tables use their own schemas. `FactPayment.CostAmount` is unused so recognized cost is not counted twice. `EtlRun` stores start, end, status, extracted, inserted, updated, rejected, and error text. `RawChange` stages a source version before the dimension and fact merge.
 
 Rules: FR-27, BR-24.
 
@@ -219,7 +223,7 @@ The warehouse star schema is a derived copy for reporting. It is not the normali
 | BR-01 | Primary keys on the operational and warehouse tables | Insert rows and read distinct identifiers |
 | BR-04, BR-14, BR-15 | Payment foreign keys, `chk_Payment_Positive`, type and status checks, `uq_Payment_ExternalReference` | T-04, T-05 |
 | BR-07, BR-23 | `chk_Appointment_TimeRange`, `chk_StaffSchedule_TimeRange` with EndTime > StartTime | T-11 |
-| BR-11, BR-12, BR-14 | `sp_BookAppointment` locks customer and staff in a fixed order, then reads current overlapping rows | T-02, T-03 |
+| BR-11, BR-12, FR-14 | Procedures and migration 007 trigger guards lock customer/staff and check AppointmentInterval; cancellations release it and no-shows retain it | T-02, T-03; direct-write/final-fixes suites |
 | BR-13 | `AppointmentStatusTransition` and `sp_ApplyStatusChange` | T-06 |
 | BR-10 | `sp_BookAppointment` and the before-insert cost trigger write BookedCost once | T-12 |
 | BR-16 to BR-18 | Reporting SQL over warehouse facts | T-13 |
@@ -228,7 +232,11 @@ The warehouse star schema is a derived copy for reporting. It is not the normali
 | BR-24 | `EtlReceipt` advances after the DuckDB commit. `ACK_PENDING` is retryable | T-14 |
 | FR-29 | `npm run seed:large` | Isolated 100,000-appointment load |
 
-A failed procedure rolls the operational transaction back. The ETL acknowledgement is withheld when the warehouse transaction does not commit.
+Migration 007 maintains AppointmentInterval in the same transaction; the runtime account cannot edit it. Migration 008 locks the payment appointment, uses the unique reference constraint to resolve duplicate races, maps duplicates to business errors and preserves genuine deadlock errors. Not all possible deadlocks are eliminated.
+
+Setup checks all applied migration checksums before pending scripts and uses a named lock. Changed or unknown scripts stop setup. Back up and stop writers before upgrading; MySQL DDL is not fully transactional. Repeat setup/checksum tests passed, but interrupted populated-upgrade recovery and backup restore remain open.
+
+A failed procedure rolls back its controlled work using its transaction/savepoint handlers. The ETL acknowledgement is withheld when the warehouse transaction does not commit.
 
 ## 10. Database objects and SQL design
 
@@ -250,7 +258,7 @@ A failed procedure rolls the operational transaction back. The ETL acknowledgeme
 | Index | idx_Schedule_StaffDateTime, idx_Schedule_StaffDayTime | Availability | FR-08 |
 | Reporting table | QuarterlyRegion, ServiceVolume, OutcomeRates, StaffUtilization, RefreshStatus | BI reads | FR-28, RQ-05 to RQ-08 |
 
-Application routes that implement the GUI requirements:
+Application routes (not every route has a delivered browser form):
 
 | Route | Behavior |
 | --- | --- |
@@ -261,8 +269,9 @@ Application routes that implement the GUI requirements:
 | GET /api/v1/appointments | Paged appointments in the caller's scope |
 | POST /api/v1/appointments | Calls sp_BookAppointment |
 | PATCH /api/v1/appointments/:id/status | Allowed status change |
-| PATCH /api/v1/appointments/:id/reschedule | Calls the reschedule procedure |
+| PATCH /api/v1/appointments/:id/reschedule | Calls the reschedule procedure; no browser form delivered |
 | GET /api/v1/metadata/screens/:screenKey | Metadata the role may see |
+| GET /api/v1/audit | Staff/admin temporal search with server scope and bounded pages |
 | GET /api/health | Service and database health |
 
 `server/validation.js` accepts limit 1 through 100, default 25, and offset 0 through 1,000,000. Each page is a separate SQL statement with LIMIT and OFFSET. The order uses the business time and the identifier as the tie-breaker. The drill-down total uses the same predicate as the dashboard card.
@@ -282,15 +291,9 @@ Commands: `npm start` runs the service. `npm run intraday` runs one warehouse sw
 | RQ-08 | Staff utilization | StaffUtilization | Completed minutes over available minutes | Utilization percent |
 | RQ-09 | Performance plans | Appointment, PaymentTransaction | MySQL 8 EXPLAIN ANALYZE | Plans below |
 
-Performance evidence from `performance/latest.json`, MySQL 8.4.11, run 2026-12-10, on the 100,000-appointment seed:
+Current performance evidence is linked in [latest verification](FINAL_INTEGRITY_FIXES.md). The [v2 scale check](evidence/final-integrity-20261214/scale.json) measured 100,000 seeded appointments, zero staff/customer conflicts, zero seed schedule violations and zero interval-projection mismatches. At offset 33,140 a populated page returned 100 rows in approximately 13.9 ms using idx_Web_LocationStartID. These are local SQL measurements, not browser or production guarantees.
 
-| Query | Access | Rows examined | Observed time |
-| --- | --- | --- | --- |
-| Daily appointments by location | Covering index scan on idx_Web_LocationStartID, then a temporary aggregate and sort | About 100,459 index rows, 9,240 after the date filter | About 60.7 ms for the sort |
-| Payment revenue by date | Index range scan on idx_Web_PaymentStatusDateID for Succeeded and the date range | About 18,262 estimated, 10,022 actual | About 29.7 ms for the sort |
-| Deep page, limit 100 offset 90000, location 1 | Index lookup on idx_Web_LocationStartID | About 33,787 actual rows walked | About 58.2 ms, and 0 rows returned at that offset for location 1 |
-
-The invisible-index comparison is: save this JSON, mark one nonessential index invisible on an isolated copy, rerun, and restore the index. Eight relevant indexes were recorded. A production page past a deep offset should continue from the last `(StartDateTime, AppointmentID)` instead of a larger OFFSET.
+The December 10 offset-90,000 result returned zero rows and is historical. The corrected performance script chooses a populated offset. Invisible-index comparisons and production keyset paging remain optional follow-ups, not completed claims.
 
 ## 12. Security, privacy, and recovery
 
@@ -308,33 +311,39 @@ The invisible-index comparison is: save this JSON, mark one nonessential index i
 
 ## 13. Test plan and acceptance criteria
 
+Actual notes refer to the December 14 suites in [final traceability](FINAL_TRACEABILITY.md). T-IDs group design scenarios, not separate executions. They do not imply complete manual acceptance.
+
 | Test ID | Requirement or rule | Test action | Expected result | Actual result |
 | --- | --- | --- | --- | --- |
-| T-01 | FR-01, SEC-01 | Sign in as the seeded customer, stylist, and administrator with email and password | Each response carries the role stored on that account | |
-| T-02 | FR-11, BR-11 | Book two appointments for the same stylist and overlapping interval, and one pair that only touches at an endpoint | The overlap is rejected. The touching pair is stored. A no-show still blocks the interval. A cancellation does not | |
-| T-03 | FR-12, BR-12 | Book two overlapping appointments for the same customer with different stylists | The second booking is rejected | |
-| T-04 | FR-15, FR-16, BR-14 | Record a succeeded charge with a positive amount. Insert amount 0 and an unknown appointment | The valid charge is stored. The invalid inserts are rejected | |
-| T-05 | BR-15 | Send two payments with the same external reference, including two concurrent calls | One payment is stored. The second returns a business duplicate error | |
-| T-06 | FR-13, FR-14, BR-13 | Apply an allowed status transition and a transition that is not stored for that role | The allowed change is stored. The other is rejected | |
-| T-07 | FR-18, SEC-05, BR-22 | From a customer session, call an administrator route and submit `role: admin` | The service rejects the request, normally with HTTP 403, and the role is unchanged | |
-| T-08 | FR-19, SEC-03 | As a customer, read or cancel another customer's appointment | The service rejects the request and does not return that appointment | |
-| T-09 | FR-25, SEC-09 | Update a core row through a procedure and through direct SQL | `vw_TemporalAudit` shows the actor, time, attribute, old value, and new value | |
-| T-10 | FR-26, BR-20 | Call `sp_AddAppointmentCorrection` as an administrator, then attempt to change a history row | A correction event is appended. The prior history row remains | |
-| T-11 | BR-07, BR-23 | Insert a schedule row whose end is not after its start | The check rejects the row | |
-| T-12 | BR-10, BR-17 | Book an appointment, change the later service cost, and compare booked cost | Booked cost is unchanged. Only a Completed visit recognizes that cost | |
-| T-13 | FR-28, RQ-05, BR-16, BR-18 | Run the quarterly region query after a known charge, refund, failed payment, and completed visit | Profit equals succeeded charges minus succeeded refunds minus completed booked cost, by region and appointment quarter | |
-| T-14 | FR-27, BR-24 | Run the intraday load, change one appointment or payment, run it again, and replay a committed run | The second run loads the new version. The replay does not insert a second fact. A post-commit receipt failure stays ACK_PENDING and can be retried | |
-| T-15 | FR-20, FR-21, RQ-02 | Open one dashboard metric and page its drill-down | The metric value equals the drill-down total. Offsets 0, 25, and 50 are separate requests | |
-| T-16 | FR-23, FR-24 | Change an INDICATOR label or rule and submit an invalid value | The refreshed form shows the metadata change without an HTML edit. The server rejects the invalid value | |
-| T-17 | FR-29, RQ-09 | On an isolated database, run the large seed and `npm run test:performance` | The run writes the three plans, selected indexes, and times | |
+| T-01 | FR-01, SEC-01 | Sign in as the seeded customer, stylist, and administrator with email and password | Each response carries the role stored on that account | Related integration login cases passed. |
+| T-02 | FR-11, BR-11 | Book two appointments for the same stylist and overlapping interval, and one pair that only touches at an endpoint | The overlap is rejected. The touching pair is stored. A no-show still blocks the interval. A cancellation does not | Related integrity/final-fixes policy cases passed. |
+| T-03 | FR-12, BR-12 | Book two overlapping appointments for the same customer with different stylists | The second booking is rejected | Related customer-conflict cases passed. |
+| T-04 | FR-15, FR-16, BR-14 | Record a succeeded charge with a positive amount. Insert amount 0 and an unknown appointment | The valid charge is stored. The invalid inserts are rejected | Related original20/integrity constraints passed. |
+| T-05 | BR-15 | Send two payments with the same external reference, including two concurrent calls | One payment is stored. The second returns a business duplicate error | Migration 008: 30 concurrent-reference rounds passed. |
+| T-06 | FR-13, FR-14, BR-13 | Apply an allowed status transition and a transition that is not stored for that role | The allowed change is stored. The other is rejected | Related original20/integration/workflow cases passed. |
+| T-07 | FR-18, SEC-05, BR-22 | From a customer session, call an administrator route and submit `role: admin` | The service rejects the request, normally with HTTP 403, and the role is unchanged | Integration passed: forged fields 400; forbidden role 403. |
+| T-08 | FR-19, SEC-03 | As a customer, read or cancel another customer's appointment | The service rejects the request and does not return that appointment | Related integration ownership cases passed. |
+| T-09 | FR-25, SEC-09 | Update a core row through a procedure and through direct SQL | `vw_TemporalAudit` shows the actor, time, attribute, old value, and new value | Audit passed selected entities/actions; not every column of all tables. |
+| T-10 | FR-26, BR-20 | Call `sp_AddAppointmentCorrection` as an administrator, then attempt to change a history row | A correction event is appended. The prior history row remains | Correction/immutability SQL cases passed; no entry GUI. |
+| T-11 | BR-07, BR-23 | Insert a schedule row whose end is not after its start | The check rejects the row | Original20 range check passed; full schedule policy coverage open. |
+| T-12 | BR-10, BR-17 | Book an appointment, change the later service cost, and compare booked cost | Booked cost is unchanged. Only a Completed visit recognizes that cost | Region-cost cases passed; cross-quarter acceptance open. |
+| T-13 | FR-28, RQ-05, BR-16, BR-18 | Run the quarterly region query after a known charge, refund, failed payment, and completed visit | Profit equals succeeded charges minus succeeded refunds minus completed booked cost, by region and appointment quarter | Warehouse-final reconciliation passed; manual accounting sign-off open. |
+| T-14 | FR-27, BR-24 | Run the intraday load, change one appointment or payment, run it again, and replay a committed run | The second run loads the new version. The replay does not insert a second fact. A post-commit receipt failure stays ACK_PENDING and can be retried | ETL/recovery/replay passed; unattended schedule unverified. |
+| T-15 | FR-20, FR-21, RQ-02 | Open one dashboard metric and page its drill-down | The metric value equals the drill-down total. Offsets 0, 25, and 50 are separate requests | Tasks456/browser paging and metrics passed. |
+| T-16 | FR-23, FR-24 | Change an INDICATOR label or rule and submit an invalid value | The refreshed form shows the metadata change without an HTML edit. The server rejects the invalid value | Tasks456/browser metadata changes and validation passed. |
+| T-17 | FR-29, RQ-09 | On an isolated database, run the large seed and `npm run test:performance` | The run writes the three plans, selected indexes, and times | V2 seed/scale passed; performance script separately executed. |
+
+| T-18 | FR-30 | Search a known appointment in the browser audit screen | Actor, time, attributes and periods match SQL; unauthorized customer rejected | Audit API passed; manual browser journey MAN-01 pending |
 
 ## 14. Requirement traceability
+
+[Final traceability](FINAL_TRACEABILITY.md) maps every final FR ID to executable evidence and distinguishes historical MID-FR IDs. This grouped design map is not blanket test approval.
 
 | Functional requirement | Tables or routes | Constraints or objects | File to check | Test |
 | --- | --- | --- | --- | --- |
 | FR-01 to FR-09 | Role, UserAccount, Customer, Staff, Location, Service, ServiceCost, StaffService, StaffSchedule, AppointmentStatus, AppointmentStatusTransition | Primary keys, foreign keys, checks | `schema/tables.sql`, `schema/checks.sql` | T-01, T-11 |
-| FR-10 to FR-14 | Appointment | sp_BookAppointment, sp_RescheduleAppointment, sp_ApplyStatusChange | `schema/procedures.sql` | T-02, T-03, T-06 |
-| FR-15, FR-16 | PaymentTransaction | Payment checks and sp_RecordPayment | `schema/migrations/005_integrity.sql` | T-04, T-05 |
+| FR-10 to FR-14 | Appointment | sp_BookAppointment, sp_RescheduleAppointment, sp_ApplyStatusChange | `schema/migrations/005_integrity.sql`, `schema/migrations/006_salon_time.sql`, `schema/migrations/007_booking_guards.sql` | T-02, T-03, T-06 |
+| FR-15, FR-16 | PaymentTransaction | Payment checks and sp_RecordPayment | `schema/migrations/005_integrity.sql`, `schema/migrations/008_payment_lock.sql` | T-04, T-05 |
 | FR-17, FR-18 | WebSession | Login, cookie, rejectIdentityFields, allow() | `server/auth.js`, `server/app.js`, `schema/migrations/001_web_sessions.sql` | T-01, T-07 |
 | FR-19 | Appointment scope | Server scope and procedure actor checks | `server/dashboard.js`, `schema/security.sql` | T-08 |
 | FR-20, FR-21 | Dashboard and drill-down | metricLabels and metricSpec | `server/dashboard.js`, `server/drilldown.js` | T-15 |
@@ -343,9 +352,12 @@ The invisible-index comparison is: save this JSON, mark one nonessential index i
 | FR-25, FR-26 | Version tables, vw_TemporalAudit, AppointmentHistory | Temporal triggers, sp_AddAppointmentCorrection | `schema/migrations/003_temporal_history.sql`, `schema/migrations/005_integrity.sql` | T-09, T-10 |
 | FR-27 | DuckDB star, EtlControl, EtlRun, RawChange | Intraday load and receipts | `warehouse/star.sql`, `warehouse/etl.js`, `scripts/intraday.js` | T-14 |
 | FR-28 | QuarterlyRegion and the other reporting tables | power-bi-pull.sql | `reporting/power-bi-pull.sql`, `TASKS_9_README.md` | T-13 |
+| FR-30 | audit.html, GET /api/v1/audit | Temporal view, server scope, pagination | `server/audit.js`, `hair-fix-salon-site/assets/audit.js` | T-18, MAN-01 |
 | FR-29, RQ-09 | Large seed and plans | EXPLAIN ANALYZE output | `scripts/seed-scale.js`, `performance/latest.json` | T-17 |
 | SEC-01 to SEC-10 | Roles, grants, session | security.sql and auth middleware | `schema/security.sql`, `server/auth.js` | T-01, T-07, T-08 |
 | BR-16 to BR-18 | Reporting calculations | Succeeded payments and completed booked cost | `TASKS_9_README.md`, `TASKS_10_16_README.md` | T-13 |
 | BR-23 | Lunch gap and same-day schedule | Seed availability and EndTime check | `scripts/seed-scale.js`, `schema/checks.sql` | T-11 |
+
+Delivered browser scope is login, booking, status/cancellation, dashboards, drill-down and audit search. Rescheduling is API/procedure-only. Payment entry, schedule maintenance and correction entry use SQL procedures. Full profile/staff/service maintenance GUIs are not delivered. The Reports page provides instructions, not live warehouse figures; reporting queries are the BI-style pull.
 
 Deployment for a teammate follows the root README and `TASKS_10_16_README.md`: install dependencies, apply the operational build and migrations, create the warehouse, configure the ETL account, start the service, and run the intraday command. Secrets, `.env`, DuckDB runtime files, and database dumps stay out of the repository.

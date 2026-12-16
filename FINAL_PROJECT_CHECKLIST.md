@@ -58,8 +58,8 @@ Tasks 4–6 tested implementation: [c7350bc](https://github.com/Koautl/-database
 | 14–16 | Payment, booking and audit integrity | Robert | Implemented/tested; direct-write guards and 30 payment races passed | [Integrity follow-up](docs/FINAL_INTEGRITY_FIXES.md) |
 | 17 | Time-zone and workflow cleanup | Yaswanth Gosukonda | Time-zone changes implemented; workflow cleanup remains partial | Migration 006; unchecked items in section 17 remain open |
 | 18 | Versioning and migration support | Yaswanth Gosukonda | Implemented; final tag still open | [Schema history](docs/SCHEMA_HISTORY.md); checksum safety strengthened in this follow-up |
-| 19 | Final FRD | Yaswanth Gosukonda | Draft merged; final review remains | [FRD](docs/Hair_Fix_Salon_FRD.md), merged PR #7; audit-query-screen requirement and requirement-ID reconciliation still needed |
-| 20 | Final TDD | Yaswanth Gosukonda | Draft merged; evidence/current-fix reconciliation remains | [TDD](docs/Hair_Fix_Salon_TDD.md), merged PR #7; actual-results cells remain blank |
+| 19 | Final FRD | Team | Reconciled December 15; team acceptance remains | [FRD](docs/Hair_Fix_Salon_FRD.md); explicit audit screen, interface limits and final-ID crosswalk added |
+| 20 | Final TDD | Team | Reconciled through migrations 001–008; final sign-off remains | [TDD](docs/Hair_Fix_Salon_TDD.md); actual evidence references and manual limitations recorded |
 | 21 | Final ODS and warehouse/reporting ERDs | Team | Final PDF and editable sources added; static SQL coverage verified | [Final ERD and verification](docs/erd/README.md), SQL baseline 4178427 |
 | 22 | Test rerun and evidence | Robert | Candidate passed; exact final-tag sign-off still open | [December 14 follow-up](docs/FINAL_INTEGRITY_FIXES.md): all 14 groups and 20 original cases passed; direct-write and v2 scale-quality failures resolved |
 | 23 | Requirement traceability | Robert | Implemented: final-document reconciliation pending | [FR-01–25 and FNL-01–16 matrix](docs/FINAL_TRACEABILITY.md), including failed/partial/open requirements |
@@ -413,7 +413,7 @@ The original ODS had one location and no cost model, so it could not produce mea
 
 ### 19. Functional Requirements Document
 
-Reviewed December 14 against merged commit `40bc286` (PR #7). Draft exists; retained midterm PDFs are historical. This is not a claim that all final acceptance is complete. The new draft reuses FR identifiers with different meanings, so task 23 needs a final-to-midterm ID crosswalk.
+Reconciled December 15 against source baseline 4178427. The current FRD supersedes midterm scope; old PDFs remain historical. Final FR-01–FR-30 and historical MID-FR-01–MID-FR-25 are mapped in final traceability. Team acceptance remains pending.
 
 - [ ] Replace the September midterm FRD with a final version.
 - [x] Add functional requirements for the application service and authenticated sessions.
@@ -422,7 +422,7 @@ Reviewed December 14 against merged commit `40bc286` (PR #7). Draft exists; reta
 - [x] Add server-side paged grids.
 - [x] Add workflow-generated controls and INDICATOR/VALUE-generated screens and validations.
 - [ ] Add the temporal audit history and audit query screen.
-- [x] Document temporal history; the draft's review note deliberately excludes the audit-screen requirement, which still needs inclusion.
+- [x] Document temporal history and the required audit query screen (FR-30); manual audit-screen acceptance remains pending.
 - [x] Add the columnar warehouse, incremental intraday load, watermarks, and reporting database.
 - [x] Add quarterly revenue/profit by region and define the calculations.
 - [x] Add data-volume and performance requirements.
@@ -431,7 +431,7 @@ Reviewed December 14 against merged commit `40bc286` (PR #7). Draft exists; reta
 
 ### 20. Technical Design Document
 
-The merged Markdown draft covers the design areas below. Final approval still needs the new migrations 007–008, current performance/test evidence, the audit-screen/API details, and consistent requirement IDs. Leave the teammate's draft editable; do not silently call blank actual-results cells passed.
+The current Markdown design includes migrations 007–008, corrected scale evidence, audit-screen/API scope, and consistent final requirement IDs. T-scenarios reference related executed suites without claiming full scenario coverage. Final approval and the live rehearsal remain pending.
 
 - [ ] Replace the October midterm TDD with a final version.
 - [x] Add an architecture diagram showing `ODS -> App Service -> GUI` and `ODS -> Incremental ETL -> Columnar DW -> Reporting DB`.

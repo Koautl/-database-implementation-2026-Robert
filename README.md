@@ -4,6 +4,10 @@ Files include work for Midterm Project by Robert Martinez-Olivera and Yaswanth G
 
 Final project ERD: [PDF](output/pdf/Hair_Fix_Salon_Final_ERD.pdf) | [editable sources and verification](docs/erd/README.md). Covers the ODS, temporal history, warehouse, and reporting schemas on a white background.
 
+Current final submission documents: [FRD](docs/Hair_Fix_Salon_FRD.md), [TDD](docs/Hair_Fix_Salon_TDD.md), [testing plan](docs/FINAL_TESTING_PLAN.md), [final-ID traceability and actual evidence](docs/FINAL_TRACEABILITY.md). Midterm PDFs and earlier failed runs are historical. Final team acceptance and rehearsal remain pending.
+
+Browser scope: booking, status/cancellation, dashboards, drill-down and audit search. Rescheduling is API/procedure-only; payment entry and correction notes use SQL procedures. The administrator Reporting guide explains `npm run intraday` and `npm run reporting:pull`; it does not display fictional or live warehouse totals.
+
 ## Final project: operational website milestone
 
 Tasks 1–3 add a Node.js application service, authenticated sessions with server-side roles, and live MySQL dashboards using the existing frontend.

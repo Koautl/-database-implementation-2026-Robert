@@ -91,7 +91,7 @@ Record the tester, date, commit and evidence for each before marking it passed:
 - MAN-02: Both teammates rehearse the two live flows from the same candidate. Use fictional service payments; do not imply a real card processor exists.
 - MAN-03: Confirm refund/appointment quarter attribution against the final FRD. Current reporting is appointment-quarter based; cross-quarter accounting acceptance remains open.
 - MAN-04: Reproduce setup on the presentation machine; verify timezone/DST boundaries, missing-zone failure and any production HTTPS claim separately.
-- MAN-05: Test populated upgrades/checksum mismatch and backup restore before claiming those are verified.
+- MAN-05: December 14 final-fixes verified checksum mismatch rejection and repeat setup preservation. Interrupted populated-upgrade recovery and backup restore remain unverified; do not claim those passed.
 - MAN-06: Confirm all promised profile/service/staff maintenance screens and report date filters are implemented. Do not substitute prototype pages for real actions.
 
 ## Release gate
