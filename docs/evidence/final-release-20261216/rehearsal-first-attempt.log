@@ -1,0 +1,27 @@
+Browser tasks 4–6: MySQL 8.4.11; fixture date 2082-01-11; Node v22.14.0
+PASS B01: separate requests offset=0,25,50; 25/25/16 rows; last-page navigation disabled
+PASS B02: no-show and payment drill-downs, exact contributions, filters preserved, sort resets page
+PASS B03: stale response ignored when filters change; empty-state grid
+PASS B04: failed request shows retry; retry reloads from server
+PASS B05: narrow-screen layout has no whole-page overflow
+PASS B06: changing INDICATOR label/required/length and VALUE active flag regenerates form without HTML edits
+{"runId":"0d64d87f-ba49-4ad4-9db0-567dd35845c4","status":"SUCCESS","extracted":109,"inserted":109,"updated":0,"reconciliation":{"appointments":227,"payments":60,"netRevenue":630}}
+{"reportingDatabase":"/tmp/hfs-release-20261216/reporting/hair_fix_reporting.duckdb","from":"2082-01-11","to":"2082-01-11","quarterly":[{"CalendarYear":2082,"CalendarQuarter":1,"Region":"Northeast","Revenue":125,"RecognizedCost":22,"Profit":103,"Appointments":66}]}
+REHEARSAL baseline loaded for appointment date 2082-01-11
+PASS B07: generated customer booking saved to MySQL; generated workflow requires reason and persists cancellation
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"title":"Temporal audit","columns":[{"key":"entityType","label":"Entity"},{"key":"entityId","label":"Entity ID"},{"key":"changeTime","label":"Change time (UTC)"},{"key":"changedBy","label":"Changed by"},{"key":"action","label":"Action"},{"key":"attributeName","label":"Attribute"},{"key":"oldValue","label":"Old value"},{"key":"newValue","label":"New value"},{"key":"validFrom","label":"Valid from (UTC)"},{"key":"validTo","label":"Valid to (UTC)"}],"items":[],"totalCount":0,"limit":25,"offset":0,"hasMore":false,"filters":{"entityType":"Appointment","entityId":"247","from":null,"to":null,"action":null,"attribute":"StatusID","changedBy":null},"scope":"Administrator","refreshedAt":"2026-12-16T14:00:18.657Z"}
+    at auditAs (file:///tmp/hfs-release-20261216/test-artifacts/rehearsal.mjs:158:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///tmp/hfs-release-20261216/test-artifacts/rehearsal.mjs:165:15 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.14.0

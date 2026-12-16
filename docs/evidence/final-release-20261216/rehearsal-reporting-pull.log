@@ -1,0 +1,84 @@
+
+> hair-fix-salon@0.2.0 reporting:pull
+> node --env-file-if-exists=.env scripts/reporting-pull.js
+
+SELECT CalendarYear,CalendarQuarter,Region,Revenue,RecognizedCost,Profit,Appointments
+FROM QuarterlyRegion ORDER BY CalendarYear,CalendarQuarter,Region
+[
+  {
+    "CalendarYear": 2105,
+    "CalendarQuarter": 3,
+    "Region": "Northeast",
+    "Revenue": 132,
+    "RecognizedCost": 22,
+    "Profit": 110,
+    "Appointments": 67
+  }
+]
+SELECT Region,ServiceName,Appointments,CompletedAppointments FROM ServiceVolume ORDER BY Region,Appointments DESC,ServiceName
+[
+  {
+    "Region": "Northeast",
+    "ServiceName": "Haircut",
+    "Appointments": 67,
+    "CompletedAppointments": 1
+  }
+]
+SELECT Region,CalendarYear,CalendarQuarter,Appointments,Cancelled,NoShows,CancellationRate,NoShowRate
+FROM OutcomeRates ORDER BY CalendarYear,CalendarQuarter,Region
+[
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2105,
+    "CalendarQuarter": 3,
+    "Appointments": 67,
+    "Cancelled": 62,
+    "NoShows": 1,
+    "CancellationRate": 92.54,
+    "NoShowRate": 1.49
+  }
+]
+SELECT StaffID,StaffName,Region,CalendarYear,CalendarQuarter,AvailableMinutes,CompletedMinutes,CompletedUtilizationPercent
+FROM StaffUtilization ORDER BY CalendarYear,CalendarQuarter,Region,StaffID
+[
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2105,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 540,
+    "CompletedMinutes": 45,
+    "CompletedUtilizationPercent": 8.33
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2105,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 540,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2105,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 540,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  }
+]
+SELECT * FROM RefreshStatus
+[
+  {
+    "ReportingRefreshedAt": "2026-12-16T14:01:03.560Z",
+    "WarehouseRunID": "4d1abae1-77d9-4e19-bfb3-3f55bfb27bda",
+    "WarehouseLoadedAt": "2026-12-16T09:01:03.214Z",
+    "FromDate": "2105-08-28T00:00:00.000Z",
+    "ThroughDate": "2105-08-28T00:00:00.000Z"
+  }
+]

@@ -1,5 +1,7 @@
 # Hair Fix Salon Final Project Checklist
 
+December 16 update: cleanup and ERD are merged. [Exact merged-version verification and linked rehearsal](docs/FINAL_RELEASE_REHEARSAL.md) passed all 14 regression groups on 179783f, plus the browser appointment → audit → warehouse/reporting journey. This is technical execution evidence, not the teammates' presentation sign-off. Large-scale evidence remains the December 14 run.
+
 **Team:** Robert Martinez-Olivera and Yaswanth Gosukonda  
 **Course:** Database Systems Implementation, 01:198:437:01  
 **Baseline review date:** December 5, 2026<br>

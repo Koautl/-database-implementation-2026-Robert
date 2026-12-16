@@ -1,5 +1,7 @@
 # -database-implementation-2026-Robert
 Course work for Database Implementation.”
+
+Latest verification: [December 16 merged-commit regression and linked technical rehearsal](docs/FINAL_RELEASE_REHEARSAL.md). All 14 groups passed on commit 179783f; the same browser appointment was verified in audit and warehouse reporting. Two-person presentation sign-off remains separate.
 Files include work for Midterm Project by Robert Martinez-Olivera and Yaswanth Gosukonda
 
 Final project ERD: [PDF](output/pdf/Hair_Fix_Salon_Final_ERD.pdf) | [editable sources and verification](docs/erd/README.md). Covers the ODS, temporal history, warehouse, and reporting schemas on a white background.

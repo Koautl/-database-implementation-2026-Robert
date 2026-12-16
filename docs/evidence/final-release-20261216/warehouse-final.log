@@ -1,0 +1,36 @@
+TAP version 13
+# {"runId":"b5c88838-cca9-4eb1-942f-dc0499dc939e","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":158,"payments":25,"netRevenue":485}}
+# {"runId":"87e38e1c-cfb7-4c86-83c4-0053436f8542","status":"SUCCESS","extracted":1,"inserted":1,"updated":0,"reconciliation":{"appointments":158,"payments":25,"netRevenue":485}}
+# {"runId":"8b34a862-5e94-4d99-94c7-58bba4b988cf","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":158,"payments":25,"netRevenue":485}}
+# Subtest: WH-REC-01 pending delta rolls back before commit; retry loads once
+ok 1 - WH-REC-01 pending delta rolls back before commit; retry loads once
+  ---
+  duration_ms: 1657.121891
+  ...
+# {"runId":"b3a43770-3354-485c-9306-8b3b76694fd3","status":"SUCCESS","extracted":1,"inserted":0,"updated":0,"reconciliation":{"appointments":158,"payments":25,"netRevenue":485}}
+# {"runId":"484a40e4-6755-4c0b-8ccc-45ce6a8139db","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":158,"payments":25,"netRevenue":485}}
+# Subtest: WH-REC-02 committed but unacknowledged delta replays without duplication
+ok 2 - WH-REC-02 committed but unacknowledged delta replays without duplication
+  ---
+  duration_ms: 1366.956249
+  ...
+# Subtest: WH-SEC-01 ETL account cannot write business records or execute payment routine
+ok 3 - WH-SEC-01 ETL account cannot write business records or execute payment routine
+  ---
+  duration_ms: 5.372392
+  ...
+# {"reportingDatabase":"/tmp/hfs-release-20261216/reporting/hair_fix_reporting.duckdb","from":"2025-01-01","to":"2027-12-31","quarterly":[{"CalendarYear":2026,"CalendarQuarter":3,"Region":"Southeast","Revenue":95,"RecognizedCost":63,"Profit":32,"Appointments":2},{"CalendarYear":2026,"CalendarQuarter":4,"Region":"Midwest","Revenue":25,"RecognizedCost":0,"Profit":25,"Appointments":3},{"CalendarYear":2026,"CalendarQuarter":4,"Region":"Northeast","Revenue":45,"RecognizedCost":18,"Profit":27,"Appointments":6}]}
+# Subtest: WH-RPT-01 report agrees with independent ODS region/quarter aggregation
+ok 4 - WH-RPT-01 report agrees with independent ODS region/quarter aggregation
+  ---
+  duration_ms: 168.67291
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3523.798324

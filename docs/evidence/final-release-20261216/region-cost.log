@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: locations keep an explicit region in more than one region
+ok 1 - locations keep an explicit region in more than one region
+  ---
+  duration_ms: 29.110816
+  ...
+# Subtest: booked cost uses the service cost effective at the appointment start
+ok 2 - booked cost uses the service cost effective at the appointment start
+  ---
+  duration_ms: 4.463273
+  ...
+# Subtest: a later service cost does not rewrite historical booked cost
+ok 3 - a later service cost does not rewrite historical booked cost
+  ---
+  duration_ms: 18.158089
+  ...
+# Subtest: an insert without booked cost snapshots the effective cost
+ok 4 - an insert without booked cost snapshots the effective cost
+  ---
+  duration_ms: 7.236304
+  ...
+# Subtest: seeded appointments match the region profit rules
+ok 5 - seeded appointments match the region profit rules
+  ---
+  duration_ms: 5.743783
+  ...
+# Subtest: booking procedure stores the effective service cost
+ok 6 - booking procedure stores the effective service cost
+  ---
+  duration_ms: 2.458
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234.737266
