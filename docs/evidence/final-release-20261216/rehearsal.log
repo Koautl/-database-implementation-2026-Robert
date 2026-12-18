@@ -1,0 +1,17 @@
+Browser tasks 4–6: MySQL 8.4.11; fixture date 2105-08-28; Node v22.14.0
+PASS B01: separate requests offset=0,25,50; 25/25/16 rows; last-page navigation disabled
+PASS B02: no-show and payment drill-downs, exact contributions, filters preserved, sort resets page
+PASS B03: stale response ignored when filters change; empty-state grid
+PASS B04: failed request shows retry; retry reloads from server
+PASS B05: narrow-screen layout has no whole-page overflow
+PASS B06: changing INDICATOR label/required/length and VALUE active flag regenerates form without HTML edits
+{"runId":"574dd1ef-6951-498c-88d4-fb38e5ff6e25","status":"SUCCESS","extracted":78,"inserted":78,"updated":0,"reconciliation":{"appointments":295,"payments":65,"netRevenue":745}}
+{"reportingDatabase":"/tmp/hfs-release-20261216/reporting/hair_fix_reporting.duckdb","from":"2105-08-28","to":"2105-08-28","quarterly":[{"CalendarYear":2105,"CalendarQuarter":3,"Region":"Northeast","Revenue":125,"RecognizedCost":22,"Profit":103,"Appointments":66}]}
+REHEARSAL baseline loaded for appointment date 2105-08-28
+PASS B07: generated customer booking saved to MySQL; generated workflow requires reason and persists cancellation
+{"runId":"9c92ad81-4304-4720-a505-1726da491195","status":"SUCCESS","extracted":3,"inserted":3,"updated":0,"reconciliation":{"appointments":296,"payments":66,"netRevenue":752}}
+{"reportingDatabase":"/tmp/hfs-release-20261216/reporting/hair_fix_reporting.duckdb","from":"2105-08-28","to":"2105-08-28","quarterly":[{"CalendarYear":2105,"CalendarQuarter":3,"Region":"Northeast","Revenue":132,"RecognizedCost":22,"Profit":110,"Appointments":67}]}
+{"runId":"4d1abae1-77d9-4e19-bfb3-3f55bfb27bda","status":"SUCCESS","extracted":0,"inserted":0,"updated":0,"reconciliation":{"appointments":296,"payments":66,"netRevenue":752}}
+{"reportingDatabase":"/tmp/hfs-release-20261216/reporting/hair_fix_reporting.duckdb","from":"2105-08-28","to":"2105-08-28","quarterly":[{"CalendarYear":2105,"CalendarQuarter":3,"Region":"Northeast","Revenue":132,"RecognizedCost":22,"Profit":110,"Appointments":67}]}
+PASS REHEARSAL: same browser booking/cancellation found in admin and staff audit and reporting; customer audit denied; repeated load extracted zero
+PASS B08: no uncaught browser errors

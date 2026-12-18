@@ -87,7 +87,7 @@ Adaptations: TC-08 exercises `hfs_web`, the current ordinary service account, ra
 
 Record the tester, date, commit and evidence for each before marking it passed:
 
-- MAN-01: Staff/admin searches the audit screen for a known appointment and reads actor, old/new values and time. API tested; full audit-screen browser journey not automated here.
+- MAN-01: [December 16 technical rehearsal](FINAL_RELEASE_REHEARSAL.md) automated staff/admin audit-screen search for a known browser-booked appointment, checked actor/old-new status/time, and denied customer audit access. Team presentation acceptance remains separate.
 - MAN-02: Both teammates rehearse the two live flows from the same candidate. Use fictional service payments; do not imply a real card processor exists.
 - MAN-03: Confirm refund/appointment quarter attribution against the final FRD. Current reporting is appointment-quarter based; cross-quarter accounting acceptance remains open.
 - MAN-04: Reproduce setup on the presentation machine; verify timezone/DST boundaries, missing-zone failure and any production HTTPS claim separately.

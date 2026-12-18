@@ -1,0 +1,342 @@
+SELECT CalendarYear,CalendarQuarter,Region,Revenue,RecognizedCost,Profit,Appointments
+FROM QuarterlyRegion ORDER BY CalendarYear,CalendarQuarter,Region
+[
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Region": "Southeast",
+    "Revenue": 95,
+    "RecognizedCost": 63,
+    "Profit": 32,
+    "Appointments": 2
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Region": "Midwest",
+    "Revenue": 25,
+    "RecognizedCost": 0,
+    "Profit": 25,
+    "Appointments": 3
+  },
+  {
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Region": "Northeast",
+    "Revenue": 45,
+    "RecognizedCost": 18,
+    "Profit": 27,
+    "Appointments": 6
+  }
+]
+SELECT Region,ServiceName,Appointments,CompletedAppointments FROM ServiceVolume ORDER BY Region,Appointments DESC,ServiceName
+[
+  {
+    "Region": "Midwest",
+    "ServiceName": "Beard Trim",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Blowout",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Midwest",
+    "ServiceName": "Haircut",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Haircut",
+    "Appointments": 2,
+    "CompletedAppointments": 1
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Beard Trim",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Blowout",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Hair Color",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Northeast",
+    "ServiceName": "Highlights",
+    "Appointments": 1,
+    "CompletedAppointments": 0
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Hair Color",
+    "Appointments": 1,
+    "CompletedAppointments": 1
+  },
+  {
+    "Region": "Southeast",
+    "ServiceName": "Haircut",
+    "Appointments": 1,
+    "CompletedAppointments": 1
+  }
+]
+SELECT Region,CalendarYear,CalendarQuarter,Appointments,Cancelled,NoShows,CancellationRate,NoShowRate
+FROM OutcomeRates ORDER BY CalendarYear,CalendarQuarter,Region
+[
+  {
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "Appointments": 2,
+    "Cancelled": 0,
+    "NoShows": 0,
+    "CancellationRate": 0,
+    "NoShowRate": 0
+  },
+  {
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Appointments": 3,
+    "Cancelled": 1,
+    "NoShows": 2,
+    "CancellationRate": 33.33,
+    "NoShowRate": 66.67
+  },
+  {
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "Appointments": 6,
+    "Cancelled": 1,
+    "NoShows": 1,
+    "CancellationRate": 16.67,
+    "NoShowRate": 16.67
+  }
+]
+SELECT StaffID,StaffName,Region,CalendarYear,CalendarQuarter,AvailableMinutes,CompletedMinutes,CompletedUtilizationPercent
+FROM StaffUtilization ORDER BY CalendarYear,CalendarQuarter,Region,StaffID
+[
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 5760,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 29160,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 29940,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 28380,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 1,
+    "AvailableMinutes": 5760,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 29640,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 30420,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 28860,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 2,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 6720,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 30120,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 30900,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 29340,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 3,
+    "AvailableMinutes": 6720,
+    "CompletedMinutes": 165,
+    "CompletedUtilizationPercent": 2.46
+  },
+  {
+    "StaffID": 5,
+    "StaffName": "Blake West",
+    "Region": "Midwest",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 1,
+    "StaffName": "Riley Chen",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 30120,
+    "CompletedMinutes": 45,
+    "CompletedUtilizationPercent": 0.15
+  },
+  {
+    "StaffID": 2,
+    "StaffName": "Maya Johnson",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 30840,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 3,
+    "StaffName": "Jordan Lee",
+    "Region": "Northeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 29340,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  },
+  {
+    "StaffID": 4,
+    "StaffName": "Avery South",
+    "Region": "Southeast",
+    "CalendarYear": 2026,
+    "CalendarQuarter": 4,
+    "AvailableMinutes": 6240,
+    "CompletedMinutes": 0,
+    "CompletedUtilizationPercent": 0
+  }
+]
+SELECT * FROM RefreshStatus
+[
+  {
+    "ReportingRefreshedAt": "2026-12-16T13:59:28.275Z",
+    "WarehouseRunID": "484a40e4-6755-4c0b-8ccc-45ce6a8139db",
+    "WarehouseLoadedAt": "2026-12-16T08:59:27.950Z",
+    "FromDate": "2025-01-01T00:00:00.000Z",
+    "ThroughDate": "2027-12-31T00:00:00.000Z"
+  }
+]

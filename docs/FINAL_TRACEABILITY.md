@@ -1,5 +1,7 @@
 # Final requirement traceability
 
+December 16 evidence addendum: [merged-commit regression and technical rehearsal](FINAL_RELEASE_REHEARSAL.md) passed all 14 groups on 179783f. The additional linked browser journey verifies admin/staff audit search and customer denial for one known appointment, followed by incremental reporting and zero-duplicate replay. Historical row links below remain the December 14 evidence; manual team sign-off and other explicitly open limits are not automatically closed.
+
 Updated December 15, 2026 — Hair Fix Salon
 
 ## Meaning and source

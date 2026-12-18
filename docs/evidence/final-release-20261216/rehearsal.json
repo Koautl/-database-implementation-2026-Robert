@@ -1,0 +1,59 @@
+{
+  "appointmentId": "315",
+  "date": "2105-08-28",
+  "audit": {
+    "entityType": "Appointment",
+    "entityId": "315",
+    "changeTime": "2026-12-16 14:01:00.683213",
+    "changedBy": "Alex Morgan",
+    "action": "UPDATE",
+    "attributeName": "Status",
+    "oldValue": "Scheduled",
+    "newValue": "Cancelled",
+    "validFrom": "2026-12-16 14:01:00.683213",
+    "validTo": null,
+    "versionId": "340"
+  },
+  "customerAuditDenied": 403,
+  "delta": {
+    "runId": "9c92ad81-4304-4720-a505-1726da491195",
+    "status": "SUCCESS",
+    "extracted": 3,
+    "inserted": 3,
+    "updated": 0,
+    "reconciliation": {
+      "appointments": 296,
+      "payments": 66,
+      "netRevenue": 752
+    }
+  },
+  "repeat": {
+    "runId": "4d1abae1-77d9-4e19-bfb3-3f55bfb27bda",
+    "status": "SUCCESS",
+    "extracted": 0,
+    "inserted": 0,
+    "updated": 0,
+    "reconciliation": {
+      "appointments": 296,
+      "payments": 66,
+      "netRevenue": 752
+    }
+  },
+  "report": [
+    {
+      "AppointmentID": "315",
+      "FullDate": "2105-08-28T00:00:00.000Z",
+      "CalendarYear": 2105,
+      "CalendarQuarter": 3,
+      "Region": "Northeast",
+      "ServiceName": "Haircut",
+      "StaffID": "1",
+      "StaffName": "Riley Chen",
+      "StatusName": "Cancelled",
+      "BookedMinutes": 45,
+      "NetRevenue": 7,
+      "RecognizedCost": 0
+    }
+  ],
+  "scope": "Technical automated browser/SQL rehearsal; not teammate presentation sign-off"
+}
