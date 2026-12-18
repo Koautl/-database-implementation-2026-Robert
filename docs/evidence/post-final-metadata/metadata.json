@@ -1,0 +1,290 @@
+{
+  "capturedAt": "2026-12-18T23:19:48.293Z",
+  "sourceCommit": "0060acc",
+  "role": "Customer",
+  "fixtureDate": "2098-04-03",
+  "indicators": [
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "Label": "New status",
+      "DataType": "select",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "workflow",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Staff",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "reason",
+      "Label": "Reason",
+      "DataType": "textarea",
+      "RequiredFlag": 0,
+      "MaxLength": 500,
+      "ValueSource": "none",
+      "RequiredWhen": {
+        "field": "status",
+        "optionFlag": "requiresReason"
+      },
+      "VisibleRoles": [
+        "Customer",
+        "Staff",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "locationId",
+      "Label": "Salon location",
+      "DataType": "select",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "locations",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "Label": "Service",
+      "DataType": "select",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "services",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "staffId",
+      "Label": "Stylist",
+      "DataType": "select",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "staff",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "appointmentDate",
+      "Label": "Preferred date",
+      "DataType": "date",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "none",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "startTime",
+      "Label": "Available time",
+      "DataType": "select",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "slots",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "customerId",
+      "Label": "Existing customer ID",
+      "DataType": "integer",
+      "RequiredFlag": 1,
+      "MaxLength": null,
+      "ValueSource": "none",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Administrator"
+      ]
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "notes",
+      "Label": "Notes (optional)",
+      "DataType": "textarea",
+      "RequiredFlag": 0,
+      "MaxLength": 500,
+      "ValueSource": "none",
+      "RequiredWhen": null,
+      "VisibleRoles": [
+        "Customer",
+        "Administrator"
+      ]
+    }
+  ],
+  "values": [
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "ValueKey": "Scheduled",
+      "Label": "Scheduled",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "ValueKey": "Confirmed",
+      "Label": "Confirmed",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "ValueKey": "In Progress",
+      "Label": "In Progress",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "ValueKey": "Completed",
+      "Label": "Completed",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "ValueKey": "Cancelled",
+      "Label": "Cancelled",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "appointment-status",
+      "FieldKey": "status",
+      "ValueKey": "No-Show",
+      "Label": "No-Show",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "ValueKey": "1",
+      "Label": "Haircut",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "ValueKey": "2",
+      "Label": "Blowout",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "ValueKey": "3",
+      "Label": "Hair Color",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "ValueKey": "4",
+      "Label": "Highlights",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "ValueKey": "5",
+      "Label": "Beard Trim",
+      "ActiveFlag": 1
+    },
+    {
+      "ScreenKey": "booking",
+      "FieldKey": "serviceId",
+      "ValueKey": "6",
+      "Label": "Deep Conditioning",
+      "ActiveFlag": 1
+    }
+  ],
+  "workflow": [
+    {
+      "FromStatusID": 1,
+      "ToStatusID": 2,
+      "CustomerAllowed": 0,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 0
+    },
+    {
+      "FromStatusID": 1,
+      "ToStatusID": 5,
+      "CustomerAllowed": 1,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 1
+    },
+    {
+      "FromStatusID": 1,
+      "ToStatusID": 6,
+      "CustomerAllowed": 0,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 1
+    },
+    {
+      "FromStatusID": 2,
+      "ToStatusID": 3,
+      "CustomerAllowed": 0,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 0
+    },
+    {
+      "FromStatusID": 2,
+      "ToStatusID": 5,
+      "CustomerAllowed": 1,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 1
+    },
+    {
+      "FromStatusID": 2,
+      "ToStatusID": 6,
+      "CustomerAllowed": 0,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 1
+    },
+    {
+      "FromStatusID": 3,
+      "ToStatusID": 4,
+      "CustomerAllowed": 0,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 0
+    },
+    {
+      "FromStatusID": 3,
+      "ToStatusID": 5,
+      "CustomerAllowed": 0,
+      "StaffAllowed": 1,
+      "AdministratorAllowed": 1,
+      "RequiresReason": 1
+    }
+  ]
+}
