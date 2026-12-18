@@ -10,6 +10,8 @@ The following is a document created after the final presentation has taken place
 ## Warehouse & Reporting Schemas + Refresh Strategy
 
 ### Warehouse schema
+The warehouse uses DuckDB's columnar storage, which suits aggregate reporting over many records.
+
 Our warehouse schema uses a star schema. Before getting into what this looks like, it is important to understand the business rationale. The salon’s live work happens in MySQL: booking a visit, changing a status, recording a charge or refund. Managers later need a different question answered, such as quarterly profit by region, service volume, cancellation and no-show rates, and staff utilization. Those questions are about events and the labels used to group them.
 
 The events we measure are appointments and payments. Those are our facts: FactAppointment and FactPayment. One appointment fact row is one visit. One payment fact row is one charge or refund. They stay separate because one visit can have more than one payment, and because recognized cost belongs to the completed visit, not to each payment.
@@ -33,7 +35,7 @@ The business questions surrounding the reporting shcema are quarterly revenue, r
 
 The reporting schema is a second DuckDB file, reporting/hair_fix_reporting.duckdb. It attaches the warehouse read-only and stores report tables that are already grouped for a BI-style read. ReportWindow stores the date range being reported. AppointmentSummary is the working table: one row per appointment in that window, with date, quarter, region, service, staff, status, booked minutes, net revenue, and recognized cost. From that summary the refresh builds QuarterlyRegion, ServiceVolume, OutcomeRates, and StaffUtilization. RefreshStatus records when reporting was rebuilt, which warehouse run it used, and the report window. npm run reporting:pull reads these tables and stands in for a Power BI pull.
 
-A concrete example is appointment 1 again. After the reporting refresh, AppointmentSummary stores that visit as 2026-10-20, quarter 4, Northeast, Haircut, Riley Chen, Completed, 45 booked minutes, net revenue 45, and recognized cost 18. QuarterlyRegion then rolls Northeast 2026 Q4 into revenue 45, recognized cost 18, and profit 27. A manager can read that quarterly row without joining warehouse facts and dimensions.
+A concrete example is appointment 1 again. After the reporting refresh, AppointmentSummary stores that visit as 2026-10-20, quarter 4, Northeast, Haircut, Riley Chen, Completed, 45 booked minutes, net revenue 45, and recognized cost 18. This appointment contributes revenue 45, recognized cost 18, and profit 27 to Northeast 2026 Q4 in QuarterlyRegion; the quarterly totals also include the other appointments in that group. A manager can read that quarterly row without joining warehouse facts and dimensions.
 
 A few limits however are the following: Report tables are rebuilt result sets and do not declare primary keys. Each refresh replaces the tables in full, even if only one appointment changed. Utilization still depends on copied schedule rows in the warehouse, because the star has no capacity fact. The website Reports page explains the commands and does not display these live totals. In hindsight, the reporting layer could keep declared keys, refresh only changed quarters, and publish the same tables on the administrator Reports page.
 
@@ -51,6 +53,56 @@ Nothing runs the refresh unless someone starts the command, so reports can lag u
 
 
 ## Metadata Alongside the Forms
+
+### Visual examples from the running application
+
+These screenshots were captured on December 18, 2026 using the real application at commit `0060acc`, a separate MySQL 8 test database, and a signed-in Customer account. They are not mockups. The future appointment date in the status example is an isolated test fixture, not a real customer's booking. The metadata rows used for these examples are included in [metadata.json](docs/evidence/post-final-metadata/metadata.json).
+
+#### Booking: metadata and the generated form
+
+The following `INDICATOR` rows generate the customer-visible fields shown below. `1` means required; `0` means optional. Fields are displayed in their metadata order.
+
+| FieldKey | Label | DataType | RequiredFlag | ValueSource | MaxLength |
+|---|---|---|---|---|---|
+| locationId | Salon location | select | 1 | locations | — |
+| serviceId | Service | select | 1 | services | — |
+| staffId | Stylist | select | 1 | staff | — |
+| appointmentDate | Preferred date | date | 1 | none | — |
+| startTime | Available time | select | 1 | slots | — |
+| notes | Notes (optional) | textarea | 0 | none | 500 |
+
+![Customer booking form generated from the metadata rows above](docs/evidence/post-final-metadata/booking.png)
+
+For example, the service `VALUE` row with `ScreenKey='booking'`, `FieldKey='serviceId'`, `ValueKey='1'`, and `Label='Haircut'` allows Haircut to appear when that service is active. Staff and time options are loaded after the relevant selections. The `customerId` indicator is visible only to Administrators, so it does not appear in this Customer screenshot.
+
+#### Change metadata, reload, and see the form change
+
+We temporarily changed only the booking notes indicator in the isolated test database, clicked **Reload form**, and captured the result. No HTML or renderer code was changed.
+
+| Metadata column | Before | After |
+|---|---|---|
+| Label | Notes (optional) | Visit code |
+| RequiredFlag | 0 | 1 |
+| MaxLength | 500 | 4 |
+
+![Same booking form after the notes metadata changes to required Visit code with a four-character limit](docs/evidence/post-final-metadata/booking-changed.png)
+
+The generated field now says **Visit code**, has the required marker, and contains the four-character example `AB12`. Browser assertions also checked that the input's `required` property is true and its `maxlength` attribute is `4`. The original metadata was restored after capture. This change illustrates rendering from metadata, not a new business feature.
+
+#### Status: metadata and the generated workflow form
+
+| Metadata source | Relevant row or rule | Effect on the form |
+|---|---|---|
+| INDICATOR | `appointment-status / status`: label `New status`, type `select`, required `1`, source `workflow` | Generates the required status dropdown |
+| VALUE | `appointment-status / status / Cancelled`, active `1` | Provides the Cancelled option, subject to workflow permission |
+| AppointmentStatusTransition | Customer transition from Scheduled to Cancelled; reason required | Limits this customer's action and requires a reason |
+| INDICATOR | `appointment-status / reason`: type `textarea`, maximum length `500`; `RequiredWhen={"field":"status","optionFlag":"requiresReason"}` | Generates the Reason box and makes it required when Cancelled is selected |
+
+![Generated customer status dialog with Cancelled selected and the required Reason field](docs/evidence/post-final-metadata/status.png)
+
+The screenshot shows the customer's Actions dialog for a Scheduled appointment. Selecting Cancelled makes Reason required; a browser assertion checked that requirement. The example was captured before Save change, so no cancellation was submitted during this capture. Server-side metadata validation and the stored procedure still check permissions and workflow when a user saves.
+
+The capture verifies form rendering and the shown required/length properties; it is not a replacement for the full regression test suite. Keep this Markdown file and the `docs/evidence/post-final-metadata` folder together in the Canvas ZIP so the relative image links work.
 
 ### Metadata tables
 The screen metadata lives in MySQL. ScreenDefinition names each generated screen, stores its title, and lists the roles that may open it. The two screens are booking, allowed for customers and administrators, and appointment-status, allowed for customers, staff, and administrators. INDICATOR stores one field on one screen: field key, label, control type, required flag, visible and editable roles, minimum and maximum, length limit, optional pattern, option source, conditional-required rule, display order, active flag, and effective dates. VALUE stores an allowed choice for a field, with its own label, order, active flag, and effective dates. Booking also uses live salon tables for some choices: active locations, qualified staff, and available times. The status form also uses AppointmentStatusTransition, which stores which status may follow another, which role may make that change, and whether a reason is required. Together these rows are the metadata required to build the two forms. The booking form needs the booking screen row, the booking indicators for location, service, stylist, date, time, optional notes, and administrator-only customer ID, plus the booking service values. The status form needs the appointment-status screen row, the status and reason indicators, the status values, and the workflow transitions for the current appointment and role. These definitions are seeded in schema/migrations/002_screen_metadata.sql.
